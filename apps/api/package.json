@@ -1,0 +1,5 @@
+{
+  "name": "@reporbis/api",
+  "private": true,
+  "type": "module"
+}

@@ -1,0 +1,67 @@
+{
+  "request": {
+    "generation": "g1",
+    "target": "amount",
+    "environment": "prod",
+    "maxCrossings": 3,
+    "pageSize": 25
+  },
+  "page": {
+    "generation": "g1",
+    "scope": "authorized",
+    "requestedCrossings": 3,
+    "reachedCrossings": 1,
+    "coverage": "partial",
+    "ambiguousEvidence": ["client"],
+    "reasons": [
+      "ambiguous"
+    ],
+    "findings": [
+      {
+        "consumer": "checkout",
+        "path": [
+          {
+            "source": "checkout",
+            "relation": "CALLS",
+            "target": "pay",
+            "basis": "static",
+            "evidence": [
+              "client"
+            ]
+          },
+          {
+            "source": "pay",
+            "relation": "READS_FIELD",
+            "target": "amount",
+            "basis": "contract",
+            "evidence": [
+              "client",
+              "schema"
+            ]
+          }
+        ],
+        "exposure": "unknown"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "client",
+      "repository": "web",
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path": "src/checkout.ts",
+      "firstLine": 1,
+      "lastLine": 5,
+      "excerpt": "import type { Payment } from '@shop/payments-v1';\ndeclare const paymentsClient: { createPayment(): Promise<Payment> };\nexport function checkout() { return pay(); }\nasync function pay() { const p = await paymentsClient.createPayment(); return p.amount_cents; }\nfunction legacy(p: any) { return p.amount_cents; }"
+    },
+    {
+      "id": "schema",
+      "repository": "payments",
+      "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "path": "api/payment.ts",
+      "firstLine": 1,
+      "lastLine": 1,
+      "excerpt": "export interface Payment { amount_cents: number }"
+    }
+  ]
+}

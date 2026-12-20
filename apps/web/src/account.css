@@ -1,0 +1,60 @@
+a {
+  color: #d5baff;
+  text-underline-offset: 4px;
+}
+.account {
+  max-width: 720px;
+  margin: 6vh auto;
+}
+.account h1,
+.account h2 {
+  margin: 18px 0;
+}
+.account .action,
+.account label {
+  display: block;
+  padding: 16px;
+  background: linear-gradient(110deg, #321c51, #1c122e);
+  border: 1px solid #714da3;
+  border-radius: 10px;
+  text-decoration: none;
+  margin: 12px 0;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.account input {
+  margin-right: 14px;
+  accent-color: #bc91ff;
+}
+.account a:hover {
+  color: white;
+}
+.public textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  padding: 14px;
+  color: inherit;
+  background: #0c0815;
+  border: 1px solid #6b488e;
+  border-radius: 10px;
+  margin: 16px 0;
+}
+.public button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.public details,
+.public .route {
+  padding: 14px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+  background: #231733;
+  border-radius: 10px;
+}
+.public summary {
+  cursor: pointer;
+}
+.public small {
+  margin: 10px 0;
+}

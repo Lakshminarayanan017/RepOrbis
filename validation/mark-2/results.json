@@ -1,0 +1,886 @@
+{
+  "date": "2026-12-19",
+  "purpose": "MARK_2 research, not production acceptance",
+  "storage": [
+    {
+      "node": "v22.19.0",
+      "sqlite": "3.50.4",
+      "skew": false,
+      "iterations": 20,
+      "results": [
+        {
+          "nodes": 10000,
+          "edges": 30001,
+          "workload": [
+            {
+              "kind": "leaf",
+              "target": 37,
+              "depth": 1,
+              "count": 2,
+              "checksum": "6f6e2180cb1d",
+              "ms": {
+                "sqlite": {
+                  "median": 0.529,
+                  "p95": 0.763
+                },
+                "ladybug": {
+                  "median": 2.331,
+                  "p95": 2.884
+                }
+              }
+            },
+            {
+              "kind": "hub",
+              "target": 0,
+              "depth": 1,
+              "count": 102,
+              "checksum": "f20f39c9ab1f",
+              "ms": {
+                "sqlite": {
+                  "median": 0.661,
+                  "p95": 0.923
+                },
+                "ladybug": {
+                  "median": 6.461,
+                  "p95": 9.128
+                }
+              }
+            },
+            {
+              "kind": "two",
+              "target": 0,
+              "depth": 2,
+              "count": 202,
+              "checksum": "d36e341ed3da",
+              "ms": {
+                "sqlite": {
+                  "median": 0.803,
+                  "p95": 0.966
+                },
+                "ladybug": {
+                  "median": 9.778,
+                  "p95": 10.675
+                }
+              }
+            },
+            {
+              "kind": "three",
+              "target": 0,
+              "depth": 3,
+              "count": 333,
+              "checksum": "b2a2410f0763",
+              "ms": {
+                "sqlite": {
+                  "median": 1.024,
+                  "p95": 1.118
+                },
+                "ladybug": {
+                  "median": 18.189,
+                  "p95": 19.572
+                }
+              }
+            }
+          ]
+        },
+        {
+          "nodes": 100000,
+          "edges": 300001,
+          "workload": [
+            {
+              "kind": "leaf",
+              "target": 37,
+              "depth": 1,
+              "count": 2,
+              "checksum": "05251247d07b",
+              "ms": {
+                "sqlite": {
+                  "median": 0.314,
+                  "p95": 0.605
+                },
+                "ladybug": {
+                  "median": 1.871,
+                  "p95": 2.39
+                }
+              }
+            },
+            {
+              "kind": "hub",
+              "target": 0,
+              "depth": 1,
+              "count": 102,
+              "checksum": "ff46b7ae3429",
+              "ms": {
+                "sqlite": {
+                  "median": 0.465,
+                  "p95": 0.658
+                },
+                "ladybug": {
+                  "median": 5.051,
+                  "p95": 5.671
+                }
+              }
+            },
+            {
+              "kind": "two",
+              "target": 0,
+              "depth": 2,
+              "count": 202,
+              "checksum": "1f9b6f20a364",
+              "ms": {
+                "sqlite": {
+                  "median": 0.563,
+                  "p95": 0.791
+                },
+                "ladybug": {
+                  "median": 9.809,
+                  "p95": 10.61
+                }
+              }
+            },
+            {
+              "kind": "three",
+              "target": 0,
+              "depth": 3,
+              "count": 333,
+              "checksum": "4912f2b31968",
+              "ms": {
+                "sqlite": {
+                  "median": 1.065,
+                  "p95": 1.161
+                },
+                "ladybug": {
+                  "median": 20.937,
+                  "p95": 21.814
+                }
+              }
+            }
+          ]
+        },
+        {
+          "nodes": 300000,
+          "edges": 900001,
+          "workload": [
+            {
+              "kind": "leaf",
+              "target": 37,
+              "depth": 1,
+              "count": 2,
+              "checksum": "05251247d07b",
+              "ms": {
+                "sqlite": {
+                  "median": 0.575,
+                  "p95": 1.106
+                },
+                "ladybug": {
+                  "median": 2.325,
+                  "p95": 3.219
+                }
+              }
+            },
+            {
+              "kind": "hub",
+              "target": 0,
+              "depth": 1,
+              "count": 102,
+              "checksum": "739b4828589c",
+              "ms": {
+                "sqlite": {
+                  "median": 0.651,
+                  "p95": 0.894
+                },
+                "ladybug": {
+                  "median": 6.181,
+                  "p95": 7.728
+                }
+              }
+            },
+            {
+              "kind": "two",
+              "target": 0,
+              "depth": 2,
+              "count": 202,
+              "checksum": "3c63371eb3ab",
+              "ms": {
+                "sqlite": {
+                  "median": 0.845,
+                  "p95": 0.981
+                },
+                "ladybug": {
+                  "median": 11.229,
+                  "p95": 12.761
+                }
+              }
+            },
+            {
+              "kind": "three",
+              "target": 0,
+              "depth": 3,
+              "count": 333,
+              "checksum": "704e5b80a526",
+              "ms": {
+                "sqlite": {
+                  "median": 1.206,
+                  "p95": 1.473
+                },
+                "ladybug": {
+                  "median": 21.166,
+                  "p95": 23.976
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "node": "v22.19.0",
+      "sqlite": "3.50.4",
+      "skew": true,
+      "iterations": 20,
+      "results": [
+        {
+          "nodes": 10000,
+          "edges": 30201,
+          "workload": [
+            {
+              "kind": "leaf",
+              "target": 37,
+              "depth": 1,
+              "count": 2,
+              "checksum": "6f6e2180cb1d",
+              "ms": {
+                "sqlite": {
+                  "median": 0.444,
+                  "p95": 0.713
+                },
+                "ladybug": {
+                  "median": 2.05,
+                  "p95": 2.617
+                }
+              }
+            },
+            {
+              "kind": "hub",
+              "target": 0,
+              "depth": 1,
+              "count": 102,
+              "checksum": "f20f39c9ab1f",
+              "ms": {
+                "sqlite": {
+                  "median": 0.405,
+                  "p95": 0.619
+                },
+                "ladybug": {
+                  "median": 4.648,
+                  "p95": 5.059
+                }
+              }
+            },
+            {
+              "kind": "two",
+              "target": 0,
+              "depth": 2,
+              "count": 399,
+              "checksum": "0a049c7038fa",
+              "ms": {
+                "sqlite": {
+                  "median": 0.796,
+                  "p95": 1.041
+                },
+                "ladybug": {
+                  "median": 14.453,
+                  "p95": 16.123
+                }
+              }
+            },
+            {
+              "kind": "three",
+              "target": 0,
+              "depth": 3,
+              "count": 10000,
+              "status": "oracle only, above lab cap"
+            },
+            {
+              "kind": "wide",
+              "target": 9,
+              "depth": 1,
+              "count": 202,
+              "checksum": "29e0e80dada2",
+              "ms": {
+                "sqlite": {
+                  "median": 0.604,
+                  "p95": 0.693
+                },
+                "ladybug": {
+                  "median": 8.117,
+                  "p95": 8.578
+                }
+              }
+            }
+          ]
+        },
+        {
+          "nodes": 100000,
+          "edges": 302001,
+          "workload": [
+            {
+              "kind": "leaf",
+              "target": 37,
+              "depth": 1,
+              "count": 2,
+              "checksum": "05251247d07b",
+              "ms": {
+                "sqlite": {
+                  "median": 0.44,
+                  "p95": 0.607
+                },
+                "ladybug": {
+                  "median": 2.17,
+                  "p95": 2.573
+                }
+              }
+            },
+            {
+              "kind": "hub",
+              "target": 0,
+              "depth": 1,
+              "count": 102,
+              "checksum": "ff46b7ae3429",
+              "ms": {
+                "sqlite": {
+                  "median": 0.513,
+                  "p95": 0.629
+                },
+                "ladybug": {
+                  "median": 4.839,
+                  "p95": 5.644
+                }
+              }
+            },
+            {
+              "kind": "two",
+              "target": 0,
+              "depth": 2,
+              "count": 2199,
+              "checksum": "bae18d192814",
+              "ms": {
+                "sqlite": {
+                  "median": 2.666,
+                  "p95": 3.29
+                },
+                "ladybug": {
+                  "median": 69.751,
+                  "p95": 86.123
+                }
+              }
+            },
+            {
+              "kind": "three",
+              "target": 0,
+              "depth": 3,
+              "count": 100000,
+              "status": "oracle only, above lab cap"
+            },
+            {
+              "kind": "wide",
+              "target": 9,
+              "depth": 1,
+              "count": 2002,
+              "checksum": "bf5679ddbdf8",
+              "ms": {
+                "sqlite": {
+                  "median": 1.924,
+                  "p95": 2.262
+                },
+                "ladybug": {
+                  "median": 61.35,
+                  "p95": 74.439
+                }
+              }
+            }
+          ]
+        },
+        {
+          "nodes": 300000,
+          "edges": 906001,
+          "workload": [
+            {
+              "kind": "leaf",
+              "target": 37,
+              "depth": 1,
+              "count": 2,
+              "checksum": "05251247d07b",
+              "ms": {
+                "sqlite": {
+                  "median": 0.385,
+                  "p95": 0.649
+                },
+                "ladybug": {
+                  "median": 2.341,
+                  "p95": 4.794
+                }
+              }
+            },
+            {
+              "kind": "hub",
+              "target": 0,
+              "depth": 1,
+              "count": 102,
+              "checksum": "739b4828589c",
+              "ms": {
+                "sqlite": {
+                  "median": 0.578,
+                  "p95": 0.843
+                },
+                "ladybug": {
+                  "median": 5.533,
+                  "p95": 7.049
+                }
+              }
+            },
+            {
+              "kind": "two",
+              "target": 0,
+              "depth": 2,
+              "count": 6199,
+              "status": "oracle only, above lab cap"
+            },
+            {
+              "kind": "three",
+              "target": 0,
+              "depth": 3,
+              "count": 300000,
+              "status": "oracle only, above lab cap"
+            },
+            {
+              "kind": "wide",
+              "target": 9,
+              "depth": 1,
+              "count": 6002,
+              "status": "oracle only, above lab cap"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "semantics": [
+    {
+      "entryOnly": true,
+      "node": "v24.13.0",
+      "scipMs": 3124,
+      "docs": 4,
+      "scipEncoding": 2,
+      "lspEncoding": "utf-16",
+      "lspTotalMs": 2567,
+      "findings": [
+        {
+          "case": "barrel alias",
+          "scip": [
+            "auth.ts"
+          ],
+          "lsp": [],
+          "ms": 2079.8
+        },
+        {
+          "case": "same name",
+          "scip": [
+            "billing.ts"
+          ],
+          "lsp": [],
+          "ms": 6.56
+        },
+        {
+          "case": "inherited",
+          "scip": [
+            "auth.ts"
+          ],
+          "lsp": [],
+          "ms": 37.72
+        },
+        {
+          "case": "union",
+          "scip": [
+            "auth.ts",
+            "billing.ts"
+          ],
+          "lsp": [],
+          "ms": 11.42
+        },
+        {
+          "case": "any",
+          "scip": [],
+          "lsp": [],
+          "ms": 4.81
+        },
+        {
+          "case": "shadow",
+          "scip": [
+            "billing.ts"
+          ],
+          "lsp": [],
+          "ms": 4.91
+        },
+        {
+          "case": "unicode",
+          "scip": [
+            "auth.ts"
+          ],
+          "lsp": [],
+          "ms": 5.02
+        },
+        {
+          "case": "missing",
+          "scip": [],
+          "lsp": [],
+          "ms": 4.13
+        }
+      ],
+      "refLines": [],
+      "edited": []
+    },
+    {
+      "entryOnly": false,
+      "node": "v24.13.0",
+      "scipMs": 3083,
+      "docs": 4,
+      "scipEncoding": 2,
+      "lspEncoding": "utf-16",
+      "lspTotalMs": 2765,
+      "findings": [
+        {
+          "case": "barrel alias",
+          "scip": [
+            "auth.ts"
+          ],
+          "lsp": [
+            "auth.ts"
+          ],
+          "ms": 2179.27
+        },
+        {
+          "case": "same name",
+          "scip": [
+            "billing.ts"
+          ],
+          "lsp": [
+            "billing.ts"
+          ],
+          "ms": 7.95
+        },
+        {
+          "case": "inherited",
+          "scip": [
+            "auth.ts"
+          ],
+          "lsp": [
+            "auth.ts"
+          ],
+          "ms": 10.62
+        },
+        {
+          "case": "union",
+          "scip": [
+            "auth.ts",
+            "billing.ts"
+          ],
+          "lsp": [
+            "auth.ts"
+          ],
+          "ms": 14.2
+        },
+        {
+          "case": "any",
+          "scip": [],
+          "lsp": [],
+          "ms": 29.51
+        },
+        {
+          "case": "shadow",
+          "scip": [
+            "billing.ts"
+          ],
+          "lsp": [
+            "billing.ts"
+          ],
+          "ms": 5.79
+        },
+        {
+          "case": "unicode",
+          "scip": [
+            "auth.ts"
+          ],
+          "lsp": [
+            "auth.ts"
+          ],
+          "ms": 6.58
+        },
+        {
+          "case": "missing",
+          "scip": [],
+          "lsp": [],
+          "ms": 22.22
+        }
+      ],
+      "refLines": [
+        3,
+        6,
+        10,
+        7
+      ],
+      "edited": [
+        "billing.ts"
+      ]
+    }
+  ],
+  "incremental": {
+    "sha": "e3309646b9165cffa3e0af305d9c01f6167bc2da",
+    "typescript": "5.9.3",
+    "files": 97,
+    "diagnostics": 0,
+    "tests": [
+      {
+        "label": "body",
+        "changed": false,
+        "selected": 1,
+        "diagnostics": 0,
+        "missed": [],
+        "removed": [],
+        "surfaceChanges": 0
+      },
+      {
+        "label": "signature",
+        "changed": true,
+        "selected": 93,
+        "diagnostics": 0,
+        "missed": [],
+        "removed": [],
+        "surfaceChanges": 1
+      },
+      {
+        "label": "inferred literal",
+        "changed": true,
+        "selected": 94,
+        "diagnostics": 0,
+        "missed": [],
+        "removed": [],
+        "surfaceChanges": 1
+      },
+      {
+        "label": "widened value",
+        "changed": false,
+        "selected": 1,
+        "diagnostics": 0,
+        "missed": [],
+        "removed": [],
+        "surfaceChanges": 0
+      },
+      {
+        "label": "removed export",
+        "changed": true,
+        "selected": 93,
+        "diagnostics": 0,
+        "missed": [],
+        "removed": [],
+        "surfaceChanges": 1
+      }
+    ]
+  },
+  "retrieval": {
+    "sha": "e3309646b9165cffa3e0af305d9c01f6167bc2da",
+    "sqlite": "3.35.5",
+    "files": 245,
+    "scores": {
+      "fts": {
+        "top1": 4,
+        "top5": 9,
+        "mrr": 0.371
+      },
+      "scoped": {
+        "top1": 9,
+        "top5": 12,
+        "mrr": 0.715
+      },
+      "declaration": {
+        "top1": 15,
+        "top5": 15,
+        "mrr": 1
+      }
+    },
+    "rows": [
+      [
+        "$ZodCheck",
+        "core/checks.ts",
+        1,
+        1,
+        1
+      ],
+      [
+        "$ZodAsyncError",
+        "core/core.ts",
+        4,
+        2,
+        1
+      ],
+      [
+        "$ZodError",
+        "core/errors.ts",
+        7,
+        1,
+        1
+      ],
+      [
+        "treeifyError",
+        "core/errors.ts",
+        5,
+        1,
+        1
+      ],
+      [
+        "prettifyError",
+        "core/errors.ts",
+        4,
+        1,
+        1
+      ],
+      [
+        "JSONSchemaGenerator",
+        "core/json-schema-generator.ts",
+        1,
+        1,
+        1
+      ],
+      [
+        "toJSONSchema",
+        "core/json-schema-processors.ts",
+        23,
+        6,
+        1
+      ],
+      [
+        "$ZodCyclicError",
+        "core/memoizer.ts",
+        1,
+        1,
+        1
+      ],
+      [
+        "safeParse",
+        "core/parse.ts",
+        50,
+        13,
+        1
+      ],
+      [
+        "email",
+        "core/regexes.ts",
+        36,
+        7,
+        1
+      ],
+      [
+        "$ZodRegistry",
+        "core/registries.ts",
+        1,
+        1,
+        1
+      ],
+      [
+        "$ZodType",
+        "core/schemas.ts",
+        3,
+        1,
+        1
+      ],
+      [
+        "$ZodPipe",
+        "core/schemas.ts",
+        13,
+        2,
+        1
+      ],
+      [
+        "joinValues",
+        "core/util.ts",
+        62,
+        1,
+        1
+      ],
+      [
+        "version",
+        "core/versions.ts",
+        5,
+        3,
+        1
+      ]
+    ]
+  },
+  "bridge": {
+    "examples": {
+      "trace": {
+        "status": "visible scope",
+        "distance": {
+          "web": 0,
+          "orders": 1,
+          "ledger": 2,
+          "reports": 3
+        },
+        "parents": {
+          "orders": [
+            "route"
+          ],
+          "ledger": [
+            "topic"
+          ],
+          "reports": [
+            "dataset"
+          ]
+        },
+        "candidates": [
+          "same-path"
+        ],
+        "limits": [],
+        "requestedDepth": 5,
+        "reachedDepth": 3
+      },
+      "restricted": {
+        "status": "visible scope",
+        "distance": {
+          "web": 0,
+          "orders": 1
+        },
+        "parents": {
+          "orders": [
+            "route"
+          ]
+        },
+        "candidates": [
+          "same-path"
+        ],
+        "limits": [],
+        "requestedDepth": 5,
+        "reachedDepth": 1
+      },
+      "release_cases": 9
+    },
+    "oracle_checks": 800
+  },
+  "recovery": {
+    "sqlite": "3.35.5",
+    "writer_exits": [
+      {
+        "point": "before pointer",
+        "visible": 1
+      },
+      {
+        "point": "before commit",
+        "visible": 1
+      },
+      {
+        "point": "after commit",
+        "visible": 2
+      }
+    ],
+    "grant_cycles": 10
+  }
+}

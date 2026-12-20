@@ -1,0 +1,198 @@
+.atlas {
+  width: 96vw;
+  height: 92dvh;
+  max-width: 1600px;
+  max-height: none;
+  border: 1px solid #66448a;
+  border-radius: 22px;
+  background: #100d1a;
+  color: #f9f5ff;
+  padding: 0;
+  overflow: hidden;
+}
+.atlas[open] {
+  display: flex;
+  flex-direction: column;
+}
+.atlas::backdrop {
+  background: #04020bf2;
+}
+body:has(.atlas[open]) {
+  overflow: hidden;
+}
+.atlasTop,
+.atlasTools,
+.atlasKey {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 24px;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #392a50;
+}
+.atlas h2 {
+  font: 700 25px Rajdhani;
+  margin: 3px 0;
+}
+.atlas small {
+  font:
+    12px Consolas,
+    monospace;
+  margin: 4px 0;
+  letter-spacing: 1px;
+}
+.atlasBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 335px;
+  flex: 1;
+  min-height: 0;
+}
+.atlasMain {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #0b0912;
+}
+.atlasTools input {
+  background: #171323;
+  border: 1px solid #413250;
+  min-width: 100px;
+  flex: 1;
+  margin: 0;
+}
+.plane,
+.repoList {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  overflow: auto;
+}
+.plane {
+  background:
+    radial-gradient(ellipse, #62269a33, transparent 70%),
+    radial-gradient(#b983fb28 1px, transparent 1px) 0 0/20px 20px;
+  overflow: hidden;
+}
+.plane svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.plane svg:active {
+  cursor: grabbing;
+}
+.plane [data-repo] {
+  cursor: pointer;
+}
+.plane rect {
+  fill: #1e172f;
+  stroke: #76529c;
+  stroke-width: 1.5;
+}
+.plane [aria-pressed="true"] rect {
+  stroke: #ce99ff;
+  fill: #482172;
+  filter: drop-shadow(0 0 12px #872eea99);
+}
+.plane g:focus-visible rect,
+.plane g:hover > rect {
+  stroke: #f6dfff;
+  stroke-width: 3;
+}
+.mapControls {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  gap: 5px;
+}
+.atlasKey {
+  border-top: 1px solid #392a50;
+  font-size: 13px;
+  color: #d7c6eb;
+}
+.atlasKey span {
+  color: #ffd398;
+}
+.atlas aside {
+  overflow: auto;
+  padding: 22px;
+  border-left: 1px solid #392a50;
+  background: linear-gradient(#211332, #120e1d);
+  overflow-wrap: anywhere;
+}
+.atlas aside h3 {
+  font-size: 16px;
+  margin: 24px 0 10px;
+}
+.atlas aside p {
+  margin: 9px 0;
+  line-height: 1.5;
+}
+.atlas aside a {
+  font:
+    13px Consolas,
+    monospace;
+}
+.evidenceCard {
+  border-top: 1px solid #45335b;
+  padding: 12px 0;
+}
+.atlas .chain,
+.repoList button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+  margin: 6px 0;
+  line-height: 1.45;
+}
+.repoList {
+  padding: 14px;
+}
+.atlas details {
+  margin-top: 22px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+@media (max-width: 800px) {
+  .atlas {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .atlasBody {
+    display: block;
+    overflow: auto;
+  }
+  .atlasMain {
+    height: 62dvh;
+    min-height: 400px;
+  }
+  .atlasTop,
+  .atlasTools,
+  .atlasKey {
+    padding: 10px;
+    gap: 6px;
+  }
+  .atlasTop small {
+    display: none;
+  }
+  .atlasTop h2 {
+    font-size: 18px;
+  }
+  .atlas button {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .atlas aside {
+    padding: 16px;
+  }
+  .atlasKey {
+    font-size: 12px;
+  }
+}

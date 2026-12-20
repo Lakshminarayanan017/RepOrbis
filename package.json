@@ -1,0 +1,39 @@
+{
+  "name": "reporbis",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "tsc --noEmit && vite build apps/web",
+    "setup:auth": "node apps/api/configure.mjs",
+    "scan": "tsx apps/local/scan.ts",
+    "scan:example": "tsx apps/local/example.ts",
+    "start": "tsc --noEmit && vite build apps/web && tsx apps/api/start.ts",
+    "test:browser": "node --import tsx tests/browser.mjs",
+    "test": "tsx --test tests/*.test.ts",
+    "format": "prettier --write apps/*/src apps/api/*.ts apps/worker/*.ts packages/*/*.ts tests/*.ts"
+  },
+  "dependencies": {
+    "typescript": "5.9.3",
+    "fastify": "5.7.4",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "yaml": "2.8.3",
+    "ajv": "8.18.0",
+    "@fontsource/space-grotesk": "^5.0.0",
+    "@fontsource/rajdhani": "^5.0.0"
+  },
+  "devDependencies": {
+    "tsx": "4.21.0",
+    "vite": "7.3.1",
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "prettier": "3.7.4",
+    "playwright-core": "1.57.0"
+  }
+}
+

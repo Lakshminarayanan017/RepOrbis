@@ -1,0 +1,322 @@
+openapi: 3.1.0
+info:
+  title: RepOrbis scoped investigation API
+  version: 0.1.0
+  description: Proposed read-only pilot contract. Identifiers are opaque and scoped to the authorized workspace.
+security:
+  - bearer: []
+paths:
+  /v1/workspaces/{workspace}/generations/current:
+    parameters:
+      - $ref: '#/components/parameters/Workspace'
+    get:
+      operationId: currentGeneration
+      responses:
+        '200':
+          description: Current authorized generation handle
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Generation'
+        default:
+          $ref: '#/components/responses/Problem'
+  /v1/workspaces/{workspace}/generations/{generation}/symbols:
+    parameters:
+      - $ref: '#/components/parameters/Workspace'
+      - name: generation
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Handle'
+    get:
+      operationId: findSymbol
+      parameters:
+        - name: name
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 256
+        - name: cursor
+          in: query
+          schema:
+            $ref: '#/components/schemas/Handle'
+      responses:
+        '200':
+          description: Authorized exact matches. Select a target explicitly if names collide.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [matches]
+                properties:
+                  matches:
+                    type: array
+                    maxItems: 100
+                    items:
+                      type: object
+                      additionalProperties: false
+                      required: [id, label, repository, evidence]
+                      properties:
+                        id:
+                          $ref: '#/components/schemas/Handle'
+                        label:
+                          type: string
+                        repository:
+                          $ref: '#/components/schemas/Handle'
+                        evidence:
+                          $ref: '#/components/schemas/Handle'
+                  cursor:
+                    $ref: '#/components/schemas/Handle'
+        default:
+          $ref: '#/components/responses/Problem'
+  /v1/workspaces/{workspace}/impact:
+    parameters:
+      - $ref: '#/components/parameters/Workspace'
+    post:
+      operationId: investigateImpact
+      description: Read-only upstream impact starting at an entity selected in a pinned workspace. Repeat the request with the returned cursor to continue.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ImpactRequest'
+      responses:
+        '200':
+          description: Authorized page with explicit coverage
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImpactPage'
+        default:
+          $ref: '#/components/responses/Problem'
+  /v1/workspaces/{workspace}/generations/{generation}/evidence/{evidenceId}:
+    parameters:
+      - $ref: '#/components/parameters/Workspace'
+      - name: generation
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Handle'
+      - name: evidenceId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Handle'
+    get:
+      operationId: inspectEvidence
+      responses:
+        '200':
+          description: Range from authorized immutable source, redacted for this viewer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Evidence'
+        default:
+          $ref: '#/components/responses/Problem'
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+  parameters:
+    Workspace:
+      name: workspace
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/Handle'
+  responses:
+    Problem:
+      description: Safe error without object names, grants or internal diagnostics
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [code, requestId]
+            properties:
+              code:
+                enum: [invalid_request, unauthenticated, unavailable, restart_required, rate_limited, temporarily_unavailable]
+              requestId:
+                $ref: '#/components/schemas/Handle'
+  schemas:
+    Handle:
+      type: string
+      pattern: '^[A-Za-z0-9_-]{1,128}$'
+    Generation:
+      type: object
+      additionalProperties: false
+      required: [generation, freshness]
+      properties:
+        generation:
+          $ref: '#/components/schemas/Handle'
+        freshness:
+          enum: [current, stale, unknown]
+    ImpactRequest:
+      type: object
+      additionalProperties: false
+      required: [generation, target, environment, maxCrossings, pageSize]
+      properties:
+        generation:
+          $ref: '#/components/schemas/Handle'
+        target:
+          $ref: '#/components/schemas/Handle'
+        environment:
+          $ref: '#/components/schemas/Handle'
+        maxCrossings:
+          type: integer
+          minimum: 0
+          maximum: 8
+        pageSize:
+          type: integer
+          minimum: 1
+          maximum: 100
+        cursor:
+          $ref: '#/components/schemas/Handle'
+    Step:
+      type: object
+      additionalProperties: false
+      required: [source, relation, target, basis, evidence]
+      properties:
+        source:
+          $ref: '#/components/schemas/Handle'
+        relation:
+          enum: [CALLS, READS_FIELD, USES_OPERATION, IMPLEMENTED_BY, ROUTED_TO, CONSUMES_FROM, READS_DATA_FROM]
+        target:
+          $ref: '#/components/schemas/Handle'
+        basis:
+          enum: [static, contract, configured, observed, attested]
+        evidence:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/Handle'
+    Finding:
+      type: object
+      additionalProperties: false
+      required: [consumer, path, exposure]
+      properties:
+        consumer:
+          $ref: '#/components/schemas/Handle'
+        path:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/Step'
+        exposure:
+          enum: [unknown, configured, running, traffic_observed]
+        exposureEvidence:
+          type: array
+          uniqueItems: true
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/Handle'
+      allOf:
+        - if:
+            properties:
+              exposure:
+                enum: [configured, running, traffic_observed]
+          then:
+            required: [exposureEvidence]
+    ImpactPage:
+      type: object
+      additionalProperties: false
+      required: [generation, scope, requestedCrossings, reachedCrossings, coverage, reasons, findings]
+      properties:
+        generation:
+          $ref: '#/components/schemas/Handle'
+        scope:
+          const: authorized
+        requestedCrossings:
+          type: integer
+          minimum: 0
+          maximum: 8
+        reachedCrossings:
+          type: integer
+          minimum: 0
+          maximum: 8
+        coverage:
+          enum: [complete, partial]
+        reasons:
+          type: array
+          uniqueItems: true
+          items:
+            enum: [page, depth, budget, ambiguous, unsupported, stale, missing_evidence]
+        findings:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/Finding'
+        ambiguousEvidence:
+          type: array
+          minItems: 1
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/Handle'
+        cursor:
+          $ref: '#/components/schemas/Handle'
+      allOf:
+        - if:
+            properties:
+              reasons:
+                contains:
+                  const: ambiguous
+          then:
+            required: [ambiguousEvidence]
+          else:
+            not:
+              required: [ambiguousEvidence]
+        - if:
+            properties:
+              coverage:
+                const: complete
+          then:
+            properties:
+              reasons:
+                maxItems: 0
+            not:
+              required: [cursor]
+          else:
+            properties:
+              reasons:
+                minItems: 1
+        - if:
+            properties:
+              reasons:
+                contains:
+                  const: page
+          then:
+            required: [cursor]
+          else:
+            not:
+              required: [cursor]
+    Evidence:
+      type: object
+      additionalProperties: false
+      required: [id, repository, commit, path, firstLine, lastLine, excerpt]
+      properties:
+        id:
+          $ref: '#/components/schemas/Handle'
+        repository:
+          $ref: '#/components/schemas/Handle'
+        commit:
+          type: string
+          pattern: '^([0-9a-f]{40}|[0-9a-f]{64})$'
+        path:
+          type: string
+          minLength: 1
+        firstLine:
+          type: integer
+          minimum: 1
+        lastLine:
+          type: integer
+          minimum: 1
+        excerpt:
+          type: string
+          maxLength: 8192
