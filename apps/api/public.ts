@@ -1,5 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import { registerDiscovery } from "./discovery.ts";
+import { manifestEvidence, compatibility } from "./package-evidence.ts";
 
 export function repositoryName(input: unknown) {
   if (typeof input !== "string") return;
@@ -16,6 +17,7 @@ export function publicAnalysis(
   app: FastifyInstance,
   origin: string,
   send: typeof fetch,
+  graphPath?: string,
 ) {
   async function get(path: string, signal: AbortSignal, optional = false) {
     const r = await send("https://api.github.com/repos/" + path, {
@@ -43,6 +45,7 @@ export function publicAnalysis(
       language: typeof repo.language === "string" ? repo.language : "Unknown",
       packageName: "",
       dependencies: [] as string[],
+      evidence: undefined as ReturnType<typeof manifestEvidence> | undefined,
       sha: "",
       status: "Empty repository",
     };
@@ -81,9 +84,10 @@ export function publicAnalysis(
       !Array.isArray(pkg.dependencies)
     )
       base.dependencies = Object.keys(pkg.dependencies).filter(valid).sort();
+    base.evidence = manifestEvidence(pkg, base.dependencies);
     return { ...base, status: "Root manifest read" };
   }
-  registerDiscovery(app,origin,send,repositoryName);
+  registerDiscovery(app, origin, send, repositoryName, graphPath);
   let running = false;
   app.post("/account/public-analysis", async (req, res) => {
     if (
@@ -113,7 +117,12 @@ export function publicAnalysis(
             return res.code(503).send({ error: "retry_later" });
           results.push({
             name,
-            status: "Public access or revision unavailable",
+            status:
+              e instanceof Error &&
+              (e.cause as { code?: string } | undefined)?.code === "EACCES"
+                ? "Server network access to GitHub denied"
+                : "Public access or revision unavailable",
+            evidence: undefined,
             sha: "",
             language: "",
             dependencies: [],
@@ -131,6 +140,10 @@ export function publicAnalysis(
             to: b.name,
             pkg,
             ambiguous: targets.length > 1,
+            compatibility: compatibility(
+              b.evidence?.version,
+              a.evidence?.ranges[pkg],
+            ),
           }));
         }),
       );

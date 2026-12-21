@@ -39,10 +39,11 @@ export function accounts(
   env: NodeJS.ProcessEnv = process.env,
   send: typeof fetch = fetch,
   now = Date.now,
+  graphPath?: string,
 ) {
   const sessions = new Map<string, Session>(),
     flows = new Map<string, Flow>();
-  publicAnalysis(app, origin, send);
+  publicAnalysis(app, origin, send, graphPath);
   const slug = env.GITHUB_APP_SLUG;
   const config = {
     google: {

@@ -1,0 +1,137 @@
+.serviceView {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(335px, 33%);
+  min-height: 0;
+  flex: 1;
+  background: #090714;
+}
+.serviceView section {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  padding: 22px;
+}
+.svcStats,
+.svcTools {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.svcStats button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 13px;
+  color: #d7cce9;
+}
+.svcStats strong {
+  font: 700 27px Rajdhani;
+  color: #c498ff;
+}
+.svcStats button:first-child strong,
+.svcGood {
+  color: #72e8ce;
+}
+.svcTools input,
+.svcTools select {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  background: #171128;
+  color: #ede5ff;
+  border: 1px solid #453058;
+  border-radius: 9px;
+  padding: 12px;
+  font: 14px "Space Grotesk";
+}
+.svcList {
+  overflow: auto;
+  min-height: 0;
+  padding-right: 6px;
+}
+.serviceView .svcItem {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 110px 60px;
+  width: 100%;
+  gap: 10px;
+  align-items: center;
+  overflow-wrap: anywhere;
+  padding: 14px;
+  text-align: left;
+  background: #130f21;
+  border: 1px solid #322646;
+  margin: 7px 0;
+  color: #e7defb;
+  font-size: 13px;
+}
+.svcItem strong {
+  font: 600 15px "Space Grotesk";
+}
+.serviceView .svcItem:is(:hover, [aria-pressed="true"]) {
+  background: linear-gradient(105deg, #382059, #1c142d);
+  border-color: #ae7ff6;
+}
+.serviceView small {
+  font-size: 11px;
+  color: #bfb1dc;
+  display: block;
+  letter-spacing: 0.4px;
+  margin: 6px 0;
+}
+.svcVerb {
+  color: #c5a3ff;
+  background: #9b63fa24;
+  border-radius: 6px;
+  text-align: center;
+  padding: 6px;
+  font:
+    600 12px Consolas,
+    monospace;
+}
+.svcWarn {
+  color: #ffd08d;
+}
+.serviceView aside code,
+.serviceView aside a {
+  display: block;
+  margin: 6px 0 10px;
+  color: #90eddf;
+  background: #0c0815;
+  padding: 10px;
+  font:
+    13px Consolas,
+    monospace;
+  white-space: pre-wrap;
+}
+.svcProof {
+  border-top: 1px solid #48345d;
+  padding: 7px 0;
+}
+.svcProof p {
+  font-size: 13px;
+}
+@media (max-width: 850px) {
+  .serviceView {
+    display: block;
+    overflow: auto;
+  }
+  .svcStats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .serviceView section {
+    padding: 11px;
+  }
+  .serviceView .svcItem {
+    grid-template-columns: 54px 1fr;
+  }
+  .svcList {
+    max-height: 44dvh;
+  }
+  .svcTools {
+    flex-direction: column;
+  }
+}

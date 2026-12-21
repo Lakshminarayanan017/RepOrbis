@@ -5,7 +5,11 @@ import { fixtures } from "../worker/fixtures.ts";
 import { createStore } from "../../packages/core/store.ts";
 import { randomUUID } from "node:crypto";
 import { readFileSync, existsSync } from "node:fs";
-export function demo(port: number, store?: ReturnType<typeof createStore>) {
+export function demo(
+  port: number,
+  store?: ReturnType<typeof createStore>,
+  graphPath?: string,
+) {
   const host = "127.0.0.1";
   const token = randomUUID();
   const app = server(
@@ -39,7 +43,14 @@ export function demo(port: number, store?: ReturnType<typeof createStore>) {
       )
       .header("X-Content-Type-Options", "nosniff");
   });
-  accounts(app, "http://" + host + ":" + port, accountSettings());
+  accounts(
+    app,
+    "http://" + host + ":" + port,
+    accountSettings(),
+    fetch,
+    Date.now,
+    graphPath,
+  );
   app.get("/account", (_, res) =>
     res
       .type("text/html")

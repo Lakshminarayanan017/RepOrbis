@@ -1,0 +1,6028 @@
+{
+  "maps": [
+    [
+      "shop/payments",
+      {
+        "nodes": [
+          {
+            "id": 0,
+            "kind": "file",
+            "name": "index.js",
+            "file": "index.js",
+            "line": 1
+          },
+          {
+            "id": 1,
+            "kind": "function",
+            "name": "charge",
+            "file": "index.js",
+            "line": 1
+          },
+          {
+            "id": 2,
+            "kind": "function",
+            "name": "retryPayment",
+            "file": "index.js",
+            "line": 2
+          },
+          {
+            "id": 3,
+            "kind": "function",
+            "name": "renewPlan",
+            "file": "index.js",
+            "line": 3
+          },
+          {
+            "id": 4,
+            "kind": "function",
+            "name": "readAuthorizeCard",
+            "file": "index.js",
+            "line": 8
+          },
+          {
+            "id": 5,
+            "kind": "function",
+            "name": "checkAuthorizeCard",
+            "file": "index.js",
+            "line": 9
+          },
+          {
+            "id": 6,
+            "kind": "function",
+            "name": "logAuthorizeCard",
+            "file": "index.js",
+            "line": 10
+          },
+          {
+            "id": 7,
+            "kind": "function",
+            "name": "authorizeCard",
+            "file": "index.js",
+            "line": 11
+          },
+          {
+            "id": 8,
+            "kind": "function",
+            "name": "sendAuthorizeCard",
+            "file": "index.js",
+            "line": 12
+          },
+          {
+            "id": 9,
+            "kind": "function",
+            "name": "handleAuthorizeCard",
+            "file": "index.js",
+            "line": 13
+          },
+          {
+            "id": 10,
+            "kind": "function",
+            "name": "readValidateToken",
+            "file": "index.js",
+            "line": 15
+          },
+          {
+            "id": 11,
+            "kind": "function",
+            "name": "checkValidateToken",
+            "file": "index.js",
+            "line": 16
+          },
+          {
+            "id": 12,
+            "kind": "function",
+            "name": "logValidateToken",
+            "file": "index.js",
+            "line": 17
+          },
+          {
+            "id": 13,
+            "kind": "function",
+            "name": "validateToken",
+            "file": "index.js",
+            "line": 18
+          },
+          {
+            "id": 14,
+            "kind": "function",
+            "name": "sendValidateToken",
+            "file": "index.js",
+            "line": 19
+          },
+          {
+            "id": 15,
+            "kind": "function",
+            "name": "handleValidateToken",
+            "file": "index.js",
+            "line": 20
+          },
+          {
+            "id": 16,
+            "kind": "function",
+            "name": "readReserveFunds",
+            "file": "index.js",
+            "line": 22
+          },
+          {
+            "id": 17,
+            "kind": "function",
+            "name": "checkReserveFunds",
+            "file": "index.js",
+            "line": 23
+          },
+          {
+            "id": 18,
+            "kind": "function",
+            "name": "logReserveFunds",
+            "file": "index.js",
+            "line": 24
+          },
+          {
+            "id": 19,
+            "kind": "function",
+            "name": "reserveFunds",
+            "file": "index.js",
+            "line": 25
+          },
+          {
+            "id": 20,
+            "kind": "function",
+            "name": "sendReserveFunds",
+            "file": "index.js",
+            "line": 26
+          },
+          {
+            "id": 21,
+            "kind": "function",
+            "name": "handleReserveFunds",
+            "file": "index.js",
+            "line": 27
+          },
+          {
+            "id": 22,
+            "kind": "function",
+            "name": "readSettleLedger",
+            "file": "index.js",
+            "line": 29
+          },
+          {
+            "id": 23,
+            "kind": "function",
+            "name": "checkSettleLedger",
+            "file": "index.js",
+            "line": 30
+          },
+          {
+            "id": 24,
+            "kind": "function",
+            "name": "logSettleLedger",
+            "file": "index.js",
+            "line": 31
+          },
+          {
+            "id": 25,
+            "kind": "function",
+            "name": "settleLedger",
+            "file": "index.js",
+            "line": 32
+          },
+          {
+            "id": 26,
+            "kind": "function",
+            "name": "sendSettleLedger",
+            "file": "index.js",
+            "line": 33
+          },
+          {
+            "id": 27,
+            "kind": "function",
+            "name": "handleSettleLedger",
+            "file": "index.js",
+            "line": 34
+          },
+          {
+            "id": 28,
+            "kind": "function",
+            "name": "readIssueReceipt",
+            "file": "index.js",
+            "line": 36
+          },
+          {
+            "id": 29,
+            "kind": "function",
+            "name": "checkIssueReceipt",
+            "file": "index.js",
+            "line": 37
+          },
+          {
+            "id": 30,
+            "kind": "function",
+            "name": "logIssueReceipt",
+            "file": "index.js",
+            "line": 38
+          },
+          {
+            "id": 31,
+            "kind": "function",
+            "name": "issueReceipt",
+            "file": "index.js",
+            "line": 39
+          },
+          {
+            "id": 32,
+            "kind": "function",
+            "name": "sendIssueReceipt",
+            "file": "index.js",
+            "line": 40
+          },
+          {
+            "id": 33,
+            "kind": "function",
+            "name": "handleIssueReceipt",
+            "file": "index.js",
+            "line": 41
+          },
+          {
+            "id": 34,
+            "kind": "function",
+            "name": "readRefundOrder",
+            "file": "index.js",
+            "line": 43
+          },
+          {
+            "id": 35,
+            "kind": "function",
+            "name": "checkRefundOrder",
+            "file": "index.js",
+            "line": 44
+          },
+          {
+            "id": 36,
+            "kind": "function",
+            "name": "logRefundOrder",
+            "file": "index.js",
+            "line": 45
+          },
+          {
+            "id": 37,
+            "kind": "function",
+            "name": "refundOrder",
+            "file": "index.js",
+            "line": 46
+          },
+          {
+            "id": 38,
+            "kind": "function",
+            "name": "sendRefundOrder",
+            "file": "index.js",
+            "line": 47
+          },
+          {
+            "id": 39,
+            "kind": "function",
+            "name": "handleRefundOrder",
+            "file": "index.js",
+            "line": 48
+          },
+          {
+            "id": 40,
+            "kind": "function",
+            "name": "readVerifyMerchant",
+            "file": "index.js",
+            "line": 50
+          },
+          {
+            "id": 41,
+            "kind": "function",
+            "name": "checkVerifyMerchant",
+            "file": "index.js",
+            "line": 51
+          },
+          {
+            "id": 42,
+            "kind": "function",
+            "name": "logVerifyMerchant",
+            "file": "index.js",
+            "line": 52
+          },
+          {
+            "id": 43,
+            "kind": "function",
+            "name": "verifyMerchant",
+            "file": "index.js",
+            "line": 53
+          },
+          {
+            "id": 44,
+            "kind": "function",
+            "name": "sendVerifyMerchant",
+            "file": "index.js",
+            "line": 54
+          },
+          {
+            "id": 45,
+            "kind": "function",
+            "name": "handleVerifyMerchant",
+            "file": "index.js",
+            "line": 55
+          },
+          {
+            "id": 46,
+            "kind": "function",
+            "name": "readRecordTransfer",
+            "file": "index.js",
+            "line": 57
+          },
+          {
+            "id": 47,
+            "kind": "function",
+            "name": "checkRecordTransfer",
+            "file": "index.js",
+            "line": 58
+          },
+          {
+            "id": 48,
+            "kind": "function",
+            "name": "logRecordTransfer",
+            "file": "index.js",
+            "line": 59
+          },
+          {
+            "id": 49,
+            "kind": "function",
+            "name": "recordTransfer",
+            "file": "index.js",
+            "line": 60
+          },
+          {
+            "id": 50,
+            "kind": "function",
+            "name": "sendRecordTransfer",
+            "file": "index.js",
+            "line": 61
+          },
+          {
+            "id": 51,
+            "kind": "function",
+            "name": "handleRecordTransfer",
+            "file": "index.js",
+            "line": 62
+          },
+          {
+            "id": 52,
+            "kind": "route",
+            "name": "POST /api/payments/authorizeCard",
+            "file": "index.js",
+            "line": 14
+          },
+          {
+            "id": 53,
+            "kind": "route",
+            "name": "POST /api/payments/validateToken",
+            "file": "index.js",
+            "line": 21
+          },
+          {
+            "id": 54,
+            "kind": "route",
+            "name": "POST /api/payments/reserveFunds",
+            "file": "index.js",
+            "line": 28
+          },
+          {
+            "id": 55,
+            "kind": "route",
+            "name": "POST /api/payments/settleLedger",
+            "file": "index.js",
+            "line": 35
+          },
+          {
+            "id": 56,
+            "kind": "route",
+            "name": "POST /api/payments/issueReceipt",
+            "file": "index.js",
+            "line": 42
+          },
+          {
+            "id": 57,
+            "kind": "route",
+            "name": "POST /api/payments/refundOrder",
+            "file": "index.js",
+            "line": 49
+          },
+          {
+            "id": 58,
+            "kind": "route",
+            "name": "POST /api/payments/verifyMerchant",
+            "file": "index.js",
+            "line": 56
+          },
+          {
+            "id": 59,
+            "kind": "route",
+            "name": "POST /api/payments/recordTransfer",
+            "file": "index.js",
+            "line": 63
+          }
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "kind": "defines",
+            "line": 1
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "kind": "defines",
+            "line": 2
+          },
+          {
+            "from": 0,
+            "to": 3,
+            "kind": "defines",
+            "line": 3
+          },
+          {
+            "from": 0,
+            "to": 4,
+            "kind": "defines",
+            "line": 8
+          },
+          {
+            "from": 0,
+            "to": 5,
+            "kind": "defines",
+            "line": 9
+          },
+          {
+            "from": 0,
+            "to": 6,
+            "kind": "defines",
+            "line": 10
+          },
+          {
+            "from": 0,
+            "to": 7,
+            "kind": "defines",
+            "line": 11
+          },
+          {
+            "from": 0,
+            "to": 8,
+            "kind": "defines",
+            "line": 12
+          },
+          {
+            "from": 0,
+            "to": 9,
+            "kind": "defines",
+            "line": 13
+          },
+          {
+            "from": 0,
+            "to": 10,
+            "kind": "defines",
+            "line": 15
+          },
+          {
+            "from": 0,
+            "to": 11,
+            "kind": "defines",
+            "line": 16
+          },
+          {
+            "from": 0,
+            "to": 12,
+            "kind": "defines",
+            "line": 17
+          },
+          {
+            "from": 0,
+            "to": 13,
+            "kind": "defines",
+            "line": 18
+          },
+          {
+            "from": 0,
+            "to": 14,
+            "kind": "defines",
+            "line": 19
+          },
+          {
+            "from": 0,
+            "to": 15,
+            "kind": "defines",
+            "line": 20
+          },
+          {
+            "from": 0,
+            "to": 16,
+            "kind": "defines",
+            "line": 22
+          },
+          {
+            "from": 0,
+            "to": 17,
+            "kind": "defines",
+            "line": 23
+          },
+          {
+            "from": 0,
+            "to": 18,
+            "kind": "defines",
+            "line": 24
+          },
+          {
+            "from": 0,
+            "to": 19,
+            "kind": "defines",
+            "line": 25
+          },
+          {
+            "from": 0,
+            "to": 20,
+            "kind": "defines",
+            "line": 26
+          },
+          {
+            "from": 0,
+            "to": 21,
+            "kind": "defines",
+            "line": 27
+          },
+          {
+            "from": 0,
+            "to": 22,
+            "kind": "defines",
+            "line": 29
+          },
+          {
+            "from": 0,
+            "to": 23,
+            "kind": "defines",
+            "line": 30
+          },
+          {
+            "from": 0,
+            "to": 24,
+            "kind": "defines",
+            "line": 31
+          },
+          {
+            "from": 0,
+            "to": 25,
+            "kind": "defines",
+            "line": 32
+          },
+          {
+            "from": 0,
+            "to": 26,
+            "kind": "defines",
+            "line": 33
+          },
+          {
+            "from": 0,
+            "to": 27,
+            "kind": "defines",
+            "line": 34
+          },
+          {
+            "from": 0,
+            "to": 28,
+            "kind": "defines",
+            "line": 36
+          },
+          {
+            "from": 0,
+            "to": 29,
+            "kind": "defines",
+            "line": 37
+          },
+          {
+            "from": 0,
+            "to": 30,
+            "kind": "defines",
+            "line": 38
+          },
+          {
+            "from": 0,
+            "to": 31,
+            "kind": "defines",
+            "line": 39
+          },
+          {
+            "from": 0,
+            "to": 32,
+            "kind": "defines",
+            "line": 40
+          },
+          {
+            "from": 0,
+            "to": 33,
+            "kind": "defines",
+            "line": 41
+          },
+          {
+            "from": 0,
+            "to": 34,
+            "kind": "defines",
+            "line": 43
+          },
+          {
+            "from": 0,
+            "to": 35,
+            "kind": "defines",
+            "line": 44
+          },
+          {
+            "from": 0,
+            "to": 36,
+            "kind": "defines",
+            "line": 45
+          },
+          {
+            "from": 0,
+            "to": 37,
+            "kind": "defines",
+            "line": 46
+          },
+          {
+            "from": 0,
+            "to": 38,
+            "kind": "defines",
+            "line": 47
+          },
+          {
+            "from": 0,
+            "to": 39,
+            "kind": "defines",
+            "line": 48
+          },
+          {
+            "from": 0,
+            "to": 40,
+            "kind": "defines",
+            "line": 50
+          },
+          {
+            "from": 0,
+            "to": 41,
+            "kind": "defines",
+            "line": 51
+          },
+          {
+            "from": 0,
+            "to": 42,
+            "kind": "defines",
+            "line": 52
+          },
+          {
+            "from": 0,
+            "to": 43,
+            "kind": "defines",
+            "line": 53
+          },
+          {
+            "from": 0,
+            "to": 44,
+            "kind": "defines",
+            "line": 54
+          },
+          {
+            "from": 0,
+            "to": 45,
+            "kind": "defines",
+            "line": 55
+          },
+          {
+            "from": 0,
+            "to": 46,
+            "kind": "defines",
+            "line": 57
+          },
+          {
+            "from": 0,
+            "to": 47,
+            "kind": "defines",
+            "line": 58
+          },
+          {
+            "from": 0,
+            "to": 48,
+            "kind": "defines",
+            "line": 59
+          },
+          {
+            "from": 0,
+            "to": 49,
+            "kind": "defines",
+            "line": 60
+          },
+          {
+            "from": 0,
+            "to": 50,
+            "kind": "defines",
+            "line": 61
+          },
+          {
+            "from": 0,
+            "to": 51,
+            "kind": "defines",
+            "line": 62
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "kind": "calls",
+            "line": 2
+          },
+          {
+            "from": 3,
+            "to": 1,
+            "kind": "calls",
+            "line": 3
+          },
+          {
+            "from": 5,
+            "to": 4,
+            "kind": "calls",
+            "line": 9
+          },
+          {
+            "from": 6,
+            "to": 4,
+            "kind": "calls",
+            "line": 10
+          },
+          {
+            "from": 7,
+            "to": 5,
+            "kind": "calls",
+            "line": 11
+          },
+          {
+            "from": 7,
+            "to": 6,
+            "kind": "calls",
+            "line": 11
+          },
+          {
+            "from": 7,
+            "to": 1,
+            "kind": "calls",
+            "line": 11
+          },
+          {
+            "from": 9,
+            "to": 7,
+            "kind": "calls",
+            "line": 13
+          },
+          {
+            "from": 9,
+            "to": 8,
+            "kind": "calls",
+            "line": 13
+          },
+          {
+            "from": 0,
+            "to": 52,
+            "kind": "route candidate",
+            "line": 14
+          },
+          {
+            "from": 52,
+            "to": 9,
+            "kind": "handler candidate",
+            "line": 14
+          },
+          {
+            "from": 11,
+            "to": 10,
+            "kind": "calls",
+            "line": 16
+          },
+          {
+            "from": 12,
+            "to": 10,
+            "kind": "calls",
+            "line": 17
+          },
+          {
+            "from": 13,
+            "to": 11,
+            "kind": "calls",
+            "line": 18
+          },
+          {
+            "from": 13,
+            "to": 12,
+            "kind": "calls",
+            "line": 18
+          },
+          {
+            "from": 13,
+            "to": 7,
+            "kind": "calls",
+            "line": 18
+          },
+          {
+            "from": 15,
+            "to": 13,
+            "kind": "calls",
+            "line": 20
+          },
+          {
+            "from": 15,
+            "to": 14,
+            "kind": "calls",
+            "line": 20
+          },
+          {
+            "from": 0,
+            "to": 53,
+            "kind": "route candidate",
+            "line": 21
+          },
+          {
+            "from": 53,
+            "to": 15,
+            "kind": "handler candidate",
+            "line": 21
+          },
+          {
+            "from": 17,
+            "to": 16,
+            "kind": "calls",
+            "line": 23
+          },
+          {
+            "from": 18,
+            "to": 16,
+            "kind": "calls",
+            "line": 24
+          },
+          {
+            "from": 19,
+            "to": 17,
+            "kind": "calls",
+            "line": 25
+          },
+          {
+            "from": 19,
+            "to": 18,
+            "kind": "calls",
+            "line": 25
+          },
+          {
+            "from": 19,
+            "to": 13,
+            "kind": "calls",
+            "line": 25
+          },
+          {
+            "from": 21,
+            "to": 19,
+            "kind": "calls",
+            "line": 27
+          },
+          {
+            "from": 21,
+            "to": 20,
+            "kind": "calls",
+            "line": 27
+          },
+          {
+            "from": 0,
+            "to": 54,
+            "kind": "route candidate",
+            "line": 28
+          },
+          {
+            "from": 54,
+            "to": 21,
+            "kind": "handler candidate",
+            "line": 28
+          },
+          {
+            "from": 23,
+            "to": 22,
+            "kind": "calls",
+            "line": 30
+          },
+          {
+            "from": 24,
+            "to": 22,
+            "kind": "calls",
+            "line": 31
+          },
+          {
+            "from": 25,
+            "to": 23,
+            "kind": "calls",
+            "line": 32
+          },
+          {
+            "from": 25,
+            "to": 24,
+            "kind": "calls",
+            "line": 32
+          },
+          {
+            "from": 25,
+            "to": 19,
+            "kind": "calls",
+            "line": 32
+          },
+          {
+            "from": 27,
+            "to": 25,
+            "kind": "calls",
+            "line": 34
+          },
+          {
+            "from": 27,
+            "to": 26,
+            "kind": "calls",
+            "line": 34
+          },
+          {
+            "from": 0,
+            "to": 55,
+            "kind": "route candidate",
+            "line": 35
+          },
+          {
+            "from": 55,
+            "to": 27,
+            "kind": "handler candidate",
+            "line": 35
+          },
+          {
+            "from": 29,
+            "to": 28,
+            "kind": "calls",
+            "line": 37
+          },
+          {
+            "from": 30,
+            "to": 28,
+            "kind": "calls",
+            "line": 38
+          },
+          {
+            "from": 31,
+            "to": 29,
+            "kind": "calls",
+            "line": 39
+          },
+          {
+            "from": 31,
+            "to": 30,
+            "kind": "calls",
+            "line": 39
+          },
+          {
+            "from": 31,
+            "to": 25,
+            "kind": "calls",
+            "line": 39
+          },
+          {
+            "from": 33,
+            "to": 31,
+            "kind": "calls",
+            "line": 41
+          },
+          {
+            "from": 33,
+            "to": 32,
+            "kind": "calls",
+            "line": 41
+          },
+          {
+            "from": 0,
+            "to": 56,
+            "kind": "route candidate",
+            "line": 42
+          },
+          {
+            "from": 56,
+            "to": 33,
+            "kind": "handler candidate",
+            "line": 42
+          },
+          {
+            "from": 35,
+            "to": 34,
+            "kind": "calls",
+            "line": 44
+          },
+          {
+            "from": 36,
+            "to": 34,
+            "kind": "calls",
+            "line": 45
+          },
+          {
+            "from": 37,
+            "to": 35,
+            "kind": "calls",
+            "line": 46
+          },
+          {
+            "from": 37,
+            "to": 36,
+            "kind": "calls",
+            "line": 46
+          },
+          {
+            "from": 37,
+            "to": 31,
+            "kind": "calls",
+            "line": 46
+          },
+          {
+            "from": 39,
+            "to": 37,
+            "kind": "calls",
+            "line": 48
+          },
+          {
+            "from": 39,
+            "to": 38,
+            "kind": "calls",
+            "line": 48
+          },
+          {
+            "from": 0,
+            "to": 57,
+            "kind": "route candidate",
+            "line": 49
+          },
+          {
+            "from": 57,
+            "to": 39,
+            "kind": "handler candidate",
+            "line": 49
+          },
+          {
+            "from": 41,
+            "to": 40,
+            "kind": "calls",
+            "line": 51
+          },
+          {
+            "from": 42,
+            "to": 40,
+            "kind": "calls",
+            "line": 52
+          },
+          {
+            "from": 43,
+            "to": 41,
+            "kind": "calls",
+            "line": 53
+          },
+          {
+            "from": 43,
+            "to": 42,
+            "kind": "calls",
+            "line": 53
+          },
+          {
+            "from": 43,
+            "to": 37,
+            "kind": "calls",
+            "line": 53
+          },
+          {
+            "from": 45,
+            "to": 43,
+            "kind": "calls",
+            "line": 55
+          },
+          {
+            "from": 45,
+            "to": 44,
+            "kind": "calls",
+            "line": 55
+          },
+          {
+            "from": 0,
+            "to": 58,
+            "kind": "route candidate",
+            "line": 56
+          },
+          {
+            "from": 58,
+            "to": 45,
+            "kind": "handler candidate",
+            "line": 56
+          },
+          {
+            "from": 47,
+            "to": 46,
+            "kind": "calls",
+            "line": 58
+          },
+          {
+            "from": 48,
+            "to": 46,
+            "kind": "calls",
+            "line": 59
+          },
+          {
+            "from": 49,
+            "to": 47,
+            "kind": "calls",
+            "line": 60
+          },
+          {
+            "from": 49,
+            "to": 48,
+            "kind": "calls",
+            "line": 60
+          },
+          {
+            "from": 49,
+            "to": 43,
+            "kind": "calls",
+            "line": 60
+          },
+          {
+            "from": 51,
+            "to": 49,
+            "kind": "calls",
+            "line": 62
+          },
+          {
+            "from": 51,
+            "to": 50,
+            "kind": "calls",
+            "line": 62
+          },
+          {
+            "from": 0,
+            "to": 59,
+            "kind": "route candidate",
+            "line": 63
+          },
+          {
+            "from": 59,
+            "to": 51,
+            "kind": "handler candidate",
+            "line": 63
+          }
+        ],
+        "invalid": [],
+        "omitted": 0,
+        "unresolvedCalls": 33,
+        "unresolvedImports": 2,
+        "reasons": {
+          "Unbound identifier": {
+            "count": 9,
+            "examples": [
+              {
+                "file": "index.js",
+                "line": 5
+              },
+              {
+                "file": "index.js",
+                "line": 12
+              },
+              {
+                "file": "index.js",
+                "line": 19
+              }
+            ]
+          },
+          "Unknown receiver or member": {
+            "count": 24,
+            "examples": [
+              {
+                "file": "index.js",
+                "line": 8
+              },
+              {
+                "file": "index.js",
+                "line": 10
+              },
+              {
+                "file": "index.js",
+                "line": 14
+              }
+            ]
+          }
+        },
+        "scopes": {
+          "Other source": {
+            "resolved": 58,
+            "unresolved": 33
+          }
+        },
+        "packages": [
+          {
+            "pkg": "express",
+            "file": 0,
+            "line": 4,
+            "kind": "import"
+          },
+          {
+            "pkg": "@prisma/client",
+            "file": 0,
+            "line": 6,
+            "kind": "import"
+          }
+        ],
+        "packageCalls": [
+          {
+            "pkg": "express",
+            "key": "default",
+            "format": "esm",
+            "caller": 0,
+            "line": 5
+          }
+        ],
+        "requests": [
+          {
+            "caller": 8,
+            "signature": "POST /api/subscriptions/enrollMember",
+            "line": 12
+          },
+          {
+            "caller": 14,
+            "signature": "POST /api/subscriptions/scheduleRenewal",
+            "line": 19
+          },
+          {
+            "caller": 20,
+            "signature": "POST /api/subscriptions/checkTrial",
+            "line": 26
+          },
+          {
+            "caller": 26,
+            "signature": "POST /api/subscriptions/updatePlan",
+            "line": 33
+          },
+          {
+            "caller": 32,
+            "signature": "POST /api/subscriptions/previewInvoice",
+            "line": 40
+          },
+          {
+            "caller": 38,
+            "signature": "POST /api/subscriptions/syncBilling",
+            "line": 47
+          },
+          {
+            "caller": 44,
+            "signature": "POST /api/subscriptions/pauseAccount",
+            "line": 54
+          },
+          {
+            "caller": 50,
+            "signature": "POST /api/subscriptions/cancelPlan",
+            "line": 61
+          }
+        ],
+        "database": [
+          {
+            "model": "payment",
+            "method": "findMany",
+            "action": "read",
+            "caller": 4,
+            "line": 8
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 6,
+            "line": 10
+          },
+          {
+            "model": "payment",
+            "method": "findMany",
+            "action": "read",
+            "caller": 10,
+            "line": 15
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 12,
+            "line": 17
+          },
+          {
+            "model": "payment",
+            "method": "findMany",
+            "action": "read",
+            "caller": 16,
+            "line": 22
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 18,
+            "line": 24
+          },
+          {
+            "model": "payment",
+            "method": "findMany",
+            "action": "read",
+            "caller": 22,
+            "line": 29
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 24,
+            "line": 31
+          },
+          {
+            "model": "payment",
+            "method": "findMany",
+            "action": "read",
+            "caller": 28,
+            "line": 36
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 30,
+            "line": 38
+          },
+          {
+            "model": "payment",
+            "method": "findMany",
+            "action": "read",
+            "caller": 34,
+            "line": 43
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 36,
+            "line": 45
+          },
+          {
+            "model": "payment",
+            "method": "findMany",
+            "action": "read",
+            "caller": 40,
+            "line": 50
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 42,
+            "line": 52
+          },
+          {
+            "model": "payment",
+            "method": "findMany",
+            "action": "read",
+            "caller": 46,
+            "line": 57
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 48,
+            "line": 59
+          }
+        ],
+        "contracts": {
+          "specs": [
+            {
+              "file": "openapi.yaml",
+              "title": "Payments API",
+              "version": "3.1.0",
+              "operations": [
+                {
+                  "method": "POST",
+                  "path": "/api/payments/authorizeCard",
+                  "operationId": "authorizeCard",
+                  "line": 7
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/payments/validateToken",
+                  "operationId": "validateToken",
+                  "line": 12
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/payments/reserveFunds",
+                  "operationId": "reserveFunds",
+                  "line": 17
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/payments/settleLedger",
+                  "operationId": "settleLedger",
+                  "line": 22
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/payments/issueReceipt",
+                  "operationId": "issueReceipt",
+                  "line": 27
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/payments/refundOrder",
+                  "operationId": "refundOrder",
+                  "line": 32
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/payments/verifyMerchant",
+                  "operationId": "verifyMerchant",
+                  "line": 37
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/payments/recordTransfer",
+                  "operationId": "recordTransfer",
+                  "line": 42
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/payments/voidPayment",
+                  "operationId": "voidPayment",
+                  "line": 47
+                }
+              ],
+              "skipped": 0
+            }
+          ],
+          "rejected": [],
+          "omitted": 0
+        },
+        "packageExports": [
+          {
+            "path": "index.js",
+            "key": "charge",
+            "format": "esm",
+            "id": 1
+          }
+        ],
+        "contractSkipped": 0,
+        "contractFailed": [],
+        "failed": [],
+        "skipped": {
+          "limit": 0,
+          "excluded": 0,
+          "unsafe": 0
+        },
+        "pins": {},
+        "lockUnavailable": false,
+        "eligible": 1,
+        "unscanned": 0,
+        "oversized": 0,
+        "truncated": false
+      }
+    ],
+    [
+      "shop/checkout",
+      {
+        "nodes": [
+          {
+            "id": 0,
+            "kind": "file",
+            "name": "index.js",
+            "file": "index.js",
+            "line": 1
+          },
+          {
+            "id": 1,
+            "kind": "function",
+            "name": "placeOrder",
+            "file": "index.js",
+            "line": 2
+          },
+          {
+            "id": 2,
+            "kind": "function",
+            "name": "createInvoice",
+            "file": "index.js",
+            "line": 3
+          },
+          {
+            "id": 3,
+            "kind": "function",
+            "name": "confirmCart",
+            "file": "index.js",
+            "line": 4
+          },
+          {
+            "id": 4,
+            "kind": "function",
+            "name": "readPrepareCart",
+            "file": "index.js",
+            "line": 9
+          },
+          {
+            "id": 5,
+            "kind": "function",
+            "name": "checkPrepareCart",
+            "file": "index.js",
+            "line": 10
+          },
+          {
+            "id": 6,
+            "kind": "function",
+            "name": "logPrepareCart",
+            "file": "index.js",
+            "line": 11
+          },
+          {
+            "id": 7,
+            "kind": "function",
+            "name": "prepareCart",
+            "file": "index.js",
+            "line": 12
+          },
+          {
+            "id": 8,
+            "kind": "function",
+            "name": "sendPrepareCart",
+            "file": "index.js",
+            "line": 13
+          },
+          {
+            "id": 9,
+            "kind": "function",
+            "name": "handlePrepareCart",
+            "file": "index.js",
+            "line": 14
+          },
+          {
+            "id": 10,
+            "kind": "function",
+            "name": "readApplyCoupon",
+            "file": "index.js",
+            "line": 16
+          },
+          {
+            "id": 11,
+            "kind": "function",
+            "name": "checkApplyCoupon",
+            "file": "index.js",
+            "line": 17
+          },
+          {
+            "id": 12,
+            "kind": "function",
+            "name": "logApplyCoupon",
+            "file": "index.js",
+            "line": 18
+          },
+          {
+            "id": 13,
+            "kind": "function",
+            "name": "applyCoupon",
+            "file": "index.js",
+            "line": 19
+          },
+          {
+            "id": 14,
+            "kind": "function",
+            "name": "sendApplyCoupon",
+            "file": "index.js",
+            "line": 20
+          },
+          {
+            "id": 15,
+            "kind": "function",
+            "name": "handleApplyCoupon",
+            "file": "index.js",
+            "line": 21
+          },
+          {
+            "id": 16,
+            "kind": "function",
+            "name": "readQuoteShipping",
+            "file": "index.js",
+            "line": 23
+          },
+          {
+            "id": 17,
+            "kind": "function",
+            "name": "checkQuoteShipping",
+            "file": "index.js",
+            "line": 24
+          },
+          {
+            "id": 18,
+            "kind": "function",
+            "name": "logQuoteShipping",
+            "file": "index.js",
+            "line": 25
+          },
+          {
+            "id": 19,
+            "kind": "function",
+            "name": "quoteShipping",
+            "file": "index.js",
+            "line": 26
+          },
+          {
+            "id": 20,
+            "kind": "function",
+            "name": "sendQuoteShipping",
+            "file": "index.js",
+            "line": 27
+          },
+          {
+            "id": 21,
+            "kind": "function",
+            "name": "handleQuoteShipping",
+            "file": "index.js",
+            "line": 28
+          },
+          {
+            "id": 22,
+            "kind": "function",
+            "name": "readConfirmAddress",
+            "file": "index.js",
+            "line": 30
+          },
+          {
+            "id": 23,
+            "kind": "function",
+            "name": "checkConfirmAddress",
+            "file": "index.js",
+            "line": 31
+          },
+          {
+            "id": 24,
+            "kind": "function",
+            "name": "logConfirmAddress",
+            "file": "index.js",
+            "line": 32
+          },
+          {
+            "id": 25,
+            "kind": "function",
+            "name": "confirmAddress",
+            "file": "index.js",
+            "line": 33
+          },
+          {
+            "id": 26,
+            "kind": "function",
+            "name": "sendConfirmAddress",
+            "file": "index.js",
+            "line": 34
+          },
+          {
+            "id": 27,
+            "kind": "function",
+            "name": "handleConfirmAddress",
+            "file": "index.js",
+            "line": 35
+          },
+          {
+            "id": 28,
+            "kind": "function",
+            "name": "readCalculateTax",
+            "file": "index.js",
+            "line": 37
+          },
+          {
+            "id": 29,
+            "kind": "function",
+            "name": "checkCalculateTax",
+            "file": "index.js",
+            "line": 38
+          },
+          {
+            "id": 30,
+            "kind": "function",
+            "name": "logCalculateTax",
+            "file": "index.js",
+            "line": 39
+          },
+          {
+            "id": 31,
+            "kind": "function",
+            "name": "calculateTax",
+            "file": "index.js",
+            "line": 40
+          },
+          {
+            "id": 32,
+            "kind": "function",
+            "name": "sendCalculateTax",
+            "file": "index.js",
+            "line": 41
+          },
+          {
+            "id": 33,
+            "kind": "function",
+            "name": "handleCalculateTax",
+            "file": "index.js",
+            "line": 42
+          },
+          {
+            "id": 34,
+            "kind": "function",
+            "name": "readHoldStock",
+            "file": "index.js",
+            "line": 44
+          },
+          {
+            "id": 35,
+            "kind": "function",
+            "name": "checkHoldStock",
+            "file": "index.js",
+            "line": 45
+          },
+          {
+            "id": 36,
+            "kind": "function",
+            "name": "logHoldStock",
+            "file": "index.js",
+            "line": 46
+          },
+          {
+            "id": 37,
+            "kind": "function",
+            "name": "holdStock",
+            "file": "index.js",
+            "line": 47
+          },
+          {
+            "id": 38,
+            "kind": "function",
+            "name": "sendHoldStock",
+            "file": "index.js",
+            "line": 48
+          },
+          {
+            "id": 39,
+            "kind": "function",
+            "name": "handleHoldStock",
+            "file": "index.js",
+            "line": 49
+          },
+          {
+            "id": 40,
+            "kind": "function",
+            "name": "readSaveOrder",
+            "file": "index.js",
+            "line": 51
+          },
+          {
+            "id": 41,
+            "kind": "function",
+            "name": "checkSaveOrder",
+            "file": "index.js",
+            "line": 52
+          },
+          {
+            "id": 42,
+            "kind": "function",
+            "name": "logSaveOrder",
+            "file": "index.js",
+            "line": 53
+          },
+          {
+            "id": 43,
+            "kind": "function",
+            "name": "saveOrder",
+            "file": "index.js",
+            "line": 54
+          },
+          {
+            "id": 44,
+            "kind": "function",
+            "name": "sendSaveOrder",
+            "file": "index.js",
+            "line": 55
+          },
+          {
+            "id": 45,
+            "kind": "function",
+            "name": "handleSaveOrder",
+            "file": "index.js",
+            "line": 56
+          },
+          {
+            "id": 46,
+            "kind": "function",
+            "name": "readNotifyBuyer",
+            "file": "index.js",
+            "line": 58
+          },
+          {
+            "id": 47,
+            "kind": "function",
+            "name": "checkNotifyBuyer",
+            "file": "index.js",
+            "line": 59
+          },
+          {
+            "id": 48,
+            "kind": "function",
+            "name": "logNotifyBuyer",
+            "file": "index.js",
+            "line": 60
+          },
+          {
+            "id": 49,
+            "kind": "function",
+            "name": "notifyBuyer",
+            "file": "index.js",
+            "line": 61
+          },
+          {
+            "id": 50,
+            "kind": "function",
+            "name": "sendNotifyBuyer",
+            "file": "index.js",
+            "line": 62
+          },
+          {
+            "id": 51,
+            "kind": "function",
+            "name": "handleNotifyBuyer",
+            "file": "index.js",
+            "line": 63
+          },
+          {
+            "id": 52,
+            "kind": "route",
+            "name": "POST /api/checkout/prepareCart",
+            "file": "index.js",
+            "line": 15
+          },
+          {
+            "id": 53,
+            "kind": "route",
+            "name": "POST /api/checkout/applyCoupon",
+            "file": "index.js",
+            "line": 22
+          },
+          {
+            "id": 54,
+            "kind": "route",
+            "name": "POST /api/checkout/quoteShipping",
+            "file": "index.js",
+            "line": 29
+          },
+          {
+            "id": 55,
+            "kind": "route",
+            "name": "POST /api/checkout/confirmAddress",
+            "file": "index.js",
+            "line": 36
+          },
+          {
+            "id": 56,
+            "kind": "route",
+            "name": "POST /api/checkout/calculateTax",
+            "file": "index.js",
+            "line": 43
+          },
+          {
+            "id": 57,
+            "kind": "route",
+            "name": "POST /api/checkout/holdStock",
+            "file": "index.js",
+            "line": 50
+          },
+          {
+            "id": 58,
+            "kind": "route",
+            "name": "POST /api/checkout/saveOrder",
+            "file": "index.js",
+            "line": 57
+          },
+          {
+            "id": 59,
+            "kind": "route",
+            "name": "POST /api/checkout/notifyBuyer",
+            "file": "index.js",
+            "line": 64
+          }
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "kind": "defines",
+            "line": 2
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "kind": "defines",
+            "line": 3
+          },
+          {
+            "from": 0,
+            "to": 3,
+            "kind": "defines",
+            "line": 4
+          },
+          {
+            "from": 0,
+            "to": 4,
+            "kind": "defines",
+            "line": 9
+          },
+          {
+            "from": 0,
+            "to": 5,
+            "kind": "defines",
+            "line": 10
+          },
+          {
+            "from": 0,
+            "to": 6,
+            "kind": "defines",
+            "line": 11
+          },
+          {
+            "from": 0,
+            "to": 7,
+            "kind": "defines",
+            "line": 12
+          },
+          {
+            "from": 0,
+            "to": 8,
+            "kind": "defines",
+            "line": 13
+          },
+          {
+            "from": 0,
+            "to": 9,
+            "kind": "defines",
+            "line": 14
+          },
+          {
+            "from": 0,
+            "to": 10,
+            "kind": "defines",
+            "line": 16
+          },
+          {
+            "from": 0,
+            "to": 11,
+            "kind": "defines",
+            "line": 17
+          },
+          {
+            "from": 0,
+            "to": 12,
+            "kind": "defines",
+            "line": 18
+          },
+          {
+            "from": 0,
+            "to": 13,
+            "kind": "defines",
+            "line": 19
+          },
+          {
+            "from": 0,
+            "to": 14,
+            "kind": "defines",
+            "line": 20
+          },
+          {
+            "from": 0,
+            "to": 15,
+            "kind": "defines",
+            "line": 21
+          },
+          {
+            "from": 0,
+            "to": 16,
+            "kind": "defines",
+            "line": 23
+          },
+          {
+            "from": 0,
+            "to": 17,
+            "kind": "defines",
+            "line": 24
+          },
+          {
+            "from": 0,
+            "to": 18,
+            "kind": "defines",
+            "line": 25
+          },
+          {
+            "from": 0,
+            "to": 19,
+            "kind": "defines",
+            "line": 26
+          },
+          {
+            "from": 0,
+            "to": 20,
+            "kind": "defines",
+            "line": 27
+          },
+          {
+            "from": 0,
+            "to": 21,
+            "kind": "defines",
+            "line": 28
+          },
+          {
+            "from": 0,
+            "to": 22,
+            "kind": "defines",
+            "line": 30
+          },
+          {
+            "from": 0,
+            "to": 23,
+            "kind": "defines",
+            "line": 31
+          },
+          {
+            "from": 0,
+            "to": 24,
+            "kind": "defines",
+            "line": 32
+          },
+          {
+            "from": 0,
+            "to": 25,
+            "kind": "defines",
+            "line": 33
+          },
+          {
+            "from": 0,
+            "to": 26,
+            "kind": "defines",
+            "line": 34
+          },
+          {
+            "from": 0,
+            "to": 27,
+            "kind": "defines",
+            "line": 35
+          },
+          {
+            "from": 0,
+            "to": 28,
+            "kind": "defines",
+            "line": 37
+          },
+          {
+            "from": 0,
+            "to": 29,
+            "kind": "defines",
+            "line": 38
+          },
+          {
+            "from": 0,
+            "to": 30,
+            "kind": "defines",
+            "line": 39
+          },
+          {
+            "from": 0,
+            "to": 31,
+            "kind": "defines",
+            "line": 40
+          },
+          {
+            "from": 0,
+            "to": 32,
+            "kind": "defines",
+            "line": 41
+          },
+          {
+            "from": 0,
+            "to": 33,
+            "kind": "defines",
+            "line": 42
+          },
+          {
+            "from": 0,
+            "to": 34,
+            "kind": "defines",
+            "line": 44
+          },
+          {
+            "from": 0,
+            "to": 35,
+            "kind": "defines",
+            "line": 45
+          },
+          {
+            "from": 0,
+            "to": 36,
+            "kind": "defines",
+            "line": 46
+          },
+          {
+            "from": 0,
+            "to": 37,
+            "kind": "defines",
+            "line": 47
+          },
+          {
+            "from": 0,
+            "to": 38,
+            "kind": "defines",
+            "line": 48
+          },
+          {
+            "from": 0,
+            "to": 39,
+            "kind": "defines",
+            "line": 49
+          },
+          {
+            "from": 0,
+            "to": 40,
+            "kind": "defines",
+            "line": 51
+          },
+          {
+            "from": 0,
+            "to": 41,
+            "kind": "defines",
+            "line": 52
+          },
+          {
+            "from": 0,
+            "to": 42,
+            "kind": "defines",
+            "line": 53
+          },
+          {
+            "from": 0,
+            "to": 43,
+            "kind": "defines",
+            "line": 54
+          },
+          {
+            "from": 0,
+            "to": 44,
+            "kind": "defines",
+            "line": 55
+          },
+          {
+            "from": 0,
+            "to": 45,
+            "kind": "defines",
+            "line": 56
+          },
+          {
+            "from": 0,
+            "to": 46,
+            "kind": "defines",
+            "line": 58
+          },
+          {
+            "from": 0,
+            "to": 47,
+            "kind": "defines",
+            "line": 59
+          },
+          {
+            "from": 0,
+            "to": 48,
+            "kind": "defines",
+            "line": 60
+          },
+          {
+            "from": 0,
+            "to": 49,
+            "kind": "defines",
+            "line": 61
+          },
+          {
+            "from": 0,
+            "to": 50,
+            "kind": "defines",
+            "line": 62
+          },
+          {
+            "from": 0,
+            "to": 51,
+            "kind": "defines",
+            "line": 63
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "kind": "calls",
+            "line": 3
+          },
+          {
+            "from": 3,
+            "to": 1,
+            "kind": "calls",
+            "line": 4
+          },
+          {
+            "from": 5,
+            "to": 4,
+            "kind": "calls",
+            "line": 10
+          },
+          {
+            "from": 6,
+            "to": 4,
+            "kind": "calls",
+            "line": 11
+          },
+          {
+            "from": 7,
+            "to": 5,
+            "kind": "calls",
+            "line": 12
+          },
+          {
+            "from": 7,
+            "to": 6,
+            "kind": "calls",
+            "line": 12
+          },
+          {
+            "from": 7,
+            "to": 1,
+            "kind": "calls",
+            "line": 12
+          },
+          {
+            "from": 9,
+            "to": 7,
+            "kind": "calls",
+            "line": 14
+          },
+          {
+            "from": 9,
+            "to": 8,
+            "kind": "calls",
+            "line": 14
+          },
+          {
+            "from": 0,
+            "to": 52,
+            "kind": "route candidate",
+            "line": 15
+          },
+          {
+            "from": 52,
+            "to": 9,
+            "kind": "handler candidate",
+            "line": 15
+          },
+          {
+            "from": 11,
+            "to": 10,
+            "kind": "calls",
+            "line": 17
+          },
+          {
+            "from": 12,
+            "to": 10,
+            "kind": "calls",
+            "line": 18
+          },
+          {
+            "from": 13,
+            "to": 11,
+            "kind": "calls",
+            "line": 19
+          },
+          {
+            "from": 13,
+            "to": 12,
+            "kind": "calls",
+            "line": 19
+          },
+          {
+            "from": 13,
+            "to": 7,
+            "kind": "calls",
+            "line": 19
+          },
+          {
+            "from": 15,
+            "to": 13,
+            "kind": "calls",
+            "line": 21
+          },
+          {
+            "from": 15,
+            "to": 14,
+            "kind": "calls",
+            "line": 21
+          },
+          {
+            "from": 0,
+            "to": 53,
+            "kind": "route candidate",
+            "line": 22
+          },
+          {
+            "from": 53,
+            "to": 15,
+            "kind": "handler candidate",
+            "line": 22
+          },
+          {
+            "from": 17,
+            "to": 16,
+            "kind": "calls",
+            "line": 24
+          },
+          {
+            "from": 18,
+            "to": 16,
+            "kind": "calls",
+            "line": 25
+          },
+          {
+            "from": 19,
+            "to": 17,
+            "kind": "calls",
+            "line": 26
+          },
+          {
+            "from": 19,
+            "to": 18,
+            "kind": "calls",
+            "line": 26
+          },
+          {
+            "from": 19,
+            "to": 13,
+            "kind": "calls",
+            "line": 26
+          },
+          {
+            "from": 21,
+            "to": 19,
+            "kind": "calls",
+            "line": 28
+          },
+          {
+            "from": 21,
+            "to": 20,
+            "kind": "calls",
+            "line": 28
+          },
+          {
+            "from": 0,
+            "to": 54,
+            "kind": "route candidate",
+            "line": 29
+          },
+          {
+            "from": 54,
+            "to": 21,
+            "kind": "handler candidate",
+            "line": 29
+          },
+          {
+            "from": 23,
+            "to": 22,
+            "kind": "calls",
+            "line": 31
+          },
+          {
+            "from": 24,
+            "to": 22,
+            "kind": "calls",
+            "line": 32
+          },
+          {
+            "from": 25,
+            "to": 23,
+            "kind": "calls",
+            "line": 33
+          },
+          {
+            "from": 25,
+            "to": 24,
+            "kind": "calls",
+            "line": 33
+          },
+          {
+            "from": 25,
+            "to": 19,
+            "kind": "calls",
+            "line": 33
+          },
+          {
+            "from": 27,
+            "to": 25,
+            "kind": "calls",
+            "line": 35
+          },
+          {
+            "from": 27,
+            "to": 26,
+            "kind": "calls",
+            "line": 35
+          },
+          {
+            "from": 0,
+            "to": 55,
+            "kind": "route candidate",
+            "line": 36
+          },
+          {
+            "from": 55,
+            "to": 27,
+            "kind": "handler candidate",
+            "line": 36
+          },
+          {
+            "from": 29,
+            "to": 28,
+            "kind": "calls",
+            "line": 38
+          },
+          {
+            "from": 30,
+            "to": 28,
+            "kind": "calls",
+            "line": 39
+          },
+          {
+            "from": 31,
+            "to": 29,
+            "kind": "calls",
+            "line": 40
+          },
+          {
+            "from": 31,
+            "to": 30,
+            "kind": "calls",
+            "line": 40
+          },
+          {
+            "from": 31,
+            "to": 25,
+            "kind": "calls",
+            "line": 40
+          },
+          {
+            "from": 33,
+            "to": 31,
+            "kind": "calls",
+            "line": 42
+          },
+          {
+            "from": 33,
+            "to": 32,
+            "kind": "calls",
+            "line": 42
+          },
+          {
+            "from": 0,
+            "to": 56,
+            "kind": "route candidate",
+            "line": 43
+          },
+          {
+            "from": 56,
+            "to": 33,
+            "kind": "handler candidate",
+            "line": 43
+          },
+          {
+            "from": 35,
+            "to": 34,
+            "kind": "calls",
+            "line": 45
+          },
+          {
+            "from": 36,
+            "to": 34,
+            "kind": "calls",
+            "line": 46
+          },
+          {
+            "from": 37,
+            "to": 35,
+            "kind": "calls",
+            "line": 47
+          },
+          {
+            "from": 37,
+            "to": 36,
+            "kind": "calls",
+            "line": 47
+          },
+          {
+            "from": 37,
+            "to": 31,
+            "kind": "calls",
+            "line": 47
+          },
+          {
+            "from": 39,
+            "to": 37,
+            "kind": "calls",
+            "line": 49
+          },
+          {
+            "from": 39,
+            "to": 38,
+            "kind": "calls",
+            "line": 49
+          },
+          {
+            "from": 0,
+            "to": 57,
+            "kind": "route candidate",
+            "line": 50
+          },
+          {
+            "from": 57,
+            "to": 39,
+            "kind": "handler candidate",
+            "line": 50
+          },
+          {
+            "from": 41,
+            "to": 40,
+            "kind": "calls",
+            "line": 52
+          },
+          {
+            "from": 42,
+            "to": 40,
+            "kind": "calls",
+            "line": 53
+          },
+          {
+            "from": 43,
+            "to": 41,
+            "kind": "calls",
+            "line": 54
+          },
+          {
+            "from": 43,
+            "to": 42,
+            "kind": "calls",
+            "line": 54
+          },
+          {
+            "from": 43,
+            "to": 37,
+            "kind": "calls",
+            "line": 54
+          },
+          {
+            "from": 45,
+            "to": 43,
+            "kind": "calls",
+            "line": 56
+          },
+          {
+            "from": 45,
+            "to": 44,
+            "kind": "calls",
+            "line": 56
+          },
+          {
+            "from": 0,
+            "to": 58,
+            "kind": "route candidate",
+            "line": 57
+          },
+          {
+            "from": 58,
+            "to": 45,
+            "kind": "handler candidate",
+            "line": 57
+          },
+          {
+            "from": 47,
+            "to": 46,
+            "kind": "calls",
+            "line": 59
+          },
+          {
+            "from": 48,
+            "to": 46,
+            "kind": "calls",
+            "line": 60
+          },
+          {
+            "from": 49,
+            "to": 47,
+            "kind": "calls",
+            "line": 61
+          },
+          {
+            "from": 49,
+            "to": 48,
+            "kind": "calls",
+            "line": 61
+          },
+          {
+            "from": 49,
+            "to": 43,
+            "kind": "calls",
+            "line": 61
+          },
+          {
+            "from": 51,
+            "to": 49,
+            "kind": "calls",
+            "line": 63
+          },
+          {
+            "from": 51,
+            "to": 50,
+            "kind": "calls",
+            "line": 63
+          },
+          {
+            "from": 0,
+            "to": 59,
+            "kind": "route candidate",
+            "line": 64
+          },
+          {
+            "from": 59,
+            "to": 51,
+            "kind": "handler candidate",
+            "line": 64
+          }
+        ],
+        "invalid": [],
+        "omitted": 0,
+        "unresolvedCalls": 34,
+        "unresolvedImports": 3,
+        "reasons": {
+          "Unbound identifier": {
+            "count": 10,
+            "examples": [
+              {
+                "file": "index.js",
+                "line": 2
+              },
+              {
+                "file": "index.js",
+                "line": 6
+              },
+              {
+                "file": "index.js",
+                "line": 13
+              }
+            ]
+          },
+          "Unknown receiver or member": {
+            "count": 24,
+            "examples": [
+              {
+                "file": "index.js",
+                "line": 9
+              },
+              {
+                "file": "index.js",
+                "line": 11
+              },
+              {
+                "file": "index.js",
+                "line": 15
+              }
+            ]
+          }
+        },
+        "scopes": {
+          "Other source": {
+            "resolved": 58,
+            "unresolved": 34
+          }
+        },
+        "packages": [
+          {
+            "pkg": "payments",
+            "file": 0,
+            "line": 1,
+            "kind": "import"
+          },
+          {
+            "pkg": "express",
+            "file": 0,
+            "line": 5,
+            "kind": "import"
+          },
+          {
+            "pkg": "@prisma/client",
+            "file": 0,
+            "line": 7,
+            "kind": "import"
+          }
+        ],
+        "packageCalls": [
+          {
+            "pkg": "payments",
+            "key": "charge",
+            "format": "esm",
+            "caller": 1,
+            "line": 2
+          },
+          {
+            "pkg": "express",
+            "key": "default",
+            "format": "esm",
+            "caller": 0,
+            "line": 6
+          }
+        ],
+        "requests": [
+          {
+            "caller": 8,
+            "signature": "POST /api/payments/authorizeCard",
+            "line": 13
+          },
+          {
+            "caller": 14,
+            "signature": "POST /api/payments/validateToken",
+            "line": 20
+          },
+          {
+            "caller": 20,
+            "signature": "POST /api/payments/reserveFunds",
+            "line": 27
+          },
+          {
+            "caller": 26,
+            "signature": "POST /api/payments/settleLedger",
+            "line": 34
+          },
+          {
+            "caller": 32,
+            "signature": "POST /api/payments/issueReceipt",
+            "line": 41
+          },
+          {
+            "caller": 38,
+            "signature": "POST /api/payments/refundOrder",
+            "line": 48
+          },
+          {
+            "caller": 44,
+            "signature": "POST /api/payments/verifyMerchant",
+            "line": 55
+          },
+          {
+            "caller": 50,
+            "signature": "POST /api/payments/recordTransfer",
+            "line": 62
+          }
+        ],
+        "database": [
+          {
+            "model": "order",
+            "method": "findMany",
+            "action": "read",
+            "caller": 4,
+            "line": 9
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 6,
+            "line": 11
+          },
+          {
+            "model": "order",
+            "method": "findMany",
+            "action": "read",
+            "caller": 10,
+            "line": 16
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 12,
+            "line": 18
+          },
+          {
+            "model": "order",
+            "method": "findMany",
+            "action": "read",
+            "caller": 16,
+            "line": 23
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 18,
+            "line": 25
+          },
+          {
+            "model": "order",
+            "method": "findMany",
+            "action": "read",
+            "caller": 22,
+            "line": 30
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 24,
+            "line": 32
+          },
+          {
+            "model": "order",
+            "method": "findMany",
+            "action": "read",
+            "caller": 28,
+            "line": 37
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 30,
+            "line": 39
+          },
+          {
+            "model": "order",
+            "method": "findMany",
+            "action": "read",
+            "caller": 34,
+            "line": 44
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 36,
+            "line": 46
+          },
+          {
+            "model": "order",
+            "method": "findMany",
+            "action": "read",
+            "caller": 40,
+            "line": 51
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 42,
+            "line": 53
+          },
+          {
+            "model": "order",
+            "method": "findMany",
+            "action": "read",
+            "caller": 46,
+            "line": 58
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 48,
+            "line": 60
+          }
+        ],
+        "contracts": {
+          "specs": [
+            {
+              "file": "openapi.yaml",
+              "title": "Checkout API",
+              "version": "3.1.0",
+              "operations": [
+                {
+                  "method": "POST",
+                  "path": "/api/checkout/prepareCart",
+                  "operationId": "prepareCart",
+                  "line": 7
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/checkout/applyCoupon",
+                  "operationId": "applyCoupon",
+                  "line": 12
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/checkout/quoteShipping",
+                  "operationId": "quoteShipping",
+                  "line": 17
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/checkout/confirmAddress",
+                  "operationId": "confirmAddress",
+                  "line": 22
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/checkout/calculateTax",
+                  "operationId": "calculateTax",
+                  "line": 27
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/checkout/holdStock",
+                  "operationId": "holdStock",
+                  "line": 32
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/checkout/saveOrder",
+                  "operationId": "saveOrder",
+                  "line": 37
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/checkout/notifyBuyer",
+                  "operationId": "notifyBuyer",
+                  "line": 42
+                }
+              ],
+              "skipped": 0
+            }
+          ],
+          "rejected": [],
+          "omitted": 0
+        },
+        "packageExports": [
+          {
+            "path": "index.js",
+            "key": "placeOrder",
+            "format": "esm",
+            "id": 1
+          }
+        ],
+        "contractSkipped": 0,
+        "contractFailed": [],
+        "failed": [],
+        "skipped": {
+          "limit": 0,
+          "excluded": 0,
+          "unsafe": 0
+        },
+        "pins": {
+          "payments": "1.2.0"
+        },
+        "lockUnavailable": false,
+        "eligible": 1,
+        "unscanned": 0,
+        "oversized": 0,
+        "truncated": false
+      }
+    ],
+    [
+      "shop/storefront",
+      {
+        "nodes": [
+          {
+            "id": 0,
+            "kind": "file",
+            "name": "index.js",
+            "file": "index.js",
+            "line": 1
+          },
+          {
+            "id": 1,
+            "kind": "function",
+            "name": "buyNow",
+            "file": "index.js",
+            "line": 2
+          },
+          {
+            "id": 2,
+            "kind": "function",
+            "name": "submitOrder",
+            "file": "index.js",
+            "line": 3
+          },
+          {
+            "id": 3,
+            "kind": "function",
+            "name": "readBrowseCatalog",
+            "file": "index.js",
+            "line": 8
+          },
+          {
+            "id": 4,
+            "kind": "function",
+            "name": "checkBrowseCatalog",
+            "file": "index.js",
+            "line": 9
+          },
+          {
+            "id": 5,
+            "kind": "function",
+            "name": "logBrowseCatalog",
+            "file": "index.js",
+            "line": 10
+          },
+          {
+            "id": 6,
+            "kind": "function",
+            "name": "browseCatalog",
+            "file": "index.js",
+            "line": 11
+          },
+          {
+            "id": 7,
+            "kind": "function",
+            "name": "sendBrowseCatalog",
+            "file": "index.js",
+            "line": 12
+          },
+          {
+            "id": 8,
+            "kind": "function",
+            "name": "handleBrowseCatalog",
+            "file": "index.js",
+            "line": 13
+          },
+          {
+            "id": 9,
+            "kind": "function",
+            "name": "readLoadProduct",
+            "file": "index.js",
+            "line": 15
+          },
+          {
+            "id": 10,
+            "kind": "function",
+            "name": "checkLoadProduct",
+            "file": "index.js",
+            "line": 16
+          },
+          {
+            "id": 11,
+            "kind": "function",
+            "name": "logLoadProduct",
+            "file": "index.js",
+            "line": 17
+          },
+          {
+            "id": 12,
+            "kind": "function",
+            "name": "loadProduct",
+            "file": "index.js",
+            "line": 18
+          },
+          {
+            "id": 13,
+            "kind": "function",
+            "name": "sendLoadProduct",
+            "file": "index.js",
+            "line": 19
+          },
+          {
+            "id": 14,
+            "kind": "function",
+            "name": "handleLoadProduct",
+            "file": "index.js",
+            "line": 20
+          },
+          {
+            "id": 15,
+            "kind": "function",
+            "name": "readCheckInventory",
+            "file": "index.js",
+            "line": 22
+          },
+          {
+            "id": 16,
+            "kind": "function",
+            "name": "checkCheckInventory",
+            "file": "index.js",
+            "line": 23
+          },
+          {
+            "id": 17,
+            "kind": "function",
+            "name": "logCheckInventory",
+            "file": "index.js",
+            "line": 24
+          },
+          {
+            "id": 18,
+            "kind": "function",
+            "name": "checkInventory",
+            "file": "index.js",
+            "line": 25
+          },
+          {
+            "id": 19,
+            "kind": "function",
+            "name": "sendCheckInventory",
+            "file": "index.js",
+            "line": 26
+          },
+          {
+            "id": 20,
+            "kind": "function",
+            "name": "handleCheckInventory",
+            "file": "index.js",
+            "line": 27
+          },
+          {
+            "id": 21,
+            "kind": "function",
+            "name": "readAddToBasket",
+            "file": "index.js",
+            "line": 29
+          },
+          {
+            "id": 22,
+            "kind": "function",
+            "name": "checkAddToBasket",
+            "file": "index.js",
+            "line": 30
+          },
+          {
+            "id": 23,
+            "kind": "function",
+            "name": "logAddToBasket",
+            "file": "index.js",
+            "line": 31
+          },
+          {
+            "id": 24,
+            "kind": "function",
+            "name": "addToBasket",
+            "file": "index.js",
+            "line": 32
+          },
+          {
+            "id": 25,
+            "kind": "function",
+            "name": "sendAddToBasket",
+            "file": "index.js",
+            "line": 33
+          },
+          {
+            "id": 26,
+            "kind": "function",
+            "name": "handleAddToBasket",
+            "file": "index.js",
+            "line": 34
+          },
+          {
+            "id": 27,
+            "kind": "function",
+            "name": "readStartCheckout",
+            "file": "index.js",
+            "line": 36
+          },
+          {
+            "id": 28,
+            "kind": "function",
+            "name": "checkStartCheckout",
+            "file": "index.js",
+            "line": 37
+          },
+          {
+            "id": 29,
+            "kind": "function",
+            "name": "logStartCheckout",
+            "file": "index.js",
+            "line": 38
+          },
+          {
+            "id": 30,
+            "kind": "function",
+            "name": "startCheckout",
+            "file": "index.js",
+            "line": 39
+          },
+          {
+            "id": 31,
+            "kind": "function",
+            "name": "sendStartCheckout",
+            "file": "index.js",
+            "line": 40
+          },
+          {
+            "id": 32,
+            "kind": "function",
+            "name": "handleStartCheckout",
+            "file": "index.js",
+            "line": 41
+          },
+          {
+            "id": 33,
+            "kind": "function",
+            "name": "readViewReceipt",
+            "file": "index.js",
+            "line": 43
+          },
+          {
+            "id": 34,
+            "kind": "function",
+            "name": "checkViewReceipt",
+            "file": "index.js",
+            "line": 44
+          },
+          {
+            "id": 35,
+            "kind": "function",
+            "name": "logViewReceipt",
+            "file": "index.js",
+            "line": 45
+          },
+          {
+            "id": 36,
+            "kind": "function",
+            "name": "viewReceipt",
+            "file": "index.js",
+            "line": 46
+          },
+          {
+            "id": 37,
+            "kind": "function",
+            "name": "sendViewReceipt",
+            "file": "index.js",
+            "line": 47
+          },
+          {
+            "id": 38,
+            "kind": "function",
+            "name": "handleViewReceipt",
+            "file": "index.js",
+            "line": 48
+          },
+          {
+            "id": 39,
+            "kind": "function",
+            "name": "readTrackDelivery",
+            "file": "index.js",
+            "line": 50
+          },
+          {
+            "id": 40,
+            "kind": "function",
+            "name": "checkTrackDelivery",
+            "file": "index.js",
+            "line": 51
+          },
+          {
+            "id": 41,
+            "kind": "function",
+            "name": "logTrackDelivery",
+            "file": "index.js",
+            "line": 52
+          },
+          {
+            "id": 42,
+            "kind": "function",
+            "name": "trackDelivery",
+            "file": "index.js",
+            "line": 53
+          },
+          {
+            "id": 43,
+            "kind": "function",
+            "name": "sendTrackDelivery",
+            "file": "index.js",
+            "line": 54
+          },
+          {
+            "id": 44,
+            "kind": "function",
+            "name": "handleTrackDelivery",
+            "file": "index.js",
+            "line": 55
+          },
+          {
+            "id": 45,
+            "kind": "function",
+            "name": "readRequestRefund",
+            "file": "index.js",
+            "line": 57
+          },
+          {
+            "id": 46,
+            "kind": "function",
+            "name": "checkRequestRefund",
+            "file": "index.js",
+            "line": 58
+          },
+          {
+            "id": 47,
+            "kind": "function",
+            "name": "logRequestRefund",
+            "file": "index.js",
+            "line": 59
+          },
+          {
+            "id": 48,
+            "kind": "function",
+            "name": "requestRefund",
+            "file": "index.js",
+            "line": 60
+          },
+          {
+            "id": 49,
+            "kind": "function",
+            "name": "sendRequestRefund",
+            "file": "index.js",
+            "line": 61
+          },
+          {
+            "id": 50,
+            "kind": "function",
+            "name": "handleRequestRefund",
+            "file": "index.js",
+            "line": 62
+          },
+          {
+            "id": 51,
+            "kind": "route",
+            "name": "POST /api/storefront/browseCatalog",
+            "file": "index.js",
+            "line": 14
+          },
+          {
+            "id": 52,
+            "kind": "route",
+            "name": "POST /api/storefront/loadProduct",
+            "file": "index.js",
+            "line": 21
+          },
+          {
+            "id": 53,
+            "kind": "route",
+            "name": "POST /api/storefront/checkInventory",
+            "file": "index.js",
+            "line": 28
+          },
+          {
+            "id": 54,
+            "kind": "route",
+            "name": "POST /api/storefront/addToBasket",
+            "file": "index.js",
+            "line": 35
+          },
+          {
+            "id": 55,
+            "kind": "route",
+            "name": "POST /api/storefront/startCheckout",
+            "file": "index.js",
+            "line": 42
+          },
+          {
+            "id": 56,
+            "kind": "route",
+            "name": "POST /api/storefront/viewReceipt",
+            "file": "index.js",
+            "line": 49
+          },
+          {
+            "id": 57,
+            "kind": "route",
+            "name": "POST /api/storefront/trackDelivery",
+            "file": "index.js",
+            "line": 56
+          },
+          {
+            "id": 58,
+            "kind": "route",
+            "name": "POST /api/storefront/requestRefund",
+            "file": "index.js",
+            "line": 63
+          }
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "kind": "defines",
+            "line": 2
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "kind": "defines",
+            "line": 3
+          },
+          {
+            "from": 0,
+            "to": 3,
+            "kind": "defines",
+            "line": 8
+          },
+          {
+            "from": 0,
+            "to": 4,
+            "kind": "defines",
+            "line": 9
+          },
+          {
+            "from": 0,
+            "to": 5,
+            "kind": "defines",
+            "line": 10
+          },
+          {
+            "from": 0,
+            "to": 6,
+            "kind": "defines",
+            "line": 11
+          },
+          {
+            "from": 0,
+            "to": 7,
+            "kind": "defines",
+            "line": 12
+          },
+          {
+            "from": 0,
+            "to": 8,
+            "kind": "defines",
+            "line": 13
+          },
+          {
+            "from": 0,
+            "to": 9,
+            "kind": "defines",
+            "line": 15
+          },
+          {
+            "from": 0,
+            "to": 10,
+            "kind": "defines",
+            "line": 16
+          },
+          {
+            "from": 0,
+            "to": 11,
+            "kind": "defines",
+            "line": 17
+          },
+          {
+            "from": 0,
+            "to": 12,
+            "kind": "defines",
+            "line": 18
+          },
+          {
+            "from": 0,
+            "to": 13,
+            "kind": "defines",
+            "line": 19
+          },
+          {
+            "from": 0,
+            "to": 14,
+            "kind": "defines",
+            "line": 20
+          },
+          {
+            "from": 0,
+            "to": 15,
+            "kind": "defines",
+            "line": 22
+          },
+          {
+            "from": 0,
+            "to": 16,
+            "kind": "defines",
+            "line": 23
+          },
+          {
+            "from": 0,
+            "to": 17,
+            "kind": "defines",
+            "line": 24
+          },
+          {
+            "from": 0,
+            "to": 18,
+            "kind": "defines",
+            "line": 25
+          },
+          {
+            "from": 0,
+            "to": 19,
+            "kind": "defines",
+            "line": 26
+          },
+          {
+            "from": 0,
+            "to": 20,
+            "kind": "defines",
+            "line": 27
+          },
+          {
+            "from": 0,
+            "to": 21,
+            "kind": "defines",
+            "line": 29
+          },
+          {
+            "from": 0,
+            "to": 22,
+            "kind": "defines",
+            "line": 30
+          },
+          {
+            "from": 0,
+            "to": 23,
+            "kind": "defines",
+            "line": 31
+          },
+          {
+            "from": 0,
+            "to": 24,
+            "kind": "defines",
+            "line": 32
+          },
+          {
+            "from": 0,
+            "to": 25,
+            "kind": "defines",
+            "line": 33
+          },
+          {
+            "from": 0,
+            "to": 26,
+            "kind": "defines",
+            "line": 34
+          },
+          {
+            "from": 0,
+            "to": 27,
+            "kind": "defines",
+            "line": 36
+          },
+          {
+            "from": 0,
+            "to": 28,
+            "kind": "defines",
+            "line": 37
+          },
+          {
+            "from": 0,
+            "to": 29,
+            "kind": "defines",
+            "line": 38
+          },
+          {
+            "from": 0,
+            "to": 30,
+            "kind": "defines",
+            "line": 39
+          },
+          {
+            "from": 0,
+            "to": 31,
+            "kind": "defines",
+            "line": 40
+          },
+          {
+            "from": 0,
+            "to": 32,
+            "kind": "defines",
+            "line": 41
+          },
+          {
+            "from": 0,
+            "to": 33,
+            "kind": "defines",
+            "line": 43
+          },
+          {
+            "from": 0,
+            "to": 34,
+            "kind": "defines",
+            "line": 44
+          },
+          {
+            "from": 0,
+            "to": 35,
+            "kind": "defines",
+            "line": 45
+          },
+          {
+            "from": 0,
+            "to": 36,
+            "kind": "defines",
+            "line": 46
+          },
+          {
+            "from": 0,
+            "to": 37,
+            "kind": "defines",
+            "line": 47
+          },
+          {
+            "from": 0,
+            "to": 38,
+            "kind": "defines",
+            "line": 48
+          },
+          {
+            "from": 0,
+            "to": 39,
+            "kind": "defines",
+            "line": 50
+          },
+          {
+            "from": 0,
+            "to": 40,
+            "kind": "defines",
+            "line": 51
+          },
+          {
+            "from": 0,
+            "to": 41,
+            "kind": "defines",
+            "line": 52
+          },
+          {
+            "from": 0,
+            "to": 42,
+            "kind": "defines",
+            "line": 53
+          },
+          {
+            "from": 0,
+            "to": 43,
+            "kind": "defines",
+            "line": 54
+          },
+          {
+            "from": 0,
+            "to": 44,
+            "kind": "defines",
+            "line": 55
+          },
+          {
+            "from": 0,
+            "to": 45,
+            "kind": "defines",
+            "line": 57
+          },
+          {
+            "from": 0,
+            "to": 46,
+            "kind": "defines",
+            "line": 58
+          },
+          {
+            "from": 0,
+            "to": 47,
+            "kind": "defines",
+            "line": 59
+          },
+          {
+            "from": 0,
+            "to": 48,
+            "kind": "defines",
+            "line": 60
+          },
+          {
+            "from": 0,
+            "to": 49,
+            "kind": "defines",
+            "line": 61
+          },
+          {
+            "from": 0,
+            "to": 50,
+            "kind": "defines",
+            "line": 62
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "kind": "calls",
+            "line": 3
+          },
+          {
+            "from": 4,
+            "to": 3,
+            "kind": "calls",
+            "line": 9
+          },
+          {
+            "from": 5,
+            "to": 3,
+            "kind": "calls",
+            "line": 10
+          },
+          {
+            "from": 6,
+            "to": 4,
+            "kind": "calls",
+            "line": 11
+          },
+          {
+            "from": 6,
+            "to": 5,
+            "kind": "calls",
+            "line": 11
+          },
+          {
+            "from": 6,
+            "to": 1,
+            "kind": "calls",
+            "line": 11
+          },
+          {
+            "from": 8,
+            "to": 6,
+            "kind": "calls",
+            "line": 13
+          },
+          {
+            "from": 8,
+            "to": 7,
+            "kind": "calls",
+            "line": 13
+          },
+          {
+            "from": 0,
+            "to": 51,
+            "kind": "route candidate",
+            "line": 14
+          },
+          {
+            "from": 51,
+            "to": 8,
+            "kind": "handler candidate",
+            "line": 14
+          },
+          {
+            "from": 10,
+            "to": 9,
+            "kind": "calls",
+            "line": 16
+          },
+          {
+            "from": 11,
+            "to": 9,
+            "kind": "calls",
+            "line": 17
+          },
+          {
+            "from": 12,
+            "to": 10,
+            "kind": "calls",
+            "line": 18
+          },
+          {
+            "from": 12,
+            "to": 11,
+            "kind": "calls",
+            "line": 18
+          },
+          {
+            "from": 12,
+            "to": 6,
+            "kind": "calls",
+            "line": 18
+          },
+          {
+            "from": 14,
+            "to": 12,
+            "kind": "calls",
+            "line": 20
+          },
+          {
+            "from": 14,
+            "to": 13,
+            "kind": "calls",
+            "line": 20
+          },
+          {
+            "from": 0,
+            "to": 52,
+            "kind": "route candidate",
+            "line": 21
+          },
+          {
+            "from": 52,
+            "to": 14,
+            "kind": "handler candidate",
+            "line": 21
+          },
+          {
+            "from": 16,
+            "to": 15,
+            "kind": "calls",
+            "line": 23
+          },
+          {
+            "from": 17,
+            "to": 15,
+            "kind": "calls",
+            "line": 24
+          },
+          {
+            "from": 18,
+            "to": 16,
+            "kind": "calls",
+            "line": 25
+          },
+          {
+            "from": 18,
+            "to": 17,
+            "kind": "calls",
+            "line": 25
+          },
+          {
+            "from": 18,
+            "to": 12,
+            "kind": "calls",
+            "line": 25
+          },
+          {
+            "from": 20,
+            "to": 18,
+            "kind": "calls",
+            "line": 27
+          },
+          {
+            "from": 20,
+            "to": 19,
+            "kind": "calls",
+            "line": 27
+          },
+          {
+            "from": 0,
+            "to": 53,
+            "kind": "route candidate",
+            "line": 28
+          },
+          {
+            "from": 53,
+            "to": 20,
+            "kind": "handler candidate",
+            "line": 28
+          },
+          {
+            "from": 22,
+            "to": 21,
+            "kind": "calls",
+            "line": 30
+          },
+          {
+            "from": 23,
+            "to": 21,
+            "kind": "calls",
+            "line": 31
+          },
+          {
+            "from": 24,
+            "to": 22,
+            "kind": "calls",
+            "line": 32
+          },
+          {
+            "from": 24,
+            "to": 23,
+            "kind": "calls",
+            "line": 32
+          },
+          {
+            "from": 24,
+            "to": 18,
+            "kind": "calls",
+            "line": 32
+          },
+          {
+            "from": 26,
+            "to": 24,
+            "kind": "calls",
+            "line": 34
+          },
+          {
+            "from": 26,
+            "to": 25,
+            "kind": "calls",
+            "line": 34
+          },
+          {
+            "from": 0,
+            "to": 54,
+            "kind": "route candidate",
+            "line": 35
+          },
+          {
+            "from": 54,
+            "to": 26,
+            "kind": "handler candidate",
+            "line": 35
+          },
+          {
+            "from": 28,
+            "to": 27,
+            "kind": "calls",
+            "line": 37
+          },
+          {
+            "from": 29,
+            "to": 27,
+            "kind": "calls",
+            "line": 38
+          },
+          {
+            "from": 30,
+            "to": 28,
+            "kind": "calls",
+            "line": 39
+          },
+          {
+            "from": 30,
+            "to": 29,
+            "kind": "calls",
+            "line": 39
+          },
+          {
+            "from": 30,
+            "to": 24,
+            "kind": "calls",
+            "line": 39
+          },
+          {
+            "from": 32,
+            "to": 30,
+            "kind": "calls",
+            "line": 41
+          },
+          {
+            "from": 32,
+            "to": 31,
+            "kind": "calls",
+            "line": 41
+          },
+          {
+            "from": 0,
+            "to": 55,
+            "kind": "route candidate",
+            "line": 42
+          },
+          {
+            "from": 55,
+            "to": 32,
+            "kind": "handler candidate",
+            "line": 42
+          },
+          {
+            "from": 34,
+            "to": 33,
+            "kind": "calls",
+            "line": 44
+          },
+          {
+            "from": 35,
+            "to": 33,
+            "kind": "calls",
+            "line": 45
+          },
+          {
+            "from": 36,
+            "to": 34,
+            "kind": "calls",
+            "line": 46
+          },
+          {
+            "from": 36,
+            "to": 35,
+            "kind": "calls",
+            "line": 46
+          },
+          {
+            "from": 36,
+            "to": 30,
+            "kind": "calls",
+            "line": 46
+          },
+          {
+            "from": 38,
+            "to": 36,
+            "kind": "calls",
+            "line": 48
+          },
+          {
+            "from": 38,
+            "to": 37,
+            "kind": "calls",
+            "line": 48
+          },
+          {
+            "from": 0,
+            "to": 56,
+            "kind": "route candidate",
+            "line": 49
+          },
+          {
+            "from": 56,
+            "to": 38,
+            "kind": "handler candidate",
+            "line": 49
+          },
+          {
+            "from": 40,
+            "to": 39,
+            "kind": "calls",
+            "line": 51
+          },
+          {
+            "from": 41,
+            "to": 39,
+            "kind": "calls",
+            "line": 52
+          },
+          {
+            "from": 42,
+            "to": 40,
+            "kind": "calls",
+            "line": 53
+          },
+          {
+            "from": 42,
+            "to": 41,
+            "kind": "calls",
+            "line": 53
+          },
+          {
+            "from": 42,
+            "to": 36,
+            "kind": "calls",
+            "line": 53
+          },
+          {
+            "from": 44,
+            "to": 42,
+            "kind": "calls",
+            "line": 55
+          },
+          {
+            "from": 44,
+            "to": 43,
+            "kind": "calls",
+            "line": 55
+          },
+          {
+            "from": 0,
+            "to": 57,
+            "kind": "route candidate",
+            "line": 56
+          },
+          {
+            "from": 57,
+            "to": 44,
+            "kind": "handler candidate",
+            "line": 56
+          },
+          {
+            "from": 46,
+            "to": 45,
+            "kind": "calls",
+            "line": 58
+          },
+          {
+            "from": 47,
+            "to": 45,
+            "kind": "calls",
+            "line": 59
+          },
+          {
+            "from": 48,
+            "to": 46,
+            "kind": "calls",
+            "line": 60
+          },
+          {
+            "from": 48,
+            "to": 47,
+            "kind": "calls",
+            "line": 60
+          },
+          {
+            "from": 48,
+            "to": 42,
+            "kind": "calls",
+            "line": 60
+          },
+          {
+            "from": 50,
+            "to": 48,
+            "kind": "calls",
+            "line": 62
+          },
+          {
+            "from": 50,
+            "to": 49,
+            "kind": "calls",
+            "line": 62
+          },
+          {
+            "from": 0,
+            "to": 58,
+            "kind": "route candidate",
+            "line": 63
+          },
+          {
+            "from": 58,
+            "to": 50,
+            "kind": "handler candidate",
+            "line": 63
+          }
+        ],
+        "invalid": [],
+        "omitted": 0,
+        "unresolvedCalls": 34,
+        "unresolvedImports": 3,
+        "reasons": {
+          "Unbound identifier": {
+            "count": 10,
+            "examples": [
+              {
+                "file": "index.js",
+                "line": 2
+              },
+              {
+                "file": "index.js",
+                "line": 5
+              },
+              {
+                "file": "index.js",
+                "line": 12
+              }
+            ]
+          },
+          "Unknown receiver or member": {
+            "count": 24,
+            "examples": [
+              {
+                "file": "index.js",
+                "line": 8
+              },
+              {
+                "file": "index.js",
+                "line": 10
+              },
+              {
+                "file": "index.js",
+                "line": 14
+              }
+            ]
+          }
+        },
+        "scopes": {
+          "Other source": {
+            "resolved": 57,
+            "unresolved": 34
+          }
+        },
+        "packages": [
+          {
+            "pkg": "checkout",
+            "file": 0,
+            "line": 1,
+            "kind": "import"
+          },
+          {
+            "pkg": "express",
+            "file": 0,
+            "line": 4,
+            "kind": "import"
+          },
+          {
+            "pkg": "@prisma/client",
+            "file": 0,
+            "line": 6,
+            "kind": "import"
+          }
+        ],
+        "packageCalls": [
+          {
+            "pkg": "checkout",
+            "key": "placeOrder",
+            "format": "esm",
+            "caller": 1,
+            "line": 2
+          },
+          {
+            "pkg": "express",
+            "key": "default",
+            "format": "esm",
+            "caller": 0,
+            "line": 5
+          }
+        ],
+        "requests": [
+          {
+            "caller": 7,
+            "signature": "POST /api/checkout/prepareCart",
+            "line": 12
+          },
+          {
+            "caller": 13,
+            "signature": "POST /api/checkout/applyCoupon",
+            "line": 19
+          },
+          {
+            "caller": 19,
+            "signature": "POST /api/checkout/quoteShipping",
+            "line": 26
+          },
+          {
+            "caller": 25,
+            "signature": "POST /api/checkout/confirmAddress",
+            "line": 33
+          },
+          {
+            "caller": 31,
+            "signature": "POST /api/checkout/calculateTax",
+            "line": 40
+          },
+          {
+            "caller": 37,
+            "signature": "POST /api/checkout/holdStock",
+            "line": 47
+          },
+          {
+            "caller": 43,
+            "signature": "POST /api/checkout/saveOrder",
+            "line": 54
+          },
+          {
+            "caller": 49,
+            "signature": "POST /api/checkout/notifyBuyer",
+            "line": 61
+          }
+        ],
+        "database": [
+          {
+            "model": "product",
+            "method": "findMany",
+            "action": "read",
+            "caller": 3,
+            "line": 8
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 5,
+            "line": 10
+          },
+          {
+            "model": "product",
+            "method": "findMany",
+            "action": "read",
+            "caller": 9,
+            "line": 15
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 11,
+            "line": 17
+          },
+          {
+            "model": "product",
+            "method": "findMany",
+            "action": "read",
+            "caller": 15,
+            "line": 22
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 17,
+            "line": 24
+          },
+          {
+            "model": "product",
+            "method": "findMany",
+            "action": "read",
+            "caller": 21,
+            "line": 29
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 23,
+            "line": 31
+          },
+          {
+            "model": "product",
+            "method": "findMany",
+            "action": "read",
+            "caller": 27,
+            "line": 36
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 29,
+            "line": 38
+          },
+          {
+            "model": "product",
+            "method": "findMany",
+            "action": "read",
+            "caller": 33,
+            "line": 43
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 35,
+            "line": 45
+          },
+          {
+            "model": "product",
+            "method": "findMany",
+            "action": "read",
+            "caller": 39,
+            "line": 50
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 41,
+            "line": 52
+          },
+          {
+            "model": "product",
+            "method": "findMany",
+            "action": "read",
+            "caller": 45,
+            "line": 57
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 47,
+            "line": 59
+          }
+        ],
+        "contracts": {
+          "specs": [
+            {
+              "file": "openapi.yaml",
+              "title": "Storefront API",
+              "version": "3.1.0",
+              "operations": [
+                {
+                  "method": "POST",
+                  "path": "/api/storefront/browseCatalog",
+                  "operationId": "browseCatalog",
+                  "line": 7
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/storefront/loadProduct",
+                  "operationId": "loadProduct",
+                  "line": 12
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/storefront/checkInventory",
+                  "operationId": "checkInventory",
+                  "line": 17
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/storefront/addToBasket",
+                  "operationId": "addToBasket",
+                  "line": 22
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/storefront/startCheckout",
+                  "operationId": "startCheckout",
+                  "line": 27
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/storefront/viewReceipt",
+                  "operationId": "viewReceipt",
+                  "line": 32
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/storefront/trackDelivery",
+                  "operationId": "trackDelivery",
+                  "line": 37
+                }
+              ],
+              "skipped": 0
+            }
+          ],
+          "rejected": [],
+          "omitted": 0
+        },
+        "packageExports": [
+          {
+            "path": "index.js",
+            "key": "buyNow",
+            "format": "esm",
+            "id": 1
+          }
+        ],
+        "contractSkipped": 0,
+        "contractFailed": [],
+        "failed": [],
+        "skipped": {
+          "limit": 0,
+          "excluded": 0,
+          "unsafe": 0
+        },
+        "pins": {
+          "checkout": "1.2.0"
+        },
+        "lockUnavailable": false,
+        "eligible": 1,
+        "unscanned": 0,
+        "oversized": 0,
+        "truncated": false
+      }
+    ],
+    [
+      "shop/subscriptions",
+      {
+        "nodes": [
+          {
+            "id": 0,
+            "kind": "file",
+            "name": "index.js",
+            "file": "index.js",
+            "line": 1
+          },
+          {
+            "id": 1,
+            "kind": "function",
+            "name": "billCustomer",
+            "file": "index.js",
+            "line": 2
+          },
+          {
+            "id": 2,
+            "kind": "function",
+            "name": "readEnrollMember",
+            "file": "index.js",
+            "line": 7
+          },
+          {
+            "id": 3,
+            "kind": "function",
+            "name": "checkEnrollMember",
+            "file": "index.js",
+            "line": 8
+          },
+          {
+            "id": 4,
+            "kind": "function",
+            "name": "logEnrollMember",
+            "file": "index.js",
+            "line": 9
+          },
+          {
+            "id": 5,
+            "kind": "function",
+            "name": "enrollMember",
+            "file": "index.js",
+            "line": 10
+          },
+          {
+            "id": 6,
+            "kind": "function",
+            "name": "sendEnrollMember",
+            "file": "index.js",
+            "line": 11
+          },
+          {
+            "id": 7,
+            "kind": "function",
+            "name": "handleEnrollMember",
+            "file": "index.js",
+            "line": 12
+          },
+          {
+            "id": 8,
+            "kind": "function",
+            "name": "readScheduleRenewal",
+            "file": "index.js",
+            "line": 14
+          },
+          {
+            "id": 9,
+            "kind": "function",
+            "name": "checkScheduleRenewal",
+            "file": "index.js",
+            "line": 15
+          },
+          {
+            "id": 10,
+            "kind": "function",
+            "name": "logScheduleRenewal",
+            "file": "index.js",
+            "line": 16
+          },
+          {
+            "id": 11,
+            "kind": "function",
+            "name": "scheduleRenewal",
+            "file": "index.js",
+            "line": 17
+          },
+          {
+            "id": 12,
+            "kind": "function",
+            "name": "sendScheduleRenewal",
+            "file": "index.js",
+            "line": 18
+          },
+          {
+            "id": 13,
+            "kind": "function",
+            "name": "handleScheduleRenewal",
+            "file": "index.js",
+            "line": 19
+          },
+          {
+            "id": 14,
+            "kind": "function",
+            "name": "readCheckTrial",
+            "file": "index.js",
+            "line": 21
+          },
+          {
+            "id": 15,
+            "kind": "function",
+            "name": "checkCheckTrial",
+            "file": "index.js",
+            "line": 22
+          },
+          {
+            "id": 16,
+            "kind": "function",
+            "name": "logCheckTrial",
+            "file": "index.js",
+            "line": 23
+          },
+          {
+            "id": 17,
+            "kind": "function",
+            "name": "checkTrial",
+            "file": "index.js",
+            "line": 24
+          },
+          {
+            "id": 18,
+            "kind": "function",
+            "name": "sendCheckTrial",
+            "file": "index.js",
+            "line": 25
+          },
+          {
+            "id": 19,
+            "kind": "function",
+            "name": "handleCheckTrial",
+            "file": "index.js",
+            "line": 26
+          },
+          {
+            "id": 20,
+            "kind": "function",
+            "name": "readUpdatePlan",
+            "file": "index.js",
+            "line": 28
+          },
+          {
+            "id": 21,
+            "kind": "function",
+            "name": "checkUpdatePlan",
+            "file": "index.js",
+            "line": 29
+          },
+          {
+            "id": 22,
+            "kind": "function",
+            "name": "logUpdatePlan",
+            "file": "index.js",
+            "line": 30
+          },
+          {
+            "id": 23,
+            "kind": "function",
+            "name": "updatePlan",
+            "file": "index.js",
+            "line": 31
+          },
+          {
+            "id": 24,
+            "kind": "function",
+            "name": "sendUpdatePlan",
+            "file": "index.js",
+            "line": 32
+          },
+          {
+            "id": 25,
+            "kind": "function",
+            "name": "handleUpdatePlan",
+            "file": "index.js",
+            "line": 33
+          },
+          {
+            "id": 26,
+            "kind": "function",
+            "name": "readPreviewInvoice",
+            "file": "index.js",
+            "line": 35
+          },
+          {
+            "id": 27,
+            "kind": "function",
+            "name": "checkPreviewInvoice",
+            "file": "index.js",
+            "line": 36
+          },
+          {
+            "id": 28,
+            "kind": "function",
+            "name": "logPreviewInvoice",
+            "file": "index.js",
+            "line": 37
+          },
+          {
+            "id": 29,
+            "kind": "function",
+            "name": "previewInvoice",
+            "file": "index.js",
+            "line": 38
+          },
+          {
+            "id": 30,
+            "kind": "function",
+            "name": "sendPreviewInvoice",
+            "file": "index.js",
+            "line": 39
+          },
+          {
+            "id": 31,
+            "kind": "function",
+            "name": "handlePreviewInvoice",
+            "file": "index.js",
+            "line": 40
+          },
+          {
+            "id": 32,
+            "kind": "function",
+            "name": "readSyncBilling",
+            "file": "index.js",
+            "line": 42
+          },
+          {
+            "id": 33,
+            "kind": "function",
+            "name": "checkSyncBilling",
+            "file": "index.js",
+            "line": 43
+          },
+          {
+            "id": 34,
+            "kind": "function",
+            "name": "logSyncBilling",
+            "file": "index.js",
+            "line": 44
+          },
+          {
+            "id": 35,
+            "kind": "function",
+            "name": "syncBilling",
+            "file": "index.js",
+            "line": 45
+          },
+          {
+            "id": 36,
+            "kind": "function",
+            "name": "sendSyncBilling",
+            "file": "index.js",
+            "line": 46
+          },
+          {
+            "id": 37,
+            "kind": "function",
+            "name": "handleSyncBilling",
+            "file": "index.js",
+            "line": 47
+          },
+          {
+            "id": 38,
+            "kind": "function",
+            "name": "readPauseAccount",
+            "file": "index.js",
+            "line": 49
+          },
+          {
+            "id": 39,
+            "kind": "function",
+            "name": "checkPauseAccount",
+            "file": "index.js",
+            "line": 50
+          },
+          {
+            "id": 40,
+            "kind": "function",
+            "name": "logPauseAccount",
+            "file": "index.js",
+            "line": 51
+          },
+          {
+            "id": 41,
+            "kind": "function",
+            "name": "pauseAccount",
+            "file": "index.js",
+            "line": 52
+          },
+          {
+            "id": 42,
+            "kind": "function",
+            "name": "sendPauseAccount",
+            "file": "index.js",
+            "line": 53
+          },
+          {
+            "id": 43,
+            "kind": "function",
+            "name": "handlePauseAccount",
+            "file": "index.js",
+            "line": 54
+          },
+          {
+            "id": 44,
+            "kind": "function",
+            "name": "readCancelPlan",
+            "file": "index.js",
+            "line": 56
+          },
+          {
+            "id": 45,
+            "kind": "function",
+            "name": "checkCancelPlan",
+            "file": "index.js",
+            "line": 57
+          },
+          {
+            "id": 46,
+            "kind": "function",
+            "name": "logCancelPlan",
+            "file": "index.js",
+            "line": 58
+          },
+          {
+            "id": 47,
+            "kind": "function",
+            "name": "cancelPlan",
+            "file": "index.js",
+            "line": 59
+          },
+          {
+            "id": 48,
+            "kind": "function",
+            "name": "sendCancelPlan",
+            "file": "index.js",
+            "line": 60
+          },
+          {
+            "id": 49,
+            "kind": "function",
+            "name": "handleCancelPlan",
+            "file": "index.js",
+            "line": 61
+          },
+          {
+            "id": 50,
+            "kind": "route",
+            "name": "POST /api/subscriptions/enrollMember",
+            "file": "index.js",
+            "line": 13
+          },
+          {
+            "id": 51,
+            "kind": "route",
+            "name": "POST /api/subscriptions/scheduleRenewal",
+            "file": "index.js",
+            "line": 20
+          },
+          {
+            "id": 52,
+            "kind": "route",
+            "name": "POST /api/subscriptions/checkTrial",
+            "file": "index.js",
+            "line": 27
+          },
+          {
+            "id": 53,
+            "kind": "route",
+            "name": "POST /api/subscriptions/updatePlan",
+            "file": "index.js",
+            "line": 34
+          },
+          {
+            "id": 54,
+            "kind": "route",
+            "name": "POST /api/subscriptions/previewInvoice",
+            "file": "index.js",
+            "line": 41
+          },
+          {
+            "id": 55,
+            "kind": "route",
+            "name": "POST /api/subscriptions/syncBilling",
+            "file": "index.js",
+            "line": 48
+          },
+          {
+            "id": 56,
+            "kind": "route",
+            "name": "POST /api/subscriptions/pauseAccount",
+            "file": "index.js",
+            "line": 55
+          },
+          {
+            "id": 57,
+            "kind": "route",
+            "name": "POST /api/subscriptions/cancelPlan",
+            "file": "index.js",
+            "line": 62
+          }
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "kind": "defines",
+            "line": 2
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "kind": "defines",
+            "line": 7
+          },
+          {
+            "from": 0,
+            "to": 3,
+            "kind": "defines",
+            "line": 8
+          },
+          {
+            "from": 0,
+            "to": 4,
+            "kind": "defines",
+            "line": 9
+          },
+          {
+            "from": 0,
+            "to": 5,
+            "kind": "defines",
+            "line": 10
+          },
+          {
+            "from": 0,
+            "to": 6,
+            "kind": "defines",
+            "line": 11
+          },
+          {
+            "from": 0,
+            "to": 7,
+            "kind": "defines",
+            "line": 12
+          },
+          {
+            "from": 0,
+            "to": 8,
+            "kind": "defines",
+            "line": 14
+          },
+          {
+            "from": 0,
+            "to": 9,
+            "kind": "defines",
+            "line": 15
+          },
+          {
+            "from": 0,
+            "to": 10,
+            "kind": "defines",
+            "line": 16
+          },
+          {
+            "from": 0,
+            "to": 11,
+            "kind": "defines",
+            "line": 17
+          },
+          {
+            "from": 0,
+            "to": 12,
+            "kind": "defines",
+            "line": 18
+          },
+          {
+            "from": 0,
+            "to": 13,
+            "kind": "defines",
+            "line": 19
+          },
+          {
+            "from": 0,
+            "to": 14,
+            "kind": "defines",
+            "line": 21
+          },
+          {
+            "from": 0,
+            "to": 15,
+            "kind": "defines",
+            "line": 22
+          },
+          {
+            "from": 0,
+            "to": 16,
+            "kind": "defines",
+            "line": 23
+          },
+          {
+            "from": 0,
+            "to": 17,
+            "kind": "defines",
+            "line": 24
+          },
+          {
+            "from": 0,
+            "to": 18,
+            "kind": "defines",
+            "line": 25
+          },
+          {
+            "from": 0,
+            "to": 19,
+            "kind": "defines",
+            "line": 26
+          },
+          {
+            "from": 0,
+            "to": 20,
+            "kind": "defines",
+            "line": 28
+          },
+          {
+            "from": 0,
+            "to": 21,
+            "kind": "defines",
+            "line": 29
+          },
+          {
+            "from": 0,
+            "to": 22,
+            "kind": "defines",
+            "line": 30
+          },
+          {
+            "from": 0,
+            "to": 23,
+            "kind": "defines",
+            "line": 31
+          },
+          {
+            "from": 0,
+            "to": 24,
+            "kind": "defines",
+            "line": 32
+          },
+          {
+            "from": 0,
+            "to": 25,
+            "kind": "defines",
+            "line": 33
+          },
+          {
+            "from": 0,
+            "to": 26,
+            "kind": "defines",
+            "line": 35
+          },
+          {
+            "from": 0,
+            "to": 27,
+            "kind": "defines",
+            "line": 36
+          },
+          {
+            "from": 0,
+            "to": 28,
+            "kind": "defines",
+            "line": 37
+          },
+          {
+            "from": 0,
+            "to": 29,
+            "kind": "defines",
+            "line": 38
+          },
+          {
+            "from": 0,
+            "to": 30,
+            "kind": "defines",
+            "line": 39
+          },
+          {
+            "from": 0,
+            "to": 31,
+            "kind": "defines",
+            "line": 40
+          },
+          {
+            "from": 0,
+            "to": 32,
+            "kind": "defines",
+            "line": 42
+          },
+          {
+            "from": 0,
+            "to": 33,
+            "kind": "defines",
+            "line": 43
+          },
+          {
+            "from": 0,
+            "to": 34,
+            "kind": "defines",
+            "line": 44
+          },
+          {
+            "from": 0,
+            "to": 35,
+            "kind": "defines",
+            "line": 45
+          },
+          {
+            "from": 0,
+            "to": 36,
+            "kind": "defines",
+            "line": 46
+          },
+          {
+            "from": 0,
+            "to": 37,
+            "kind": "defines",
+            "line": 47
+          },
+          {
+            "from": 0,
+            "to": 38,
+            "kind": "defines",
+            "line": 49
+          },
+          {
+            "from": 0,
+            "to": 39,
+            "kind": "defines",
+            "line": 50
+          },
+          {
+            "from": 0,
+            "to": 40,
+            "kind": "defines",
+            "line": 51
+          },
+          {
+            "from": 0,
+            "to": 41,
+            "kind": "defines",
+            "line": 52
+          },
+          {
+            "from": 0,
+            "to": 42,
+            "kind": "defines",
+            "line": 53
+          },
+          {
+            "from": 0,
+            "to": 43,
+            "kind": "defines",
+            "line": 54
+          },
+          {
+            "from": 0,
+            "to": 44,
+            "kind": "defines",
+            "line": 56
+          },
+          {
+            "from": 0,
+            "to": 45,
+            "kind": "defines",
+            "line": 57
+          },
+          {
+            "from": 0,
+            "to": 46,
+            "kind": "defines",
+            "line": 58
+          },
+          {
+            "from": 0,
+            "to": 47,
+            "kind": "defines",
+            "line": 59
+          },
+          {
+            "from": 0,
+            "to": 48,
+            "kind": "defines",
+            "line": 60
+          },
+          {
+            "from": 0,
+            "to": 49,
+            "kind": "defines",
+            "line": 61
+          },
+          {
+            "from": 3,
+            "to": 2,
+            "kind": "calls",
+            "line": 8
+          },
+          {
+            "from": 4,
+            "to": 2,
+            "kind": "calls",
+            "line": 9
+          },
+          {
+            "from": 5,
+            "to": 3,
+            "kind": "calls",
+            "line": 10
+          },
+          {
+            "from": 5,
+            "to": 4,
+            "kind": "calls",
+            "line": 10
+          },
+          {
+            "from": 5,
+            "to": 1,
+            "kind": "calls",
+            "line": 10
+          },
+          {
+            "from": 7,
+            "to": 5,
+            "kind": "calls",
+            "line": 12
+          },
+          {
+            "from": 7,
+            "to": 6,
+            "kind": "calls",
+            "line": 12
+          },
+          {
+            "from": 0,
+            "to": 50,
+            "kind": "route candidate",
+            "line": 13
+          },
+          {
+            "from": 50,
+            "to": 7,
+            "kind": "handler candidate",
+            "line": 13
+          },
+          {
+            "from": 9,
+            "to": 8,
+            "kind": "calls",
+            "line": 15
+          },
+          {
+            "from": 10,
+            "to": 8,
+            "kind": "calls",
+            "line": 16
+          },
+          {
+            "from": 11,
+            "to": 9,
+            "kind": "calls",
+            "line": 17
+          },
+          {
+            "from": 11,
+            "to": 10,
+            "kind": "calls",
+            "line": 17
+          },
+          {
+            "from": 11,
+            "to": 5,
+            "kind": "calls",
+            "line": 17
+          },
+          {
+            "from": 13,
+            "to": 11,
+            "kind": "calls",
+            "line": 19
+          },
+          {
+            "from": 13,
+            "to": 12,
+            "kind": "calls",
+            "line": 19
+          },
+          {
+            "from": 0,
+            "to": 51,
+            "kind": "route candidate",
+            "line": 20
+          },
+          {
+            "from": 51,
+            "to": 13,
+            "kind": "handler candidate",
+            "line": 20
+          },
+          {
+            "from": 15,
+            "to": 14,
+            "kind": "calls",
+            "line": 22
+          },
+          {
+            "from": 16,
+            "to": 14,
+            "kind": "calls",
+            "line": 23
+          },
+          {
+            "from": 17,
+            "to": 15,
+            "kind": "calls",
+            "line": 24
+          },
+          {
+            "from": 17,
+            "to": 16,
+            "kind": "calls",
+            "line": 24
+          },
+          {
+            "from": 17,
+            "to": 11,
+            "kind": "calls",
+            "line": 24
+          },
+          {
+            "from": 19,
+            "to": 17,
+            "kind": "calls",
+            "line": 26
+          },
+          {
+            "from": 19,
+            "to": 18,
+            "kind": "calls",
+            "line": 26
+          },
+          {
+            "from": 0,
+            "to": 52,
+            "kind": "route candidate",
+            "line": 27
+          },
+          {
+            "from": 52,
+            "to": 19,
+            "kind": "handler candidate",
+            "line": 27
+          },
+          {
+            "from": 21,
+            "to": 20,
+            "kind": "calls",
+            "line": 29
+          },
+          {
+            "from": 22,
+            "to": 20,
+            "kind": "calls",
+            "line": 30
+          },
+          {
+            "from": 23,
+            "to": 21,
+            "kind": "calls",
+            "line": 31
+          },
+          {
+            "from": 23,
+            "to": 22,
+            "kind": "calls",
+            "line": 31
+          },
+          {
+            "from": 23,
+            "to": 17,
+            "kind": "calls",
+            "line": 31
+          },
+          {
+            "from": 25,
+            "to": 23,
+            "kind": "calls",
+            "line": 33
+          },
+          {
+            "from": 25,
+            "to": 24,
+            "kind": "calls",
+            "line": 33
+          },
+          {
+            "from": 0,
+            "to": 53,
+            "kind": "route candidate",
+            "line": 34
+          },
+          {
+            "from": 53,
+            "to": 25,
+            "kind": "handler candidate",
+            "line": 34
+          },
+          {
+            "from": 27,
+            "to": 26,
+            "kind": "calls",
+            "line": 36
+          },
+          {
+            "from": 28,
+            "to": 26,
+            "kind": "calls",
+            "line": 37
+          },
+          {
+            "from": 29,
+            "to": 27,
+            "kind": "calls",
+            "line": 38
+          },
+          {
+            "from": 29,
+            "to": 28,
+            "kind": "calls",
+            "line": 38
+          },
+          {
+            "from": 29,
+            "to": 23,
+            "kind": "calls",
+            "line": 38
+          },
+          {
+            "from": 31,
+            "to": 29,
+            "kind": "calls",
+            "line": 40
+          },
+          {
+            "from": 31,
+            "to": 30,
+            "kind": "calls",
+            "line": 40
+          },
+          {
+            "from": 0,
+            "to": 54,
+            "kind": "route candidate",
+            "line": 41
+          },
+          {
+            "from": 54,
+            "to": 31,
+            "kind": "handler candidate",
+            "line": 41
+          },
+          {
+            "from": 33,
+            "to": 32,
+            "kind": "calls",
+            "line": 43
+          },
+          {
+            "from": 34,
+            "to": 32,
+            "kind": "calls",
+            "line": 44
+          },
+          {
+            "from": 35,
+            "to": 33,
+            "kind": "calls",
+            "line": 45
+          },
+          {
+            "from": 35,
+            "to": 34,
+            "kind": "calls",
+            "line": 45
+          },
+          {
+            "from": 35,
+            "to": 29,
+            "kind": "calls",
+            "line": 45
+          },
+          {
+            "from": 37,
+            "to": 35,
+            "kind": "calls",
+            "line": 47
+          },
+          {
+            "from": 37,
+            "to": 36,
+            "kind": "calls",
+            "line": 47
+          },
+          {
+            "from": 0,
+            "to": 55,
+            "kind": "route candidate",
+            "line": 48
+          },
+          {
+            "from": 55,
+            "to": 37,
+            "kind": "handler candidate",
+            "line": 48
+          },
+          {
+            "from": 39,
+            "to": 38,
+            "kind": "calls",
+            "line": 50
+          },
+          {
+            "from": 40,
+            "to": 38,
+            "kind": "calls",
+            "line": 51
+          },
+          {
+            "from": 41,
+            "to": 39,
+            "kind": "calls",
+            "line": 52
+          },
+          {
+            "from": 41,
+            "to": 40,
+            "kind": "calls",
+            "line": 52
+          },
+          {
+            "from": 41,
+            "to": 35,
+            "kind": "calls",
+            "line": 52
+          },
+          {
+            "from": 43,
+            "to": 41,
+            "kind": "calls",
+            "line": 54
+          },
+          {
+            "from": 43,
+            "to": 42,
+            "kind": "calls",
+            "line": 54
+          },
+          {
+            "from": 0,
+            "to": 56,
+            "kind": "route candidate",
+            "line": 55
+          },
+          {
+            "from": 56,
+            "to": 43,
+            "kind": "handler candidate",
+            "line": 55
+          },
+          {
+            "from": 45,
+            "to": 44,
+            "kind": "calls",
+            "line": 57
+          },
+          {
+            "from": 46,
+            "to": 44,
+            "kind": "calls",
+            "line": 58
+          },
+          {
+            "from": 47,
+            "to": 45,
+            "kind": "calls",
+            "line": 59
+          },
+          {
+            "from": 47,
+            "to": 46,
+            "kind": "calls",
+            "line": 59
+          },
+          {
+            "from": 47,
+            "to": 41,
+            "kind": "calls",
+            "line": 59
+          },
+          {
+            "from": 49,
+            "to": 47,
+            "kind": "calls",
+            "line": 61
+          },
+          {
+            "from": 49,
+            "to": 48,
+            "kind": "calls",
+            "line": 61
+          },
+          {
+            "from": 0,
+            "to": 57,
+            "kind": "route candidate",
+            "line": 62
+          },
+          {
+            "from": 57,
+            "to": 49,
+            "kind": "handler candidate",
+            "line": 62
+          }
+        ],
+        "invalid": [],
+        "omitted": 0,
+        "unresolvedCalls": 34,
+        "unresolvedImports": 3,
+        "reasons": {
+          "Unbound identifier": {
+            "count": 10,
+            "examples": [
+              {
+                "file": "index.js",
+                "line": 2
+              },
+              {
+                "file": "index.js",
+                "line": 4
+              },
+              {
+                "file": "index.js",
+                "line": 11
+              }
+            ]
+          },
+          "Unknown receiver or member": {
+            "count": 24,
+            "examples": [
+              {
+                "file": "index.js",
+                "line": 7
+              },
+              {
+                "file": "index.js",
+                "line": 9
+              },
+              {
+                "file": "index.js",
+                "line": 13
+              }
+            ]
+          }
+        },
+        "scopes": {
+          "Other source": {
+            "resolved": 56,
+            "unresolved": 34
+          }
+        },
+        "packages": [
+          {
+            "pkg": "payments",
+            "file": 0,
+            "line": 1,
+            "kind": "import"
+          },
+          {
+            "pkg": "express",
+            "file": 0,
+            "line": 3,
+            "kind": "import"
+          },
+          {
+            "pkg": "@prisma/client",
+            "file": 0,
+            "line": 5,
+            "kind": "import"
+          }
+        ],
+        "packageCalls": [
+          {
+            "pkg": "payments",
+            "key": "charge",
+            "format": "esm",
+            "caller": 1,
+            "line": 2
+          },
+          {
+            "pkg": "express",
+            "key": "default",
+            "format": "esm",
+            "caller": 0,
+            "line": 4
+          }
+        ],
+        "requests": [
+          {
+            "caller": 6,
+            "signature": "POST /api/payments/authorizeCard",
+            "line": 11
+          },
+          {
+            "caller": 12,
+            "signature": "POST /api/payments/validateToken",
+            "line": 18
+          },
+          {
+            "caller": 18,
+            "signature": "POST /api/payments/reserveFunds",
+            "line": 25
+          },
+          {
+            "caller": 24,
+            "signature": "POST /api/payments/settleLedger",
+            "line": 32
+          },
+          {
+            "caller": 30,
+            "signature": "POST /api/payments/issueReceipt",
+            "line": 39
+          },
+          {
+            "caller": 36,
+            "signature": "POST /api/payments/refundOrder",
+            "line": 46
+          },
+          {
+            "caller": 42,
+            "signature": "POST /api/payments/verifyMerchant",
+            "line": 53
+          },
+          {
+            "caller": 48,
+            "signature": "POST /api/payments/recordTransfer",
+            "line": 60
+          }
+        ],
+        "database": [
+          {
+            "model": "plan",
+            "method": "findMany",
+            "action": "read",
+            "caller": 2,
+            "line": 7
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 4,
+            "line": 9
+          },
+          {
+            "model": "plan",
+            "method": "findMany",
+            "action": "read",
+            "caller": 8,
+            "line": 14
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 10,
+            "line": 16
+          },
+          {
+            "model": "plan",
+            "method": "findMany",
+            "action": "read",
+            "caller": 14,
+            "line": 21
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 16,
+            "line": 23
+          },
+          {
+            "model": "plan",
+            "method": "findMany",
+            "action": "read",
+            "caller": 20,
+            "line": 28
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 22,
+            "line": 30
+          },
+          {
+            "model": "plan",
+            "method": "findMany",
+            "action": "read",
+            "caller": 26,
+            "line": 35
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 28,
+            "line": 37
+          },
+          {
+            "model": "plan",
+            "method": "findMany",
+            "action": "read",
+            "caller": 32,
+            "line": 42
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 34,
+            "line": 44
+          },
+          {
+            "model": "plan",
+            "method": "findMany",
+            "action": "read",
+            "caller": 38,
+            "line": 49
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 40,
+            "line": 51
+          },
+          {
+            "model": "plan",
+            "method": "findMany",
+            "action": "read",
+            "caller": 44,
+            "line": 56
+          },
+          {
+            "model": "auditEvent",
+            "method": "create",
+            "action": "write",
+            "caller": 46,
+            "line": 58
+          }
+        ],
+        "contracts": {
+          "specs": [
+            {
+              "file": "openapi.yaml",
+              "title": "Subscriptions API",
+              "version": "3.1.0",
+              "operations": [
+                {
+                  "method": "POST",
+                  "path": "/api/subscriptions/enrollMember",
+                  "operationId": "enrollMember",
+                  "line": 7
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/subscriptions/scheduleRenewal",
+                  "operationId": "scheduleRenewal",
+                  "line": 12
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/subscriptions/checkTrial",
+                  "operationId": "checkTrial",
+                  "line": 17
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/subscriptions/updatePlan",
+                  "operationId": "updatePlan",
+                  "line": 22
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/subscriptions/previewInvoice",
+                  "operationId": "previewInvoice",
+                  "line": 27
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/subscriptions/syncBilling",
+                  "operationId": "syncBilling",
+                  "line": 32
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/subscriptions/pauseAccount",
+                  "operationId": "pauseAccount",
+                  "line": 37
+                },
+                {
+                  "method": "POST",
+                  "path": "/api/subscriptions/cancelPlan",
+                  "operationId": "cancelPlan",
+                  "line": 42
+                }
+              ],
+              "skipped": 0
+            }
+          ],
+          "rejected": [],
+          "omitted": 0
+        },
+        "packageExports": [],
+        "contractSkipped": 0,
+        "contractFailed": [],
+        "failed": [],
+        "skipped": {
+          "limit": 0,
+          "excluded": 0,
+          "unsafe": 0
+        },
+        "pins": {
+          "payments": "1.2.0"
+        },
+        "lockUnavailable": false,
+        "eligible": 1,
+        "unscanned": 0,
+        "oversized": 0,
+        "truncated": false
+      }
+    ]
+  ],
+  "results": [
+    {
+      "name": "shop/payments",
+      "sha": "1111111111111111111111111111111111111111",
+      "language": "JavaScript",
+      "status": "Root manifest read",
+      "packageName": "payments",
+      "dependencies": [],
+      "evidence": {
+        "version": "1.2.0",
+        "entry": "index.js"
+      }
+    },
+    {
+      "name": "shop/checkout",
+      "sha": "2222222222222222222222222222222222222222",
+      "language": "JavaScript",
+      "status": "Root manifest read",
+      "packageName": "checkout",
+      "dependencies": [
+        "payments"
+      ],
+      "evidence": {
+        "version": "1.2.0",
+        "entry": "index.js"
+      }
+    },
+    {
+      "name": "shop/storefront",
+      "sha": "3333333333333333333333333333333333333333",
+      "language": "JavaScript",
+      "status": "Root manifest read",
+      "packageName": "storefront",
+      "dependencies": [
+        "checkout"
+      ],
+      "evidence": {
+        "version": "1.2.0",
+        "entry": "index.js"
+      }
+    },
+    {
+      "name": "shop/subscriptions",
+      "sha": "4444444444444444444444444444444444444444",
+      "language": "JavaScript",
+      "status": "Root manifest read",
+      "packageName": "subscriptions",
+      "dependencies": [
+        "payments"
+      ],
+      "evidence": {
+        "version": "1.2.0",
+        "entry": "index.js"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "pkg": "payments",
+      "from": "shop/checkout",
+      "to": "shop/payments",
+      "compatibility": "compatible",
+      "ambiguous": false
+    },
+    {
+      "pkg": "checkout",
+      "from": "shop/storefront",
+      "to": "shop/checkout",
+      "compatibility": "compatible",
+      "ambiguous": false
+    },
+    {
+      "pkg": "payments",
+      "from": "shop/subscriptions",
+      "to": "shop/payments",
+      "compatibility": "compatible",
+      "ambiguous": false
+    }
+  ],
+  "sources": {
+    "payments": "export function charge(){}\n function retryPayment(){charge()}\n function renewPlan(){charge()}\nimport express from 'express';\nconst app=express();\nimport {PrismaClient} from '@prisma/client';\nconst db=new PrismaClient();\nfunction readAuthorizeCard(){return db.payment.findMany()}\nfunction checkAuthorizeCard(){return readAuthorizeCard()}\nfunction logAuthorizeCard(){readAuthorizeCard();return db.auditEvent.create({data:{}})}\nfunction authorizeCard(){checkAuthorizeCard();logAuthorizeCard();charge();}\nfunction sendAuthorizeCard(){return fetch('/api/subscriptions/enrollMember',{method:'POST'})}\nfunction handleAuthorizeCard(){authorizeCard();sendAuthorizeCard()}\napp.post('/api/payments/authorizeCard',handleAuthorizeCard);\nfunction readValidateToken(){return db.payment.findMany()}\nfunction checkValidateToken(){return readValidateToken()}\nfunction logValidateToken(){readValidateToken();return db.auditEvent.create({data:{}})}\nfunction validateToken(){checkValidateToken();logValidateToken();authorizeCard();}\nfunction sendValidateToken(){return fetch('/api/subscriptions/scheduleRenewal',{method:'POST'})}\nfunction handleValidateToken(){validateToken();sendValidateToken()}\napp.post('/api/payments/validateToken',handleValidateToken);\nfunction readReserveFunds(){return db.payment.findMany()}\nfunction checkReserveFunds(){return readReserveFunds()}\nfunction logReserveFunds(){readReserveFunds();return db.auditEvent.create({data:{}})}\nfunction reserveFunds(){checkReserveFunds();logReserveFunds();validateToken();}\nfunction sendReserveFunds(){return fetch('/api/subscriptions/checkTrial',{method:'POST'})}\nfunction handleReserveFunds(){reserveFunds();sendReserveFunds()}\napp.post('/api/payments/reserveFunds',handleReserveFunds);\nfunction readSettleLedger(){return db.payment.findMany()}\nfunction checkSettleLedger(){return readSettleLedger()}\nfunction logSettleLedger(){readSettleLedger();return db.auditEvent.create({data:{}})}\nfunction settleLedger(){checkSettleLedger();logSettleLedger();reserveFunds();}\nfunction sendSettleLedger(){return fetch('/api/subscriptions/updatePlan',{method:'POST'})}\nfunction handleSettleLedger(){settleLedger();sendSettleLedger()}\napp.post('/api/payments/settleLedger',handleSettleLedger);\nfunction readIssueReceipt(){return db.payment.findMany()}\nfunction checkIssueReceipt(){return readIssueReceipt()}\nfunction logIssueReceipt(){readIssueReceipt();return db.auditEvent.create({data:{}})}\nfunction issueReceipt(){checkIssueReceipt();logIssueReceipt();settleLedger();}\nfunction sendIssueReceipt(){return fetch('/api/subscriptions/previewInvoice',{method:'POST'})}\nfunction handleIssueReceipt(){issueReceipt();sendIssueReceipt()}\napp.post('/api/payments/issueReceipt',handleIssueReceipt);\nfunction readRefundOrder(){return db.payment.findMany()}\nfunction checkRefundOrder(){return readRefundOrder()}\nfunction logRefundOrder(){readRefundOrder();return db.auditEvent.create({data:{}})}\nfunction refundOrder(){checkRefundOrder();logRefundOrder();issueReceipt();}\nfunction sendRefundOrder(){return fetch('/api/subscriptions/syncBilling',{method:'POST'})}\nfunction handleRefundOrder(){refundOrder();sendRefundOrder()}\napp.post('/api/payments/refundOrder',handleRefundOrder);\nfunction readVerifyMerchant(){return db.payment.findMany()}\nfunction checkVerifyMerchant(){return readVerifyMerchant()}\nfunction logVerifyMerchant(){readVerifyMerchant();return db.auditEvent.create({data:{}})}\nfunction verifyMerchant(){checkVerifyMerchant();logVerifyMerchant();refundOrder();}\nfunction sendVerifyMerchant(){return fetch('/api/subscriptions/pauseAccount',{method:'POST'})}\nfunction handleVerifyMerchant(){verifyMerchant();sendVerifyMerchant()}\napp.post('/api/payments/verifyMerchant',handleVerifyMerchant);\nfunction readRecordTransfer(){return db.payment.findMany()}\nfunction checkRecordTransfer(){return readRecordTransfer()}\nfunction logRecordTransfer(){readRecordTransfer();return db.auditEvent.create({data:{}})}\nfunction recordTransfer(){checkRecordTransfer();logRecordTransfer();verifyMerchant();}\nfunction sendRecordTransfer(){return fetch('/api/subscriptions/cancelPlan',{method:'POST'})}\nfunction handleRecordTransfer(){recordTransfer();sendRecordTransfer()}\napp.post('/api/payments/recordTransfer',handleRecordTransfer);",
+    "checkout": "import {charge} from 'payments';\n export function placeOrder(){charge()}\n function createInvoice(){placeOrder()}\n function confirmCart(){placeOrder()}\nimport express from 'express';\nconst app=express();\nimport {PrismaClient} from '@prisma/client';\nconst db=new PrismaClient();\nfunction readPrepareCart(){return db.order.findMany()}\nfunction checkPrepareCart(){return readPrepareCart()}\nfunction logPrepareCart(){readPrepareCart();return db.auditEvent.create({data:{}})}\nfunction prepareCart(){checkPrepareCart();logPrepareCart();placeOrder();}\nfunction sendPrepareCart(){return fetch('/api/payments/authorizeCard',{method:'POST'})}\nfunction handlePrepareCart(){prepareCart();sendPrepareCart()}\napp.post('/api/checkout/prepareCart',handlePrepareCart);\nfunction readApplyCoupon(){return db.order.findMany()}\nfunction checkApplyCoupon(){return readApplyCoupon()}\nfunction logApplyCoupon(){readApplyCoupon();return db.auditEvent.create({data:{}})}\nfunction applyCoupon(){checkApplyCoupon();logApplyCoupon();prepareCart();}\nfunction sendApplyCoupon(){return fetch('/api/payments/validateToken',{method:'POST'})}\nfunction handleApplyCoupon(){applyCoupon();sendApplyCoupon()}\napp.post('/api/checkout/applyCoupon',handleApplyCoupon);\nfunction readQuoteShipping(){return db.order.findMany()}\nfunction checkQuoteShipping(){return readQuoteShipping()}\nfunction logQuoteShipping(){readQuoteShipping();return db.auditEvent.create({data:{}})}\nfunction quoteShipping(){checkQuoteShipping();logQuoteShipping();applyCoupon();}\nfunction sendQuoteShipping(){return fetch('/api/payments/reserveFunds',{method:'POST'})}\nfunction handleQuoteShipping(){quoteShipping();sendQuoteShipping()}\napp.post('/api/checkout/quoteShipping',handleQuoteShipping);\nfunction readConfirmAddress(){return db.order.findMany()}\nfunction checkConfirmAddress(){return readConfirmAddress()}\nfunction logConfirmAddress(){readConfirmAddress();return db.auditEvent.create({data:{}})}\nfunction confirmAddress(){checkConfirmAddress();logConfirmAddress();quoteShipping();}\nfunction sendConfirmAddress(){return fetch('/api/payments/settleLedger',{method:'POST'})}\nfunction handleConfirmAddress(){confirmAddress();sendConfirmAddress()}\napp.post('/api/checkout/confirmAddress',handleConfirmAddress);\nfunction readCalculateTax(){return db.order.findMany()}\nfunction checkCalculateTax(){return readCalculateTax()}\nfunction logCalculateTax(){readCalculateTax();return db.auditEvent.create({data:{}})}\nfunction calculateTax(){checkCalculateTax();logCalculateTax();confirmAddress();}\nfunction sendCalculateTax(){return fetch('/api/payments/issueReceipt',{method:'POST'})}\nfunction handleCalculateTax(){calculateTax();sendCalculateTax()}\napp.post('/api/checkout/calculateTax',handleCalculateTax);\nfunction readHoldStock(){return db.order.findMany()}\nfunction checkHoldStock(){return readHoldStock()}\nfunction logHoldStock(){readHoldStock();return db.auditEvent.create({data:{}})}\nfunction holdStock(){checkHoldStock();logHoldStock();calculateTax();}\nfunction sendHoldStock(){return fetch('/api/payments/refundOrder',{method:'POST'})}\nfunction handleHoldStock(){holdStock();sendHoldStock()}\napp.post('/api/checkout/holdStock',handleHoldStock);\nfunction readSaveOrder(){return db.order.findMany()}\nfunction checkSaveOrder(){return readSaveOrder()}\nfunction logSaveOrder(){readSaveOrder();return db.auditEvent.create({data:{}})}\nfunction saveOrder(){checkSaveOrder();logSaveOrder();holdStock();}\nfunction sendSaveOrder(){return fetch('/api/payments/verifyMerchant',{method:'POST'})}\nfunction handleSaveOrder(){saveOrder();sendSaveOrder()}\napp.post('/api/checkout/saveOrder',handleSaveOrder);\nfunction readNotifyBuyer(){return db.order.findMany()}\nfunction checkNotifyBuyer(){return readNotifyBuyer()}\nfunction logNotifyBuyer(){readNotifyBuyer();return db.auditEvent.create({data:{}})}\nfunction notifyBuyer(){checkNotifyBuyer();logNotifyBuyer();saveOrder();}\nfunction sendNotifyBuyer(){return fetch('/api/payments/recordTransfer',{method:'POST'})}\nfunction handleNotifyBuyer(){notifyBuyer();sendNotifyBuyer()}\napp.post('/api/checkout/notifyBuyer',handleNotifyBuyer);",
+    "storefront": "import {placeOrder} from 'checkout';\n export function buyNow(){placeOrder()}\n function submitOrder(){buyNow()}\nimport express from 'express';\nconst app=express();\nimport {PrismaClient} from '@prisma/client';\nconst db=new PrismaClient();\nfunction readBrowseCatalog(){return db.product.findMany()}\nfunction checkBrowseCatalog(){return readBrowseCatalog()}\nfunction logBrowseCatalog(){readBrowseCatalog();return db.auditEvent.create({data:{}})}\nfunction browseCatalog(){checkBrowseCatalog();logBrowseCatalog();buyNow();}\nfunction sendBrowseCatalog(){return fetch('/api/checkout/prepareCart',{method:'POST'})}\nfunction handleBrowseCatalog(){browseCatalog();sendBrowseCatalog()}\napp.post('/api/storefront/browseCatalog',handleBrowseCatalog);\nfunction readLoadProduct(){return db.product.findMany()}\nfunction checkLoadProduct(){return readLoadProduct()}\nfunction logLoadProduct(){readLoadProduct();return db.auditEvent.create({data:{}})}\nfunction loadProduct(){checkLoadProduct();logLoadProduct();browseCatalog();}\nfunction sendLoadProduct(){return fetch('/api/checkout/applyCoupon',{method:'POST'})}\nfunction handleLoadProduct(){loadProduct();sendLoadProduct()}\napp.post('/api/storefront/loadProduct',handleLoadProduct);\nfunction readCheckInventory(){return db.product.findMany()}\nfunction checkCheckInventory(){return readCheckInventory()}\nfunction logCheckInventory(){readCheckInventory();return db.auditEvent.create({data:{}})}\nfunction checkInventory(){checkCheckInventory();logCheckInventory();loadProduct();}\nfunction sendCheckInventory(){return fetch('/api/checkout/quoteShipping',{method:'POST'})}\nfunction handleCheckInventory(){checkInventory();sendCheckInventory()}\napp.post('/api/storefront/checkInventory',handleCheckInventory);\nfunction readAddToBasket(){return db.product.findMany()}\nfunction checkAddToBasket(){return readAddToBasket()}\nfunction logAddToBasket(){readAddToBasket();return db.auditEvent.create({data:{}})}\nfunction addToBasket(){checkAddToBasket();logAddToBasket();checkInventory();}\nfunction sendAddToBasket(){return fetch('/api/checkout/confirmAddress',{method:'POST'})}\nfunction handleAddToBasket(){addToBasket();sendAddToBasket()}\napp.post('/api/storefront/addToBasket',handleAddToBasket);\nfunction readStartCheckout(){return db.product.findMany()}\nfunction checkStartCheckout(){return readStartCheckout()}\nfunction logStartCheckout(){readStartCheckout();return db.auditEvent.create({data:{}})}\nfunction startCheckout(){checkStartCheckout();logStartCheckout();addToBasket();}\nfunction sendStartCheckout(){return fetch('/api/checkout/calculateTax',{method:'POST'})}\nfunction handleStartCheckout(){startCheckout();sendStartCheckout()}\napp.post('/api/storefront/startCheckout',handleStartCheckout);\nfunction readViewReceipt(){return db.product.findMany()}\nfunction checkViewReceipt(){return readViewReceipt()}\nfunction logViewReceipt(){readViewReceipt();return db.auditEvent.create({data:{}})}\nfunction viewReceipt(){checkViewReceipt();logViewReceipt();startCheckout();}\nfunction sendViewReceipt(){return fetch('/api/checkout/holdStock',{method:'POST'})}\nfunction handleViewReceipt(){viewReceipt();sendViewReceipt()}\napp.post('/api/storefront/viewReceipt',handleViewReceipt);\nfunction readTrackDelivery(){return db.product.findMany()}\nfunction checkTrackDelivery(){return readTrackDelivery()}\nfunction logTrackDelivery(){readTrackDelivery();return db.auditEvent.create({data:{}})}\nfunction trackDelivery(){checkTrackDelivery();logTrackDelivery();viewReceipt();}\nfunction sendTrackDelivery(){return fetch('/api/checkout/saveOrder',{method:'POST'})}\nfunction handleTrackDelivery(){trackDelivery();sendTrackDelivery()}\napp.post('/api/storefront/trackDelivery',handleTrackDelivery);\nfunction readRequestRefund(){return db.product.findMany()}\nfunction checkRequestRefund(){return readRequestRefund()}\nfunction logRequestRefund(){readRequestRefund();return db.auditEvent.create({data:{}})}\nfunction requestRefund(){checkRequestRefund();logRequestRefund();trackDelivery();}\nfunction sendRequestRefund(){return fetch('/api/checkout/notifyBuyer',{method:'POST'})}\nfunction handleRequestRefund(){requestRefund();sendRequestRefund()}\napp.post('/api/storefront/requestRefund',handleRequestRefund);",
+    "subscriptions": "import {charge} from 'payments';\n function billCustomer(){charge()}\nimport express from 'express';\nconst app=express();\nimport {PrismaClient} from '@prisma/client';\nconst db=new PrismaClient();\nfunction readEnrollMember(){return db.plan.findMany()}\nfunction checkEnrollMember(){return readEnrollMember()}\nfunction logEnrollMember(){readEnrollMember();return db.auditEvent.create({data:{}})}\nfunction enrollMember(){checkEnrollMember();logEnrollMember();billCustomer();}\nfunction sendEnrollMember(){return fetch('/api/payments/authorizeCard',{method:'POST'})}\nfunction handleEnrollMember(){enrollMember();sendEnrollMember()}\napp.post('/api/subscriptions/enrollMember',handleEnrollMember);\nfunction readScheduleRenewal(){return db.plan.findMany()}\nfunction checkScheduleRenewal(){return readScheduleRenewal()}\nfunction logScheduleRenewal(){readScheduleRenewal();return db.auditEvent.create({data:{}})}\nfunction scheduleRenewal(){checkScheduleRenewal();logScheduleRenewal();enrollMember();}\nfunction sendScheduleRenewal(){return fetch('/api/payments/validateToken',{method:'POST'})}\nfunction handleScheduleRenewal(){scheduleRenewal();sendScheduleRenewal()}\napp.post('/api/subscriptions/scheduleRenewal',handleScheduleRenewal);\nfunction readCheckTrial(){return db.plan.findMany()}\nfunction checkCheckTrial(){return readCheckTrial()}\nfunction logCheckTrial(){readCheckTrial();return db.auditEvent.create({data:{}})}\nfunction checkTrial(){checkCheckTrial();logCheckTrial();scheduleRenewal();}\nfunction sendCheckTrial(){return fetch('/api/payments/reserveFunds',{method:'POST'})}\nfunction handleCheckTrial(){checkTrial();sendCheckTrial()}\napp.post('/api/subscriptions/checkTrial',handleCheckTrial);\nfunction readUpdatePlan(){return db.plan.findMany()}\nfunction checkUpdatePlan(){return readUpdatePlan()}\nfunction logUpdatePlan(){readUpdatePlan();return db.auditEvent.create({data:{}})}\nfunction updatePlan(){checkUpdatePlan();logUpdatePlan();checkTrial();}\nfunction sendUpdatePlan(){return fetch('/api/payments/settleLedger',{method:'POST'})}\nfunction handleUpdatePlan(){updatePlan();sendUpdatePlan()}\napp.post('/api/subscriptions/updatePlan',handleUpdatePlan);\nfunction readPreviewInvoice(){return db.plan.findMany()}\nfunction checkPreviewInvoice(){return readPreviewInvoice()}\nfunction logPreviewInvoice(){readPreviewInvoice();return db.auditEvent.create({data:{}})}\nfunction previewInvoice(){checkPreviewInvoice();logPreviewInvoice();updatePlan();}\nfunction sendPreviewInvoice(){return fetch('/api/payments/issueReceipt',{method:'POST'})}\nfunction handlePreviewInvoice(){previewInvoice();sendPreviewInvoice()}\napp.post('/api/subscriptions/previewInvoice',handlePreviewInvoice);\nfunction readSyncBilling(){return db.plan.findMany()}\nfunction checkSyncBilling(){return readSyncBilling()}\nfunction logSyncBilling(){readSyncBilling();return db.auditEvent.create({data:{}})}\nfunction syncBilling(){checkSyncBilling();logSyncBilling();previewInvoice();}\nfunction sendSyncBilling(){return fetch('/api/payments/refundOrder',{method:'POST'})}\nfunction handleSyncBilling(){syncBilling();sendSyncBilling()}\napp.post('/api/subscriptions/syncBilling',handleSyncBilling);\nfunction readPauseAccount(){return db.plan.findMany()}\nfunction checkPauseAccount(){return readPauseAccount()}\nfunction logPauseAccount(){readPauseAccount();return db.auditEvent.create({data:{}})}\nfunction pauseAccount(){checkPauseAccount();logPauseAccount();syncBilling();}\nfunction sendPauseAccount(){return fetch('/api/payments/verifyMerchant',{method:'POST'})}\nfunction handlePauseAccount(){pauseAccount();sendPauseAccount()}\napp.post('/api/subscriptions/pauseAccount',handlePauseAccount);\nfunction readCancelPlan(){return db.plan.findMany()}\nfunction checkCancelPlan(){return readCancelPlan()}\nfunction logCancelPlan(){readCancelPlan();return db.auditEvent.create({data:{}})}\nfunction cancelPlan(){checkCancelPlan();logCancelPlan();pauseAccount();}\nfunction sendCancelPlan(){return fetch('/api/payments/recordTransfer',{method:'POST'})}\nfunction handleCancelPlan(){cancelPlan();sendCancelPlan()}\napp.post('/api/subscriptions/cancelPlan',handleCancelPlan);"
+  },
+  "documents": {
+    "payments": "openapi: 3.1.0\ninfo:\n  title: Payments API\n  version: 1.0.0\npaths:\n  /api/payments/authorizeCard:\n    post:\n      operationId: authorizeCard\n      responses:\n        '200': {description: OK}\n  /api/payments/validateToken:\n    post:\n      operationId: validateToken\n      responses:\n        '200': {description: OK}\n  /api/payments/reserveFunds:\n    post:\n      operationId: reserveFunds\n      responses:\n        '200': {description: OK}\n  /api/payments/settleLedger:\n    post:\n      operationId: settleLedger\n      responses:\n        '200': {description: OK}\n  /api/payments/issueReceipt:\n    post:\n      operationId: issueReceipt\n      responses:\n        '200': {description: OK}\n  /api/payments/refundOrder:\n    post:\n      operationId: refundOrder\n      responses:\n        '200': {description: OK}\n  /api/payments/verifyMerchant:\n    post:\n      operationId: verifyMerchant\n      responses:\n        '200': {description: OK}\n  /api/payments/recordTransfer:\n    post:\n      operationId: recordTransfer\n      responses:\n        '200': {description: OK}\n  /api/payments/voidPayment:\n    post:\n      operationId: voidPayment\n      responses:\n        '200': {description: OK}",
+    "checkout": "openapi: 3.1.0\ninfo:\n  title: Checkout API\n  version: 1.0.0\npaths:\n  /api/checkout/prepareCart:\n    post:\n      operationId: prepareCart\n      responses:\n        '200': {description: OK}\n  /api/checkout/applyCoupon:\n    post:\n      operationId: applyCoupon\n      responses:\n        '200': {description: OK}\n  /api/checkout/quoteShipping:\n    post:\n      operationId: quoteShipping\n      responses:\n        '200': {description: OK}\n  /api/checkout/confirmAddress:\n    post:\n      operationId: confirmAddress\n      responses:\n        '200': {description: OK}\n  /api/checkout/calculateTax:\n    post:\n      operationId: calculateTax\n      responses:\n        '200': {description: OK}\n  /api/checkout/holdStock:\n    post:\n      operationId: holdStock\n      responses:\n        '200': {description: OK}\n  /api/checkout/saveOrder:\n    post:\n      operationId: saveOrder\n      responses:\n        '200': {description: OK}\n  /api/checkout/notifyBuyer:\n    post:\n      operationId: notifyBuyer\n      responses:\n        '200': {description: OK}",
+    "storefront": "openapi: 3.1.0\ninfo:\n  title: Storefront API\n  version: 1.0.0\npaths:\n  /api/storefront/browseCatalog:\n    post:\n      operationId: browseCatalog\n      responses:\n        '200': {description: OK}\n  /api/storefront/loadProduct:\n    post:\n      operationId: loadProduct\n      responses:\n        '200': {description: OK}\n  /api/storefront/checkInventory:\n    post:\n      operationId: checkInventory\n      responses:\n        '200': {description: OK}\n  /api/storefront/addToBasket:\n    post:\n      operationId: addToBasket\n      responses:\n        '200': {description: OK}\n  /api/storefront/startCheckout:\n    post:\n      operationId: startCheckout\n      responses:\n        '200': {description: OK}\n  /api/storefront/viewReceipt:\n    post:\n      operationId: viewReceipt\n      responses:\n        '200': {description: OK}\n  /api/storefront/trackDelivery:\n    post:\n      operationId: trackDelivery\n      responses:\n        '200': {description: OK}",
+    "subscriptions": "openapi: 3.1.0\ninfo:\n  title: Subscriptions API\n  version: 1.0.0\npaths:\n  /api/subscriptions/enrollMember:\n    post:\n      operationId: enrollMember\n      responses:\n        '200': {description: OK}\n  /api/subscriptions/scheduleRenewal:\n    post:\n      operationId: scheduleRenewal\n      responses:\n        '200': {description: OK}\n  /api/subscriptions/checkTrial:\n    post:\n      operationId: checkTrial\n      responses:\n        '200': {description: OK}\n  /api/subscriptions/updatePlan:\n    post:\n      operationId: updatePlan\n      responses:\n        '200': {description: OK}\n  /api/subscriptions/previewInvoice:\n    post:\n      operationId: previewInvoice\n      responses:\n        '200': {description: OK}\n  /api/subscriptions/syncBilling:\n    post:\n      operationId: syncBilling\n      responses:\n        '200': {description: OK}\n  /api/subscriptions/pauseAccount:\n    post:\n      operationId: pauseAccount\n      responses:\n        '200': {description: OK}\n  /api/subscriptions/cancelPlan:\n    post:\n      operationId: cancelPlan\n      responses:\n        '200': {description: OK}"
+  }
+}

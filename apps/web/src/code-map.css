@@ -1,0 +1,97 @@
+.scanStatus {
+  margin: auto;
+  text-align: center;
+  padding: 28px;
+  overflow-wrap: anywhere;
+}
+.scanStatus progress {
+  accent-color: #bc84ff;
+  margin-top: 24px;
+}
+.codePlane {
+  background:
+    radial-gradient(ellipse at 52% 44%, #31155188, transparent 72%), #070611;
+}
+.codePlane text {
+  pointer-events: none;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #080615;
+  stroke-width: 0.25em;
+  fill: #e5dafc;
+}
+.codePlane .currentLabel {
+  fill: white;
+  font-weight: 600;
+}
+.codeDot {
+  cursor: pointer;
+}
+.codeDot:hover circle,
+.codeDot:focus-visible circle {
+  stroke: #fff;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.codeResults {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  max-height: 60%;
+  overflow: auto;
+  background: #110c20f7;
+  padding: 16px;
+}
+.sourceBody aside details {
+  margin: 12px 0;
+  border-block: 1px solid #46305a;
+  padding: 10px 0;
+  color: #e5d7ff;
+}
+.sourceBody summary {
+  cursor: pointer;
+}
+.pkgLinks select {
+  margin: 12px 0;
+  max-width: 100%;
+}
+.functionLinks {
+  margin: 10px 0;
+  padding: 10px 12px;
+  background: #100e20;
+  border-left: 2px solid #9874ee;
+}
+.functionLinks small {
+  color: #dbc3ff;
+}
+.functionLinks .evidenceCard a {
+  color: #82eae3;
+}
+.pkgLinks .evidenceCard {
+  line-height: 1.6;
+}
+.sourceBody select {
+  font: inherit;
+  font-size: 14px;
+  padding: 10px;
+  border: 1px solid #634884;
+  background: #191027;
+  color: #ead9ff;
+  border-radius: 8px;
+}
+.sourceBody .atlasKey {
+  gap: 9px;
+  padding: 12px;
+  justify-content: flex-start;
+}
+@media (max-width: 800px) {
+  .atlasTop .tabs {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+  .sourceBody .atlasMain {
+    height: 58dvh;
+    min-height: 330px;
+  }
+}

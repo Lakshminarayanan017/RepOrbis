@@ -1,3 +1,4 @@
+import { routeDemo } from "./route-demo.mjs";
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import { demo } from "../apps/api/main.ts";
@@ -26,22 +27,7 @@ try {
     if (m.type() === "error") errors.push(m.text());
   });
   page.setDefaultTimeout(6000);
-  await page.route("**/*", async (route) => {
-    const req = route.request();
-    const url = new URL(req.url());
-    if (url.origin !== "http://127.0.0.1:4317") return route.abort();
-    const result = await app.inject({
-      method: req.method(),
-      url: url.pathname + url.search,
-      headers: { ...req.headers(), host: url.host },
-      payload: req.postData() ?? undefined,
-    });
-    await route.fulfill({
-      status: result.statusCode,
-      headers: result.headers,
-      body: result.rawPayload,
-    });
-  });
+  await routeDemo(page, app);
   await page.goto("http://127.0.0.1:4317");
   await page.waitForSelector("h1");
   assert.equal(await page.locator(".node").count(), 3);

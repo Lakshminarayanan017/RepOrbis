@@ -13,7 +13,7 @@ mkdirSync(dir, { recursive: true, mode: 0o700 });
 const file = join(dir, "synthetic-v1.sqlite");
 const store = createStore(file);
 const controller = new AbortController();
-const app = demo(port, store);
+const app = demo(port, store, join(dir, "public-graphs-v1.sqlite"));
 for (const event of ["SIGINT", "SIGTERM"] as const)
   process.once(event, () => {
     controller.abort();

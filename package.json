@@ -13,7 +13,7 @@
     "scan:example": "tsx apps/local/example.ts",
     "start": "tsc --noEmit && vite build apps/web && tsx apps/api/start.ts",
     "test:browser": "node --import tsx tests/browser.mjs",
-    "test": "tsx --test tests/*.test.ts",
+    "test": "tsx --test tests/*.test.ts tests/*.test.mjs",
     "format": "prettier --write apps/*/src apps/api/*.ts apps/worker/*.ts packages/*/*.ts tests/*.ts"
   },
   "dependencies": {
@@ -21,6 +21,7 @@
     "fastify": "5.7.4",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "semver": "7.8.6",
     "yaml": "2.8.3",
     "ajv": "8.18.0",
     "@fontsource/space-grotesk": "^5.0.0",

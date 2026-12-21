@@ -6,8 +6,19 @@ export type Review = {
     packageName: string;
     language: string;
     dependencies: string[];
+    evidence?: {
+      version: string;
+      entry: string;
+      ranges: Record<string, string>;
+    };
   }[];
-  edges: { from: string; to: string; pkg: string; ambiguous: boolean }[];
+  edges: {
+    from: string;
+    to: string;
+    pkg: string;
+    ambiguous: boolean;
+    compatibility?: "compatible" | "incompatible" | "unknown";
+  }[];
 };
 export type Point = { x: number; y: number };
 

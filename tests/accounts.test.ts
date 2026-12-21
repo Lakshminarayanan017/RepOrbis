@@ -147,7 +147,7 @@ test("anonymous analysis pins package names, rejects foreign URLs and never read
       const manifest =
         name === "org/one"
           ? { name: "client", dependencies: { orders: "1.0.0" } }
-          : { name: "orders" };
+          : { name: "orders", version: "1.1.0" };
       return Response.json({
         type: "file",
         encoding: "base64",
@@ -183,9 +183,34 @@ test("anonymous analysis pins package names, rejects foreign URLs and never read
     )
   ).json();
   assert.deepEqual(result.edges, [
-    { from: "org/one", to: "org/two", pkg: "orders", ambiguous: false },
+    {
+      from: "org/one",
+      to: "org/two",
+      pkg: "orders",
+      ambiguous: false,
+      compatibility: "incompatible",
+    },
   ]);
   assert.equal(paths.filter((p) => p.includes("private")).length, 1);
+});
+test("network denial is distinguished without leaking request details", async (t) => {
+  const app = Fastify();
+  t.after(() => app.close());
+  accounts(app, origin, {}, async () => {
+    throw new TypeError("blocked", { cause: { code: "EACCES" } });
+  });
+  const r = await app.inject({
+    url: "/account/public-analysis",
+    method: "POST",
+    headers: { origin },
+    payload: { urls: ["https://github.com/org/app"] },
+  });
+  assert.equal(
+    r.json().results[0].status,
+    "Server network access to GitHub denied",
+  );
+  assert.equal(r.json().results[0].sha, "");
+  assert.deepEqual(r.json().edges, []);
 });
 test("state, provider, browser and expiry are bound before exchange", async (t) => {
   const { app, start, expire, calls } = setup();

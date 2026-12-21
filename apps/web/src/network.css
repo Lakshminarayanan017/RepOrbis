@@ -1,0 +1,62 @@
+.netPlane {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+  background:
+    radial-gradient(#9c73d51d 1px, transparent 1px) 0 0/22px 22px,
+    #080611;
+}
+.netPlane canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.netPlane canvas:active {
+  cursor: grabbing;
+}
+.netPlane .mapControls {
+  align-items: center;
+  background: #100b1ee0;
+  border-radius: 12px;
+  padding: 4px;
+}
+.netPlane .mapControls small {
+  padding: 0 8px;
+}
+.networkCode {
+  display: block;
+  white-space: pre-wrap;
+  padding: 10px;
+  margin: 8px 0;
+  color: #9af1e7;
+  background: #0e091c;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.network .atlasKey {
+  justify-content: flex-start;
+  gap: 16px;
+}
+.network aside h3 {
+  margin-top: 12px;
+}
+.network .atlasTools select {
+  max-width: 100%;
+}
+@media (max-width: 800px) {
+  .network .atlasMain {
+    height: 65dvh;
+    min-height: 420px;
+  }
+  .netPlane .mapControls {
+    bottom: 4px;
+    left: 4px;
+  }
+  .network .atlasKey {
+    gap: 7px;
+  }
+}

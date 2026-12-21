@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { layout, paths, type Review, type Point } from "./topology";
 import "./graph.css";
+import { Files } from "./files";
+import { SourceGraph } from "./code-map";
+import { Workspace } from "./workspace";
 
 function curve(a: Point, b: Point, back: boolean) {
   const dx = b.x - a.x,
@@ -31,6 +34,7 @@ export function RepoGraph({
   close: () => void;
 }) {
   const modal = useRef<HTMLDialogElement>(null);
+  const [trail, history] = useState<string[]>([]);
   const svg = useRef<SVGSVGElement>(null);
   const drag = useRef<{
     start: Point;
@@ -124,15 +128,55 @@ export function RepoGraph({
           <h2>Repository graph</h2>
         </div>
         <div className="tabs">
-          {["Map", "List"].map((v) => (
-            <button key={v} aria-pressed={view === v} onClick={() => mode(v)}>
+          {["Map", "List", "Files", "Code graph", "Workspace"].map((v) => (
+            <button
+              key={v}
+              aria-pressed={view === v}
+              onClick={() => {
+                if (v !== "Code graph") history([]);
+                mode(v);
+              }}
+            >
               {v}
             </button>
           ))}
         </div>
         <button onClick={close}>Close ×</button>
       </div>
-      <div className="atlasBody">
+      {view === "Workspace" && <Workspace review={data} />}
+      {view === "Files" && (
+        <Files key={repo.name} name={repo.name} sha={repo.sha} />
+      )}
+      {view === "Code graph" && (
+        <SourceGraph
+          key={repo.name}
+          name={repo.name}
+          sha={repo.sha}
+          review={data}
+          navigate={(target) => {
+            history([...trail, repo.name].slice(-12));
+            pick(target);
+          }}
+          back={
+            trail.length
+              ? {
+                  name: trail[trail.length - 1],
+                  go: () => {
+                    pick(trail[trail.length - 1]);
+                    history(trail.slice(0, -1));
+                  },
+                }
+              : undefined
+          }
+        />
+      )}
+      <div
+        className={
+          view === "Files" || view === "Code graph" || view === "Workspace"
+            ? "atlasBody isFiles"
+            : "atlasBody"
+        }
+      >
         <div className="atlasMain">
           <div className="atlasTools">
             <input
@@ -377,6 +421,11 @@ export function RepoGraph({
               Commit {repo.sha.slice(0, 10)} ↗
             </a>
           )}
+          {repo.sha && (
+            <button className="chain" onClick={() => mode("Files")}>
+              Explore files →
+            </button>
+          )}
           <h3>Possible impact · {upstream.size}</h3>
           {!upstream.size && <p>No matching consumers in this selection.</p>}
           {[...upstream].map(([name, path]) => (
@@ -392,6 +441,7 @@ export function RepoGraph({
           {links.map((e) => (
             <div className="evidenceCard" key={e.from + ":" + e.to}>
               <small>{e.ambiguous ? "AMBIGUOUS" : "CANDIDATE"}</small>
+              <p>Manifest version · {e.compatibility ?? "unknown"}</p>
               <button
                 className="chain"
                 onClick={() =>

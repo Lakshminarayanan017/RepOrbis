@@ -1,8 +1,14 @@
 import { useState } from "react";
 import { RepoGraph } from "./graph";
+import { WorkspaceExample } from "./workspace";
 import type { Review } from "./topology";
 export function PublicAnalysis({ selected }: { selected: string[] }) {
   const [opened, open] = useState(false);
+  const [example, showExample] = useState(
+    ["#workspace-example", "#network-example", "#services-example"].includes(
+      location.hash,
+    ),
+  );
   const [urls, edit] = useState(""),
     [analysis, show] = useState<Review>(),
     [busy, setBusy] = useState(false),
@@ -63,6 +69,28 @@ export function PublicAnalysis({ selected }: { selected: string[] }) {
           ? "Reading manifests…"
           : "Analyze public repos (" + inputs.length + ")"}
       </button>
+      <button onClick={() => showExample(true)}>
+        Explore workspace example
+      </button>
+      {example && (
+        <WorkspaceExample
+          close={() => {
+            showExample(false);
+            if (
+              [
+                "#workspace-example",
+                "#network-example",
+                "#services-example",
+              ].includes(location.hash)
+            )
+              history.replaceState(
+                null,
+                "",
+                location.pathname + location.search,
+              );
+          }}
+        />
+      )}
       {error && <p role="alert">{error}</p>}
       {analysis && opened && (
         <RepoGraph data={analysis} close={() => open(false)} />

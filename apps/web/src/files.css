@@ -1,0 +1,70 @@
+.atlasBody.isFiles {
+  display: none;
+}
+.filesView {
+  display: grid;
+  grid-template-columns: minmax(270px, 36%) minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+.filePane {
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: 24px;
+  background: #0c0914;
+  line-height: 1.6;
+  font-size: 14px;
+}
+.filePane + .filePane {
+  background:
+    radial-gradient(ellipse at 90% 0%, #30174e, transparent 60%), #151020;
+  border-left: 1px solid #403251;
+}
+.filePane input {
+  width: 100%;
+  margin-bottom: 10px;
+  background: #171323;
+  color: #fff;
+  border: 1px solid #66448a;
+  padding: 10px;
+}
+.filePane small,
+.filePane progress {
+  display: block;
+  color: #baa3de;
+}
+.filePane progress {
+  width: 100%;
+  accent-color: #b477ff;
+  height: 8px;
+}
+.filePane h2 {
+  margin: 14px 0;
+}
+.filePane .partial {
+  color: #ffcf88;
+}
+.filePane a {
+  color: #d7b9ff;
+}
+.fileRow {
+  padding: 10px 0;
+  border-top: 1px solid #46305e;
+}
+.fileRow a {
+  display: inline-block;
+  min-width: 48px;
+  font-family: monospace;
+}
+@media (max-width: 800px) {
+  .filesView {
+    grid-template-columns: 100%;
+    grid-template-rows: 38% 62%;
+  }
+  .filePane {
+    padding: 12px;
+  }
+  .filePane + .filePane {
+    border-top: 1px solid #684885;
+  }
+}

@@ -1,0 +1,107 @@
+.wsShell {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+.wsSummary,
+.wsRows {
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  color: #d1bee9;
+  font-size: 13px;
+  border-bottom: 1px solid #392a50;
+}
+.wsSummary strong {
+  margin-right: auto;
+  color: #fcf7ff;
+  font-size: 16px;
+}
+.workspace .atlasTools select {
+  max-width: 55%;
+}
+.wsCanvas {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background:
+    radial-gradient(ellipse at 30% 48%, #39206477, transparent 64%),
+    radial-gradient(#a68ff825 1px, transparent 1px) 0 0/20px 20px,
+    #080711;
+}
+.wsCanvas svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  min-width: 680px;
+  min-height: 355px;
+}
+.wsNode {
+  cursor: pointer;
+}
+.wsNode:hover rect,
+.wsNode:focus-visible rect {
+  stroke: white;
+  stroke-width: 2;
+}
+.wsRows {
+  max-height: 155px;
+  overflow: auto;
+  gap: 6px 8px;
+}
+.wsRows div {
+  width: 100%;
+}
+.wsRows button,
+.wsSummary button,
+.workspace .atlasKey button {
+  padding: 7px 10px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.wsWarning {
+  color: #ffd293;
+}
+.workspace .atlasKey {
+  padding: 8px 18px;
+}
+.workspace .evidenceCard small {
+  color: #c6a5ff;
+}
+@media (max-width: 800px) {
+  .wsSummary {
+    gap: 6px;
+    padding: 6px 12px;
+  }
+  .workspace .atlasTools select {
+    max-width: 100%;
+  }
+  .workspace .atlasMain {
+    height: 78dvh;
+    min-height: 645px;
+  }
+  .workspace .atlasKey {
+    gap: 5px;
+  }
+  .workspace .wsRows {
+    max-height: 130px;
+  }
+}
+.wsSnippet {
+  color: #ccb9df;
+  font:
+    13px Consolas,
+    monospace;
+}
+.wsSnippet code {
+  display: block;
+  background: #0d081a;
+  color: #8ce5dd;
+  white-space: pre-wrap;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 7px 0;
+}

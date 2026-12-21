@@ -1,0 +1,141 @@
+.impactStats {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 15px 24px;
+  font-size: 14px;
+  color: #ccbce2;
+}
+.impactStats strong {
+  font: 700 23px Rajdhani;
+  color: white;
+  margin-right: auto;
+}
+.impactStats span:last-child,
+.impactWarning {
+  color: #ffce91;
+}
+.impactScroll {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background:
+    radial-gradient(ellipse at 28% 50%, #57239542, transparent 67%),
+    radial-gradient(#9f71e221 1px, transparent 1px) 0 0/20px 20px,
+    #090711;
+}
+.impactFan {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 32% 20% 48%;
+  padding: 10px 4%;
+  align-items: center;
+  box-sizing: border-box;
+}
+.impactFan svg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: visible;
+}
+.impactRoot {
+  border: 1px solid #bd85ff;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #361e56, #170f26);
+  box-shadow: 0 0 30px #9958ff21;
+  overflow-wrap: anywhere;
+  padding: 18px;
+}
+.impactRoot strong {
+  display: block;
+  font: 700 23px Rajdhani;
+  margin: 10px 0;
+}
+.impactRoot small {
+  color: #ddbdff;
+}
+.impactRoot a {
+  font:
+    13px Consolas,
+    monospace;
+  color: #d8beff;
+}
+.impactLeaves {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  height: 100%;
+  min-width: 0;
+}
+.impactView .impactLeaves button {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  text-align: left;
+  background: #171126;
+  border: 1px solid #483361;
+  border-radius: 11px;
+}
+.impactView .impactLeaves button:is(:hover, [aria-pressed="true"]) {
+  border-color: #b583ff;
+  background: #30204d;
+  box-shadow: 0 0 18px #9b6be426;
+}
+.impactLeaves span:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+}
+.impactLeaves strong,
+.impactLeaves span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.impactLeaves span:last-child {
+  display: block;
+  font:
+    13px Consolas,
+    monospace;
+  color: #c1b4d9;
+  margin-top: 3px;
+}
+.impactLeaves small {
+  flex: none;
+}
+.impactView .atlasKey {
+  justify-content: center;
+}
+@media (max-width: 800px) {
+  .impactFan {
+    grid-template-columns: 33% 10% 57%;
+    padding: 5px 2%;
+  }
+  .impactRoot {
+    padding: 8px;
+  }
+  .impactRoot strong {
+    font-size: 16px;
+  }
+  .impactStats {
+    padding: 8px;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .impactLeaves span:first-child {
+    flex-wrap: wrap;
+  }
+  .impactView .atlasMain {
+    height: 78dvh;
+    min-height: 455px;
+  }
+  .impactView .atlasTools {
+    gap: 5px;
+  }
+  .impactView .atlasTools input {
+    width: 100px;
+  }
+}
