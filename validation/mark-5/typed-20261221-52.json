@@ -1,0 +1,387 @@
+{
+  "inputs": [
+    {
+      "file": "path.go",
+      "sha256": "0a5024c364387eeea9ab5fe0b285f0d62355e8cd181cdbddfdfa227f6916d94c"
+    },
+    {
+      "file": "match.go",
+      "sha256": "0c6f2ce8e03bd945c71e669e129e65c555917192e054b962e0ca7c473defe959"
+    },
+    {
+      "file": "Version.cs",
+      "sha256": "176c20ba09183707f9d2cd11ed1751f9843611e4197d0ce4a8b527408ae2c357"
+    }
+  ],
+  "labels": [
+    {
+      "file": "path.go",
+      "line": 172,
+      "decl": 72
+    },
+    {
+      "file": "path.go",
+      "line": 225,
+      "decl": 72
+    },
+    {
+      "file": "path.go",
+      "line": 224,
+      "decl": 145
+    },
+    {
+      "file": "match.go",
+      "line": 42,
+      "decl": 92
+    },
+    {
+      "file": "match.go",
+      "line": 80,
+      "decl": 92
+    },
+    {
+      "file": "match.go",
+      "line": 48,
+      "decl": 121
+    },
+    {
+      "file": "match.go",
+      "line": 63,
+      "decl": 121
+    },
+    {
+      "file": "match.go",
+      "line": 81,
+      "decl": 121
+    },
+    {
+      "file": "match.go",
+      "line": 153,
+      "decl": 197
+    },
+    {
+      "file": "match.go",
+      "line": 158,
+      "decl": 197
+    },
+    {
+      "file": "Version.cs",
+      "line": 165,
+      "decl": 181
+    },
+    {
+      "file": "Version.cs",
+      "line": 167,
+      "decl": 181
+    },
+    {
+      "file": "Version.cs",
+      "line": 173,
+      "decl": 181
+    },
+    {
+      "file": "Version.cs",
+      "line": 180,
+      "decl": 181
+    },
+    {
+      "file": "Version.cs",
+      "line": 242,
+      "decl": 181
+    },
+    {
+      "file": "Version.cs",
+      "line": 246,
+      "decl": 181
+    },
+    {
+      "file": "Version.cs",
+      "line": 256,
+      "decl": 318
+    },
+    {
+      "file": "Version.cs",
+      "line": 259,
+      "decl": 318
+    },
+    {
+      "file": "Version.cs",
+      "line": 263,
+      "decl": 318
+    },
+    {
+      "file": "Version.cs",
+      "line": 281,
+      "decl": 318
+    },
+    {
+      "file": "Version.cs",
+      "line": 290,
+      "decl": 318
+    },
+    {
+      "file": "Version.cs",
+      "line": 295,
+      "decl": 318
+    },
+    {
+      "file": "Version.cs",
+      "line": 309,
+      "decl": 318
+    },
+    {
+      "file": "Version.cs",
+      "line": 315,
+      "decl": 318
+    },
+    {
+      "file": "Version.cs",
+      "line": 349,
+      "decl": 385
+    },
+    {
+      "file": "Version.cs",
+      "line": 356,
+      "decl": 385
+    },
+    {
+      "file": "Version.cs",
+      "line": 364,
+      "decl": 385
+    },
+    {
+      "file": "Version.cs",
+      "line": 365,
+      "decl": 385
+    },
+    {
+      "file": "Version.cs",
+      "line": 372,
+      "decl": 385
+    },
+    {
+      "file": "Version.cs",
+      "line": 380,
+      "decl": 385
+    },
+    {
+      "file": "Version.cs",
+      "line": 153,
+      "decl": 154
+    },
+    {
+      "file": "Version.cs",
+      "line": 162,
+      "decl": 152
+    }
+  ],
+  "predictions": [
+    {
+      "file": "path.go",
+      "line": 172,
+      "decl": 72,
+      "target": "path.go"
+    },
+    {
+      "file": "path.go",
+      "line": 224,
+      "decl": 145,
+      "target": "path.go"
+    },
+    {
+      "file": "path.go",
+      "line": 225,
+      "decl": 72,
+      "target": "path.go"
+    },
+    {
+      "file": "match.go",
+      "line": 42,
+      "decl": 92,
+      "target": "match.go"
+    },
+    {
+      "file": "match.go",
+      "line": 48,
+      "decl": 121,
+      "target": "match.go"
+    },
+    {
+      "file": "match.go",
+      "line": 63,
+      "decl": 121,
+      "target": "match.go"
+    },
+    {
+      "file": "match.go",
+      "line": 80,
+      "decl": 92,
+      "target": "match.go"
+    },
+    {
+      "file": "match.go",
+      "line": 81,
+      "decl": 121,
+      "target": "match.go"
+    },
+    {
+      "file": "match.go",
+      "line": 153,
+      "decl": 197,
+      "target": "match.go"
+    },
+    {
+      "file": "match.go",
+      "line": 158,
+      "decl": 197,
+      "target": "match.go"
+    },
+    {
+      "file": "Version.cs",
+      "line": 153,
+      "decl": 154,
+      "target": "Version.cs"
+    },
+    {
+      "file": "Version.cs",
+      "line": 162,
+      "decl": 152,
+      "target": "Version.cs"
+    },
+    {
+      "file": "Version.cs",
+      "line": 165,
+      "decl": 181,
+      "target": "Version.cs"
+    },
+    {
+      "file": "Version.cs",
+      "line": 167,
+      "decl": 181,
+      "target": "Version.cs"
+    },
+    {
+      "file": "Version.cs",
+      "line": 173,
+      "decl": 181,
+      "target": "Version.cs"
+    },
+    {
+      "file": "Version.cs",
+      "line": 180,
+      "decl": 181,
+      "target": "Version.cs"
+    },
+    {
+      "file": "Version.cs",
+      "line": 242,
+      "decl": 181,
+      "target": "Version.cs"
+    },
+    {
+      "file": "Version.cs",
+      "line": 246,
+      "decl": 181,
+      "target": "Version.cs"
+    },
+    {
+      "file": "Version.cs",
+      "line": 256,
+      "decl": 318,
+      "target": "Version.cs"
+    },
+    {
+      "file": "Version.cs",
+      "line": 259,
+      "decl": 318,
+      "target": "Version.cs"
+    },
+    {
+      "file": "Version.cs",
+      "line": 263,
+      "decl": 318,
+      "target": "Version.cs"
+    },
+    {
+      "file": "Version.cs",
+      "line": 281,
+      "decl": 318,
+      "target": "Version.cs"
+    },
+    {
+      "file": "Version.cs",
+      "line": 290,
+      "decl": 318,
+      "target": "Version.cs"
+    },
+    {
+      "file": "Version.cs",
+      "line": 295,
+      "decl": 318,
+      "target": "Version.cs"
+    },
+    {
+      "file": "Version.cs",
+      "line": 309,
+      "decl": 318,
+      "target": "Version.cs"
+    },
+    {
+      "file": "Version.cs",
+      "line": 315,
+      "decl": 318,
+      "target": "Version.cs"
+    },
+    {
+      "file": "Version.cs",
+      "line": 349,
+      "decl": 385,
+      "target": "Version.cs"
+    },
+    {
+      "file": "Version.cs",
+      "line": 356,
+      "decl": 385,
+      "target": "Version.cs"
+    },
+    {
+      "file": "Version.cs",
+      "line": 364,
+      "decl": 385,
+      "target": "Version.cs"
+    },
+    {
+      "file": "Version.cs",
+      "line": 365,
+      "decl": 385,
+      "target": "Version.cs"
+    },
+    {
+      "file": "Version.cs",
+      "line": 372,
+      "decl": 385,
+      "target": "Version.cs"
+    },
+    {
+      "file": "Version.cs",
+      "line": 380,
+      "decl": 385,
+      "target": "Version.cs"
+    }
+  ],
+  "missing": [],
+  "other": [],
+  "invalid": [],
+  "failed": [],
+  "omitted": 0,
+  "scopes": {
+    "Go": {
+      "resolved": 10,
+      "unresolved": 7
+    },
+    "C#": {
+      "resolved": 22,
+      "unresolved": 54
+    }
+  }
+}

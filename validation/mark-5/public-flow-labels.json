@@ -1,0 +1,68 @@
+{
+  "sources": {
+    "fastify": ["5.7.4", "lib/route.js"],
+    "find-my-way": ["9.10.2", "index.js"],
+    "safe-regex2": ["5.1.2", "index.js"],
+    "fast-deep-equal": ["3.1.3", "index.js"],
+    "fast-querystring": [
+      "1.1.2",
+      "lib/parse.js",
+      "lib/index.js",
+      "lib/stringify.js"
+    ],
+    "fast-decode-uri-component": ["1.0.1", "index.js"],
+    "fastq": ["1.20.5", "queue.js"],
+    "reusify": ["1.1.0", "reusify.js"]
+  },
+  "crossings": [
+    ["fastify", 70, 71, "find-my-way", 63],
+    ["find-my-way", 1, 51, "safe-regex2", 50],
+    ["find-my-way", 1, 55, "safe-regex2", 50],
+    ["find-my-way", 1, 59, "safe-regex2", 50],
+    ["find-my-way", 95, 95, "fast-querystring", 13],
+    ["find-my-way", 168, 260, "safe-regex2", 50],
+    ["find-my-way", 168, 332, "fast-deep-equal", 7],
+    ["find-my-way", 358, 430, "safe-regex2", 50],
+    ["find-my-way", 358, 504, "fast-deep-equal", 7],
+    ["find-my-way", 581, 582, "fast-deep-equal", 7],
+    ["fast-querystring", 13, 58, "fast-decode-uri-component", 41],
+    ["fast-querystring", 13, 69, "fast-decode-uri-component", 41],
+    ["fastq", 12, 23, "reusify", 3]
+  ],
+  "paths": [
+    [
+      ["fastify", 70],
+      ["find-my-way", 63]
+    ],
+    [
+      ["find-my-way", 168],
+      ["safe-regex2", 50],
+      ["safe-regex2", 14]
+    ],
+    [
+      ["find-my-way", 358],
+      ["safe-regex2", 50],
+      ["safe-regex2", 70]
+    ],
+    [
+      ["find-my-way", 581],
+      ["fast-deep-equal", 7]
+    ],
+    [
+      ["find-my-way", 95],
+      ["fast-querystring", 13],
+      ["fast-decode-uri-component", 41],
+      ["fast-decode-uri-component", 110]
+    ],
+    [
+      ["fast-querystring", 13],
+      ["fast-decode-uri-component", 41],
+      ["fast-decode-uri-component", 110]
+    ],
+    [
+      ["fastq", 268],
+      ["fastq", 12],
+      ["reusify", 3]
+    ]
+  ]
+}

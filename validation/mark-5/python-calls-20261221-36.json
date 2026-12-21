@@ -1,0 +1,376 @@
+{
+  "version": "3.10.0",
+  "inputs": [
+    {
+      "path": "urllib/parse.py",
+      "sha256": "54d3a366c511595f1f7cd7d5df8800163d41703e14e8ecc1076bbb5f70b64015"
+    },
+    {
+      "path": "genericpath.py",
+      "sha256": "2e162781cd02127606f3f221fcaa19c183672d1d3e20fdb83fe9950ab5024244"
+    },
+    {
+      "path": "posixpath.py",
+      "sha256": "075401dae4869a6ad3143d057f10e6f1fe099b143d918113ec74e820da280972"
+    },
+    {
+      "path": "ntpath.py",
+      "sha256": "c2d2aae57f490786fbded651e1220413570eb1e98fef2c1f0bdd6a0f712400b8"
+    },
+    {
+      "path": "requests/api.py",
+      "sha256": "fd96fd39aeedcd5222cd32b016b3e30c463d7a3b66fce9d2444467003c46b10b"
+    },
+    {
+      "path": "requests/utils.py",
+      "sha256": "5aa53ceab677c2f842fad42359c8ed1ff1c4299c1607789609957a496e4311d4"
+    },
+    {
+      "path": "requests/sessions.py",
+      "sha256": "0a5d5da449ce7f0af3ccf6e4bbe7a67a935e37846dff4ff9f08cb6c7e2464e6f"
+    },
+    {
+      "path": "fastapi/routing.py",
+      "sha256": "4fdf951bbf9ca943a5fc26f63ed83e8c424ff5d1debe10e8d1b73732bc8f2c7b"
+    },
+    {
+      "path": "flask/helpers.py",
+      "sha256": "ac96607bbfc9dbcf09d5442fe7e90d7f8a046b0df7d8f3fc3535b44112016d71"
+    }
+  ],
+  "invalid": [],
+  "omitted": 0,
+  "unresolved": 1308,
+  "reported": 311,
+  "examples": [
+    {
+      "file": "urllib/parse.py",
+      "line": 392,
+      "target": "urllib/parse.py",
+      "declaration": 114,
+      "matched": true
+    },
+    {
+      "file": "urllib/parse.py",
+      "line": 458,
+      "target": "urllib/parse.py",
+      "declaration": 114,
+      "matched": true
+    },
+    {
+      "file": "urllib/parse.py",
+      "line": 532,
+      "target": "urllib/parse.py",
+      "declaration": 114,
+      "matched": true
+    },
+    {
+      "file": "urllib/parse.py",
+      "line": 600,
+      "target": "urllib/parse.py",
+      "declaration": 114,
+      "matched": true
+    },
+    {
+      "file": "urllib/parse.py",
+      "line": 743,
+      "target": "urllib/parse.py",
+      "declaration": 114,
+      "matched": true
+    },
+    {
+      "file": "urllib/parse.py",
+      "line": 744,
+      "target": "urllib/parse.py",
+      "declaration": 114,
+      "matched": true
+    },
+    {
+      "file": "urllib/parse.py",
+      "line": 393,
+      "target": "urllib/parse.py",
+      "declaration": 437,
+      "matched": true
+    },
+    {
+      "file": "urllib/parse.py",
+      "line": 396,
+      "target": "urllib/parse.py",
+      "declaration": 402,
+      "matched": true
+    },
+    {
+      "file": "urllib/parse.py",
+      "line": 787,
+      "target": "urllib/parse.py",
+      "declaration": 644,
+      "matched": true
+    },
+    {
+      "file": "urllib/parse.py",
+      "line": 881,
+      "target": "urllib/parse.py",
+      "declaration": 818,
+      "matched": true
+    },
+    {
+      "file": "posixpath.py",
+      "line": 125,
+      "target": "genericpath.py",
+      "declaration": 121,
+      "matched": true
+    },
+    {
+      "file": "posixpath.py",
+      "line": 90,
+      "target": "genericpath.py",
+      "declaration": 144,
+      "matched": true
+    },
+    {
+      "file": "posixpath.py",
+      "line": 497,
+      "target": "genericpath.py",
+      "declaration": 144,
+      "matched": true
+    },
+    {
+      "file": "posixpath.py",
+      "line": 540,
+      "target": "genericpath.py",
+      "declaration": 144,
+      "matched": true
+    },
+    {
+      "file": "ntpath.py",
+      "line": 206,
+      "target": "genericpath.py",
+      "declaration": 121,
+      "matched": true
+    },
+    {
+      "file": "ntpath.py",
+      "line": 208,
+      "target": "genericpath.py",
+      "declaration": 121,
+      "matched": true
+    },
+    {
+      "file": "ntpath.py",
+      "line": 117,
+      "target": "genericpath.py",
+      "declaration": 144,
+      "matched": true
+    },
+    {
+      "file": "ntpath.py",
+      "line": 735,
+      "target": "genericpath.py",
+      "declaration": 144,
+      "matched": true
+    },
+    {
+      "file": "ntpath.py",
+      "line": 797,
+      "target": "genericpath.py",
+      "declaration": 144,
+      "matched": true
+    },
+    {
+      "file": "requests/api.py",
+      "line": 73,
+      "target": "requests/api.py",
+      "declaration": 14,
+      "matched": true
+    },
+    {
+      "file": "requests/api.py",
+      "line": 85,
+      "target": "requests/api.py",
+      "declaration": 14,
+      "matched": true
+    },
+    {
+      "file": "requests/api.py",
+      "line": 100,
+      "target": "requests/api.py",
+      "declaration": 14,
+      "matched": true
+    },
+    {
+      "file": "requests/api.py",
+      "line": 115,
+      "target": "requests/api.py",
+      "declaration": 14,
+      "matched": true
+    },
+    {
+      "file": "requests/api.py",
+      "line": 130,
+      "target": "requests/api.py",
+      "declaration": 14,
+      "matched": true
+    },
+    {
+      "file": "requests/api.py",
+      "line": 145,
+      "target": "requests/api.py",
+      "declaration": 14,
+      "matched": true
+    },
+    {
+      "file": "requests/api.py",
+      "line": 157,
+      "target": "requests/api.py",
+      "declaration": 14,
+      "matched": true
+    },
+    {
+      "file": "requests/utils.py",
+      "line": 822,
+      "target": "requests/utils.py",
+      "declaration": 755,
+      "matched": true
+    },
+    {
+      "file": "requests/utils.py",
+      "line": 871,
+      "target": "requests/utils.py",
+      "declaration": 755,
+      "matched": true
+    },
+    {
+      "file": "requests/utils.py",
+      "line": 872,
+      "target": "requests/utils.py",
+      "declaration": 816,
+      "matched": true
+    },
+    {
+      "file": "requests/sessions.py",
+      "line": 103,
+      "target": "requests/sessions.py",
+      "declaration": 61,
+      "matched": true
+    },
+    {
+      "file": "requests/sessions.py",
+      "line": 490,
+      "target": "requests/sessions.py",
+      "declaration": 61,
+      "matched": true
+    },
+    {
+      "file": "requests/sessions.py",
+      "line": 493,
+      "target": "requests/sessions.py",
+      "declaration": 61,
+      "matched": true
+    },
+    {
+      "file": "requests/sessions.py",
+      "line": 494,
+      "target": "requests/sessions.py",
+      "declaration": 61,
+      "matched": true
+    },
+    {
+      "file": "requests/sessions.py",
+      "line": 774,
+      "target": "requests/sessions.py",
+      "declaration": 61,
+      "matched": true
+    },
+    {
+      "file": "requests/sessions.py",
+      "line": 775,
+      "target": "requests/sessions.py",
+      "declaration": 61,
+      "matched": true
+    },
+    {
+      "file": "requests/sessions.py",
+      "line": 776,
+      "target": "requests/sessions.py",
+      "declaration": 61,
+      "matched": true
+    },
+    {
+      "file": "requests/sessions.py",
+      "line": 777,
+      "target": "requests/sessions.py",
+      "declaration": 61,
+      "matched": true
+    },
+    {
+      "file": "requests/sessions.py",
+      "line": 298,
+      "target": "requests/utils.py",
+      "declaration": 207,
+      "matched": true
+    },
+    {
+      "file": "requests/sessions.py",
+      "line": 481,
+      "target": "requests/utils.py",
+      "declaration": 207,
+      "matched": true
+    },
+    {
+      "file": "requests/sessions.py",
+      "line": 316,
+      "target": "requests/utils.py",
+      "declaration": 854,
+      "matched": true
+    },
+    {
+      "file": "requests/sessions.py",
+      "line": 684,
+      "target": "requests/utils.py",
+      "declaration": 854,
+      "matched": true
+    },
+    {
+      "file": "requests/sessions.py",
+      "line": 760,
+      "target": "requests/utils.py",
+      "declaration": 816,
+      "matched": true
+    },
+    {
+      "file": "fastapi/routing.py",
+      "line": 810,
+      "target": "fastapi/routing.py",
+      "declaration": 748,
+      "matched": true
+    },
+    {
+      "file": "fastapi/routing.py",
+      "line": 1217,
+      "target": "fastapi/routing.py",
+      "declaration": 367,
+      "matched": true
+    },
+    {
+      "file": "fastapi/routing.py",
+      "line": 3266,
+      "target": "fastapi/routing.py",
+      "declaration": 225,
+      "matched": true
+    },
+    {
+      "file": "flask/helpers.py",
+      "line": 519,
+      "target": "flask/helpers.py",
+      "declaration": 394,
+      "matched": true
+    },
+    {
+      "file": "flask/helpers.py",
+      "line": 573,
+      "target": "flask/helpers.py",
+      "declaration": 394,
+      "matched": true
+    }
+  ]
+}

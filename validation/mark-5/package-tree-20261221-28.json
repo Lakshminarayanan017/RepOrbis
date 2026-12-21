@@ -1,0 +1,93 @@
+{
+  "reports": [
+    {
+      "name": "pino-abstract-transport",
+      "version": "3.0.0",
+      "treeDigest": "c4cb264f0d54b8f464b6200ad3159ac28486241f",
+      "files": 16,
+      "eligible": 10,
+      "unscanned": 0,
+      "oversized": 0,
+      "failed": 0,
+      "invalid": 0,
+      "omitted": 0,
+      "nodes": 114,
+      "unresolved": 309,
+      "ms": 1819
+    },
+    {
+      "name": "split2",
+      "version": "4.2.0",
+      "treeDigest": "491581751c9eb8624e8275c08f09acd60d9310dc",
+      "files": 6,
+      "eligible": 3,
+      "unscanned": 0,
+      "oversized": 0,
+      "failed": 0,
+      "invalid": 0,
+      "omitted": 0,
+      "nodes": 68,
+      "unresolved": 290,
+      "ms": 1336
+    },
+    {
+      "name": "thread-stream",
+      "version": "4.2.1",
+      "treeDigest": "b6bc8caafdbf1c6df5326239473280aa407202bc",
+      "files": 74,
+      "eligible": 62,
+      "unscanned": 0,
+      "oversized": 0,
+      "failed": 0,
+      "invalid": 1,
+      "omitted": 0,
+      "nodes": 415,
+      "unresolved": 1024,
+      "ms": 1628
+    },
+    {
+      "name": "real-require",
+      "version": "1.0.0",
+      "treeDigest": "aa3547fc00fbc13187ce4dbddc7dcf5fa6a98fca",
+      "files": 4,
+      "eligible": 1,
+      "unscanned": 0,
+      "oversized": 0,
+      "failed": 0,
+      "invalid": 0,
+      "omitted": 0,
+      "nodes": 3,
+      "unresolved": 2,
+      "ms": 746
+    },
+    {
+      "name": "fastify",
+      "version": "5.7.4",
+      "treeDigest": "a1777ca3066207fe66da509cb58ca7644fc83708",
+      "files": 353,
+      "eligible": 287,
+      "unscanned": 0,
+      "oversized": 0,
+      "failed": 0,
+      "invalid": 0,
+      "omitted": 0,
+      "nodes": 8870,
+      "unresolved": 29829,
+      "ms": 5876
+    }
+  ],
+  "calls": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "paths": [
+    true,
+    true,
+    true
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "inputs": {
+    "pino-abstract-transport": {
+      "version": "3.0.0",
+      "repository": "git+https://github.com/pinojs/pino-abstract-transport.git",
+      "files": {
+        "index.js": "bec10076916c68fc039be6d05c01ed0b61855153ec5e037e4a3f6906e84209fa"
+      }
+    },
+    "split2": {
+      "version": "4.2.0",
+      "repository": "https://github.com/mcollina/split2.git",
+      "files": {
+        "index.js": "842471719e0e901e01ae1a1d3a6a4d1ff3e36747a7f50d5644f09d1d595c1857"
+      }
+    },
+    "thread-stream": {
+      "version": "4.2.1",
+      "repository": "git+https://github.com/mcollina/thread-stream.git",
+      "files": {
+        "lib/worker.js": "d34cf25d4456101498a0063bc4c628a87691dae6e353922191b7619c2ba0d3ca"
+      }
+    },
+    "real-require": {
+      "version": "1.0.0",
+      "repository": "git+https://github.com/pinojs/real-require.git",
+      "files": {
+        "src/index.js": "a84143ab107eb3dcc638de13d8b10b8fef39653b663be32033719beee3e0df1b"
+      }
+    }
+  },
+  "score": {
+    "expected": 7,
+    "reported": 6,
+    "correct": 6,
+    "precision": 1,
+    "recall": 0.8571428571428571,
+    "paths": 3,
+    "matchedPaths": 2
+  },
+  "missing": [
+    "thread-stream/lib/worker.js:121 @124 -> real-require/src/index.js:4"
+  ],
+  "extra": [],
+  "observed": [
+    "pino-abstract-transport/index.js:20 @25 -> split2/index.js:84",
+    "thread-stream/lib/worker.js:121 @136 -> real-require/src/index.js:6",
+    "thread-stream/lib/worker.js:121 @142 -> real-require/src/index.js:6",
+    "thread-stream/lib/worker.js:121 @151 -> real-require/src/index.js:6",
+    "thread-stream/lib/worker.js:121 @153 -> real-require/src/index.js:6",
+    "thread-stream/lib/worker.js:121 @155 -> real-require/src/index.js:6"
+  ],
+  "checks": [
+    {
+      "want": [
+        "pino-abstract-transport/index.js:20",
+        "split2/index.js:84"
+      ],
+      "got": [
+        "pino-abstract-transport/index.js:20",
+        "split2/index.js:84"
+      ],
+      "match": true
+    },
+    {
+      "want": [
+        "thread-stream/lib/worker.js:121",
+        "real-require/src/index.js:4"
+      ],
+      "got": [],
+      "match": false
+    },
+    {
+      "want": [
+        "thread-stream/lib/worker.js:121",
+        "real-require/src/index.js:6"
+      ],
+      "got": [
+        "thread-stream/lib/worker.js:121",
+        "real-require/src/index.js:6"
+      ],
+      "match": true
+    }
+  ]
+}

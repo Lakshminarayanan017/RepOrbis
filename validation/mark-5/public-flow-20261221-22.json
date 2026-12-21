@@ -1,0 +1,97 @@
+{
+  "inputs": {
+    "pino": {
+      "version": "10.4.0",
+      "repository": "git+https://github.com/pinojs/pino.git",
+      "files": {
+        "lib/tools.js": "f40299d3a55ef799489dc8cc91bd8c1b3546e7cbf8d2be4c7dba80416bb4dd4b"
+      }
+    },
+    "quick-format-unescaped": {
+      "version": "4.0.4",
+      "repository": "git+https://github.com/davidmarkclements/quick-format.git",
+      "files": {
+        "index.js": "a4c18cd2d647ea5f3dc231143f0287799af735fdda37846faffd9773c898d340"
+      }
+    },
+    "fastify": {
+      "version": "5.7.4",
+      "repository": "git+https://github.com/fastify/fastify.git",
+      "files": {
+        "lib/initial-config-validation.js": "14426e4b89d806cf924fd412ea267b27801d1bb61c6ac9ebdc94be5866f1c82f",
+        "lib/schemas.js": "f39b1ff4213f875bc00130dc5cf9d6940ff9802e4e6f2b06c0d4aab0aee9f213"
+      }
+    },
+    "fast-json-stringify": {
+      "version": "6.4.0",
+      "repository": "git+https://github.com/fastify/fast-json-stringify.git",
+      "files": {
+        "lib/validator.js": "778e0ac9e6c8c1157f83ebe343f276f90b0d1d7dd24b4aa9a4f10b71437de305"
+      }
+    },
+    "rfdc": {
+      "version": "1.4.1",
+      "repository": "git+https://github.com/davidmarkclements/rfdc.git",
+      "files": {
+        "index.js": "276defbca175e8293ccaa08fcf1de4d8071c096e606bd8e156976c7550bdb0b7"
+      }
+    }
+  },
+  "score": {
+    "expected": 5,
+    "reported": 2,
+    "correct": 2,
+    "precision": 1,
+    "recall": 0.4,
+    "paths": 4,
+    "matchedPaths": 1
+  },
+  "missing": [
+    "fastify/lib/initial-config-validation.js:1 @4 -> rfdc/index.js:12",
+    "fastify/lib/schemas.js:1 @3 -> rfdc/index.js:12",
+    "fast-json-stringify/lib/validator.js:1 @6 -> rfdc/index.js:12"
+  ],
+  "extra": [],
+  "observed": [
+    "pino/lib/tools.js:47 @69 -> quick-format-unescaped/index.js:8",
+    "pino/lib/tools.js:47 @78 -> quick-format-unescaped/index.js:8"
+  ],
+  "checks": [
+    {
+      "want": [
+        "pino/lib/tools.js:47",
+        "quick-format-unescaped/index.js:8"
+      ],
+      "got": [
+        "pino/lib/tools.js:47",
+        "quick-format-unescaped/index.js:8"
+      ],
+      "match": true
+    },
+    {
+      "want": [
+        "fastify/lib/initial-config-validation.js:1",
+        "rfdc/index.js:12",
+        "rfdc/index.js:95"
+      ],
+      "got": [],
+      "match": false
+    },
+    {
+      "want": [
+        "fastify/lib/schemas.js:1",
+        "rfdc/index.js:12"
+      ],
+      "got": [],
+      "match": false
+    },
+    {
+      "want": [
+        "fast-json-stringify/lib/validator.js:1",
+        "rfdc/index.js:12"
+      ],
+      "got": [],
+      "match": false
+    }
+  ]
+}

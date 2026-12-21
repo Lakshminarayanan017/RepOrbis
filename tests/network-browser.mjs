@@ -1,6 +1,9 @@
+import { demo } from "../apps/api/main.ts";
+import { routeDemo } from "./route-demo.mjs";
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 const browser = await chromium.launch({ channel: "chrome", headless: true });
+const app = demo(4317);
 try {
   const page = await browser.newPage({
     viewport: { width: 1460, height: 980 },
@@ -8,6 +11,7 @@ try {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.setDefaultTimeout(12000);
+  await routeDemo(page, app);
   await page.goto("http://127.0.0.1:4317/account#network-example");
   await page.locator(".netPlane canvas").waitFor();
   await page.evaluate(() => document.fonts.ready);
@@ -48,4 +52,5 @@ try {
   console.log("Network browser passed");
 } finally {
   await browser.close();
+  await app.close();
 }

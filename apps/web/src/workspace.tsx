@@ -1,3 +1,5 @@
+import { Ask, Changes, type Revision } from "./review-tools";
+import { syncWorkspace } from "./revisions";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   loadWorkspace,
@@ -14,8 +16,13 @@ import sample from "./shop-example.json";
 import type { CodeMap } from "../../api/discovery";
 
 export function WorkspaceExample({ close }: { close: () => void }) {
+  const [tool, showTool] = useState("");
   const [overview, toggle] = useState(location.hash === "#network-example");
-  const [services, contracts] = useState(location.hash === "#services-example");
+  const [services, contracts] = useState(
+    ["#services-example", "#flow-example", "#events-example"].includes(
+      location.hash,
+    ),
+  );
   const modal = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const el = modal.current!;
@@ -48,18 +55,50 @@ export function WorkspaceExample({ close }: { close: () => void }) {
                 : "Workspace impact"}
           </h2>
         </div>
-        <button aria-pressed={services} onClick={() => contracts(!services)}>
+        <button
+          aria-pressed={tool === "changes"}
+          onClick={() => showTool(tool === "changes" ? "" : "changes")}
+        >
+          Breaking changes
+        </button>
+        <button
+          aria-pressed={tool === "ask"}
+          onClick={() => showTool(tool === "ask" ? "" : "ask")}
+        >
+          Ask RepOrbis
+        </button>
+        <button
+          aria-pressed={services}
+          onClick={() => {
+            showTool("");
+            contracts(!services);
+          }}
+        >
           {services ? "Back to workspace" : "Services"}
         </button>
         {!services && (
-          <button onClick={() => toggle(!overview)}>
+          <button
+            onClick={() => {
+              showTool("");
+              toggle(!overview);
+            }}
+          >
             {overview ? "Impact paths" : "Network overview"}
           </button>
         )}
         <button onClick={close}>Close example</button>
       </div>
-      {services ? (
-        <Services graph={graph} example />
+      {tool === "ask" ? (
+        <Ask g={graph} example />
+      ) : tool === "changes" ? (
+        <Changes g={graph} example />
+      ) : services ? (
+        <Services
+          graph={graph}
+          example
+          initialEvents={location.hash === "#events-example"}
+          initialFlow={location.hash === "#flow-example"}
+        />
       ) : overview ? (
         <Network graph={graph} example />
       ) : (
@@ -81,7 +120,15 @@ function source(r: Repo, file: string, line: number) {
     line
   );
 }
-export function Workspace({ review }: { review: Review }) {
+export function Workspace({
+  review,
+  update,
+}: {
+  review: Review;
+  update: (next: Review) => void;
+}) {
+  const [revision, save] = useState<Revision>();
+  const [tool, showTool] = useState("");
   const [overview, toggle] = useState(false);
   const [services, contracts] = useState(false);
   const [graph, set] = useState<WorkspaceGraph>();
@@ -91,14 +138,31 @@ export function Workspace({ review }: { review: Review }) {
   const [busy, loading] = useState(false);
   const request = useRef<AbortController | null>(null);
   useEffect(() => () => request.current?.abort(), []);
-  async function scan() {
+  async function scan(sync = false) {
+    save(undefined);
+    showTool("");
     set(undefined);
     loading(true);
     const controller = new AbortController();
     request.current = controller;
     try {
-      const view = await loadWorkspace(review, controller.signal, report);
-      if (!controller.signal.aborted) set(view);
+      if (sync && graph) {
+        const next = await syncWorkspace(review, controller.signal, report);
+        if (controller.signal.aborted) return;
+        save({
+          before: graph,
+          from: review.results,
+          to: next.review.results,
+          changed: next.changed,
+          ...next.stats,
+        });
+        update(next.review);
+        set(next.graph);
+        showTool("changes");
+      } else {
+        const view = await loadWorkspace(review, controller.signal, report);
+        if (!controller.signal.aborted) set(view);
+      }
     } catch (e) {
       if (!controller.signal.aborted)
         report(e instanceof Error ? e.message : "Unable to scan.");
@@ -129,7 +193,7 @@ export function Workspace({ review }: { review: Review }) {
             </button>
           </>
         ) : (
-          <button disabled={!count} onClick={scan}>
+          <button disabled={!count} onClick={() => scan()}>
             Build workspace graph
           </button>
         )}
@@ -140,19 +204,57 @@ export function Workspace({ review }: { review: Review }) {
       <strong>
         {count}/{review.results.length} repositories
       </strong>
-      <span>{graph.crossings} candidate calls</span>
+      <span>
+        Candidate links · {graph.crossings} package · {graph.http.length} HTTP ·{" "}
+        {graph.events.links.length} messaging
+      </span>
       <span>{graph.conflicts} lock conflicts</span>
-      <button aria-pressed={services} onClick={() => contracts(!services)}>
+      <button
+        aria-pressed={tool === "changes"}
+        onClick={() => showTool(tool === "changes" ? "" : "changes")}
+      >
+        Breaking changes
+      </button>
+      <button
+        aria-pressed={tool === "ask"}
+        onClick={() => showTool(tool === "ask" ? "" : "ask")}
+      >
+        Ask RepOrbis
+      </button>
+      <button onClick={() => scan(true)}>Sync latest</button>
+      <button
+        aria-pressed={services}
+        onClick={() => {
+          showTool("");
+          contracts(!services);
+        }}
+      >
         {services ? "Back to workspace" : "Services"}
       </button>
       {!services && !!graph.nodes.length && (
-        <button onClick={() => toggle(!overview)}>
+        <button
+          onClick={() => {
+            showTool("");
+            toggle(!overview);
+          }}
+        >
           {overview ? "Impact paths" : "Network overview"}
         </button>
       )}
-      <button onClick={scan}>Recheck workspace</button>
+      <button onClick={() => scan()}>Recheck workspace</button>
     </div>
   );
+  if (tool)
+    return (
+      <div className="wsShell">
+        {summary}
+        {tool === "ask" ? (
+          <Ask g={graph} />
+        ) : (
+          <Changes g={graph} revision={revision} />
+        )}
+      </div>
+    );
   if (services)
     return (
       <div className="wsShell">
@@ -171,7 +273,13 @@ export function Workspace({ review }: { review: Review }) {
     return (
       <div className="scanStatus">
         {summary}
-        <h2>No matched cross-repository calls</h2>
+        <h2>No matched package calls</h2>
+        {!!(graph.http.length || graph.events.links.length) && (
+          <p>
+            Open Services to explore {graph.http.length} HTTP and{" "}
+            {graph.events.links.length} messaging candidates.
+          </p>
+        )}
         <p>
           Check package names, versions and entry points. Missing links do not
           rule out dependencies.

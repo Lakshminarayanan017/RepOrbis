@@ -1,0 +1,35 @@
+{
+  "sources": {
+    "pino": ["10.4.0", "lib/tools.js"],
+    "quick-format-unescaped": ["4.0.4", "index.js"],
+    "fastify": ["5.7.4", "lib/initial-config-validation.js", "lib/schemas.js"],
+    "fast-json-stringify": ["6.4.0", "lib/validator.js"],
+    "rfdc": ["1.4.1", "index.js"]
+  },
+  "crossings": [
+    ["pino", 47, 69, "quick-format-unescaped", 8],
+    ["pino", 47, 78, "quick-format-unescaped", 8],
+    ["fastify", 1, 4, "rfdc", 12],
+    ["fastify", 1, 3, "rfdc", 12, "lib/schemas.js"],
+    ["fast-json-stringify", 1, 6, "rfdc", 12]
+  ],
+  "paths": [
+    [
+      ["pino", 47],
+      ["quick-format-unescaped", 8]
+    ],
+    [
+      ["fastify", 1],
+      ["rfdc", 12],
+      ["rfdc", 95]
+    ],
+    [
+      ["fastify", 1, "lib/schemas.js"],
+      ["rfdc", 12]
+    ],
+    [
+      ["fast-json-stringify", 1],
+      ["rfdc", 12]
+    ]
+  ]
+}

@@ -107,3 +107,75 @@ test("CommonJS const bindings stay separate from ESM and nested workspaces", () 
     [],
   );
 });
+
+test("direct CommonJS factories bind only literal unshadowed package roots", () => {
+  const m = scan(`require('orders')(); require('orders').pay();
+    function local(require){require('orders')()}
+    require('orders/internal')();require(name)();require('orders',1)();
+    require?.('orders')();require('orders')?.();require('orders')?.pay();
+    require('orders')()();`);
+  assert.deepEqual(
+    m.packageCalls.map((c) => [c.pkg, c.key, c.line]),
+    [
+      ["orders", "", 1],
+      ["orders", "pay", 1],
+      ["orders", "", 5],
+    ],
+  );
+});
+test("legacy var imports require an unmodified direct-call binding", () => {
+  const prefix = "var submit=require('orders'); ";
+  assert.equal(scan(prefix + "function f(){submit()}").packageCalls.length, 1);
+  for (const code of [
+    "submit=other;submit()",
+    "submit.pay()",
+    "function f(submit){submit()} submit()",
+    "eval('');submit()",
+    "var alias=submit;submit()",
+    "({submit}=other);submit()",
+  ]) {
+    assert.deepEqual(scan(prefix + code).packageCalls, [], code);
+  }
+});
+test("JS metadata and attached helpers do not hide exports or resolve competing values", () => {
+  function exportsFor(text) {
+    return extract([{ path: "index.js", text }]).packageExports;
+  }
+  for (const src of [
+    "function use(){};use.helper=()=>{};module.exports=use",
+    "/** @callback use */\nfunction use(){};module.exports=use",
+  ]) {
+    assert.equal(exportsFor(src).length, 1);
+  }
+  assert.deepEqual(
+    exportsFor("function use(){} function use(){} module.exports=use"),
+    [],
+  );
+  assert.deepEqual(
+    exportsFor("function use(){} module.exports=use; module.exports=use"),
+    [],
+  );
+});
+
+test("literal Function constructors expose the binding without interpreting the body", () => {
+  const scanJS = (text) => extract([{ path: "index.js", text }]);
+  const valid = scanJS(
+    "const make=new Function('key','return hiddenBody(key)');module.exports={make}",
+  );
+  assert.deepEqual(
+    valid.packageExports.map((e) => e.key),
+    ["make"],
+  );
+  assert.ok(!JSON.stringify(valid).includes("hiddenBody"));
+  for (const prefix of [
+    "function Function(){};const make=new Function('a')",
+    "const make=new Function(body)",
+    "let make=new Function('a')",
+    "const make=new other.Function('a')",
+  ]) {
+    assert.deepEqual(
+      scanJS(prefix + ";module.exports={make}").packageExports,
+      [],
+    );
+  }
+});

@@ -89,10 +89,10 @@ try {
     await page.screenshot({ path: process.env.RO_LINK_PREVIEW });
   }
   await page.locator(".pkgLinks summary").click();
-  await page.getByLabel("Relationship type").selectOption("Express routes");
+  await page.getByLabel("Relationship type").selectOption("HTTP routes");
   await page
     .getByText(
-      "Express routes · " +
+      "HTTP routes · " +
         (counts["route candidate"] + counts["handler candidate"]) +
         " matching links",
       { exact: true },

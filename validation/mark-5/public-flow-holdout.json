@@ -1,0 +1,22 @@
+{
+  "sources": {
+    "pino-abstract-transport": ["3.0.0","index.js"],
+    "split2": ["4.2.0","index.js"],
+    "thread-stream": ["4.2.1","lib/worker.js"],
+    "real-require": ["1.0.0","src/index.js"]
+  },
+  "crossings": [
+    ["pino-abstract-transport",20,25,"split2",84],
+    ["thread-stream",121,124,"real-require",4],
+    ["thread-stream",121,136,"real-require",6],
+    ["thread-stream",121,142,"real-require",6],
+    ["thread-stream",121,151,"real-require",6],
+    ["thread-stream",121,153,"real-require",6],
+    ["thread-stream",121,155,"real-require",6]
+  ],
+  "paths": [
+    [["pino-abstract-transport",20],["split2",84]],
+    [["thread-stream",121],["real-require",4]],
+    [["thread-stream",121],["real-require",6]]
+  ]
+}

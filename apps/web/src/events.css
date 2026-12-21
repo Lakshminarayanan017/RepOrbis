@@ -1,0 +1,64 @@
+.eventFilters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.eventView button {
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+}
+.eventView .flowList button {
+  grid-template-columns: 90px minmax(0, 1fr);
+}
+.eventView aside a {
+  display: block;
+  color: #83e5ce;
+  margin: 10px 0;
+}
+.eventView aside code {
+  margin: 10px 0;
+}
+.eventView .eventFilters button[aria-pressed="true"] {
+  border-color: #a678f8;
+  background: #392159;
+}
+.serviceView .svcTools {
+  flex-wrap: wrap;
+}
+.serviceView .svcTools input,
+.serviceView .svcTools select {
+  flex-basis: 155px;
+}
+@media (max-width: 850px) {
+  .serviceView .svcTools input,
+  .serviceView .svcTools select {
+    flex-basis: auto;
+    width: 100%;
+  }
+  .serviceView .svcTools {
+    flex-direction: row;
+    gap: 5px;
+  }
+  .serviceView .svcTools button {
+    flex: 1;
+    padding: 6px;
+  }
+}
+
+.flowView section input[type="search"] {
+  flex: 0 0 auto;
+  height: 42px;
+}
+.eventView .flowList button[aria-pressed="true"] {
+  border-color: #b88cf9;
+  background: #352051;
+}
+.eventView .flowList button b {
+  color: #83e5ce;
+}
+.eventView .flowList button span {
+  font-weight: 600;
+}
+.eventView aside .svcProof {
+  padding: 15px 0;
+}

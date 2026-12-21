@@ -1,0 +1,181 @@
+{
+  "inputs": [
+    {
+      "path": "web/servlet/error/BasicErrorController.java",
+      "sha256": "098db27ab07a890e4c70bd888d3bcbe4eba6134c46d78f21b12c346942b3f915"
+    },
+    {
+      "path": "web/servlet/error/AbstractErrorController.java",
+      "sha256": "abc3bbd723d79ab6c18e269a0740407c6b9c16c8ee2adb5042d5bed286403044"
+    },
+    {
+      "path": "web/ErrorProperties.java",
+      "sha256": "145a118d14058ce7f28554a47a13b57e6310fdb315e1a552f71614801b2d1207"
+    },
+    {
+      "path": "graphql/rsocket/GraphQlRSocketController.java",
+      "sha256": "b58db56750536dce56bef875121c89875d80fbc87edde634bd5e493d7491eb5d"
+    }
+  ],
+  "labels": [
+    {
+      "file": "web/servlet/error/BasicErrorController.java",
+      "line": 89,
+      "provider": "web/servlet/error/BasicErrorController.java",
+      "declaration": 111,
+      "match": true
+    },
+    {
+      "file": "web/servlet/error/BasicErrorController.java",
+      "line": 101,
+      "provider": "web/servlet/error/BasicErrorController.java",
+      "declaration": 111,
+      "match": true
+    },
+    {
+      "file": "web/servlet/error/BasicErrorController.java",
+      "line": 113,
+      "provider": "web/ErrorProperties.java",
+      "declaration": 73,
+      "match": true
+    },
+    {
+      "file": "web/servlet/error/BasicErrorController.java",
+      "line": 116,
+      "provider": "web/servlet/error/BasicErrorController.java",
+      "declaration": 135,
+      "match": true
+    },
+    {
+      "file": "web/servlet/error/BasicErrorController.java",
+      "line": 119,
+      "provider": "web/servlet/error/BasicErrorController.java",
+      "declaration": 149,
+      "match": true
+    },
+    {
+      "file": "web/servlet/error/BasicErrorController.java",
+      "line": 122,
+      "provider": "web/servlet/error/BasicErrorController.java",
+      "declaration": 163,
+      "match": true
+    },
+    {
+      "file": "web/servlet/error/BasicErrorController.java",
+      "line": 125,
+      "provider": "web/servlet/error/BasicErrorController.java",
+      "declaration": 178,
+      "match": true
+    },
+    {
+      "file": "web/servlet/error/BasicErrorController.java",
+      "line": 136,
+      "provider": "web/servlet/error/BasicErrorController.java",
+      "declaration": 190,
+      "match": true
+    },
+    {
+      "file": "web/servlet/error/BasicErrorController.java",
+      "line": 150,
+      "provider": "web/servlet/error/BasicErrorController.java",
+      "declaration": 190,
+      "match": true
+    },
+    {
+      "file": "web/servlet/error/BasicErrorController.java",
+      "line": 164,
+      "provider": "web/servlet/error/BasicErrorController.java",
+      "declaration": 190,
+      "match": true
+    },
+    {
+      "file": "web/servlet/error/BasicErrorController.java",
+      "line": 179,
+      "provider": "web/servlet/error/BasicErrorController.java",
+      "declaration": 190,
+      "match": true
+    },
+    {
+      "file": "web/servlet/error/AbstractErrorController.java",
+      "line": 61,
+      "provider": "web/servlet/error/AbstractErrorController.java",
+      "declaration": 64,
+      "match": true
+    },
+    {
+      "file": "web/servlet/error/AbstractErrorController.java",
+      "line": 84,
+      "provider": "web/servlet/error/AbstractErrorController.java",
+      "declaration": 115,
+      "match": true
+    },
+    {
+      "file": "web/servlet/error/AbstractErrorController.java",
+      "line": 93,
+      "provider": "web/servlet/error/AbstractErrorController.java",
+      "declaration": 115,
+      "match": true
+    },
+    {
+      "file": "web/servlet/error/AbstractErrorController.java",
+      "line": 102,
+      "provider": "web/servlet/error/AbstractErrorController.java",
+      "declaration": 115,
+      "match": true
+    },
+    {
+      "file": "web/servlet/error/AbstractErrorController.java",
+      "line": 112,
+      "provider": "web/servlet/error/AbstractErrorController.java",
+      "declaration": 115,
+      "match": true
+    },
+    {
+      "file": "web/servlet/error/BasicErrorController.java",
+      "line": 87,
+      "provider": "web/servlet/error/AbstractErrorController.java",
+      "declaration": 123,
+      "match": false
+    },
+    {
+      "file": "web/servlet/error/BasicErrorController.java",
+      "line": 97,
+      "provider": "web/servlet/error/AbstractErrorController.java",
+      "declaration": 123,
+      "match": false
+    },
+    {
+      "file": "web/servlet/error/BasicErrorController.java",
+      "line": 107,
+      "provider": "web/servlet/error/AbstractErrorController.java",
+      "declaration": 123,
+      "match": false
+    },
+    {
+      "file": "web/servlet/error/BasicErrorController.java",
+      "line": 89,
+      "provider": "web/servlet/error/AbstractErrorController.java",
+      "declaration": 73,
+      "match": false
+    },
+    {
+      "file": "web/servlet/error/BasicErrorController.java",
+      "line": 101,
+      "provider": "web/servlet/error/AbstractErrorController.java",
+      "declaration": 73,
+      "match": false
+    },
+    {
+      "file": "web/servlet/error/BasicErrorController.java",
+      "line": 91,
+      "provider": "web/servlet/error/AbstractErrorController.java",
+      "declaration": 147,
+      "match": false
+    }
+  ],
+  "routes": [],
+  "invalid": [],
+  "reported": 16,
+  "unresolved": 42,
+  "omitted": 0
+}

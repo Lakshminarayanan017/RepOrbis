@@ -14,6 +14,10 @@ test("pinned source graph verifies bytes, binds aliases and suppresses a revoked
     root = "4".repeat(40);
   const files = new Map([
     [
+      "prisma/schema.prisma",
+      'datasource db {\n url = "omit-connection-string"\n}\nmodel Order {\n id Int @id\n}',
+    ],
+    [
       "services/cart/openapi.yaml",
       "openapi: 3.1.0\ninfo: {title: Cart}\npaths:\n  /cart:\n    get: {operationId: getCart, description: omit-this-example}",
     ],
@@ -84,6 +88,8 @@ test("pinned source graph verifies bytes, binds aliases and suppresses a revoked
   const r = await scan();
   assert.equal(r.statusCode, 200);
   const map: CodeMap = r.json().map;
+  assert.equal(map.schema?.models[0].fields[0].line, 5);
+  assert.ok(!r.body.includes("omit-connection-string"));
   assert.equal(map.contracts.specs[0].operations[0].line, 5);
   assert.ok(!r.body.includes("omit-this-example"));
   assert.deepEqual(map.failed, ["src/corrupt.ts"]);

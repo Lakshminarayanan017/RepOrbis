@@ -1,0 +1,67 @@
+.reviewTools {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0;
+  margin: 0;
+  color: #e9dffd;
+  background: #0d0917;
+  overflow-wrap: anywhere;
+}
+.reviewContent {
+  padding: clamp(14px, 3vw, 32px);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.reviewContent > * {
+  max-width: min(100%, 900px);
+  box-sizing: border-box;
+  min-width: 0;
+}
+.reviewTools p,
+.reviewTools details,
+.reviewTools article {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #c6b9da;
+}
+.reviewTools input,
+.reviewTools select {
+  display: block;
+  width: 100%;
+  max-width: min(100%, 900px);
+  padding: 12px 14px;
+  background: #191129;
+  border: 1px solid #614383;
+  border-radius: 7px;
+  color: #fff;
+  margin: 10px 0;
+  font: inherit;
+  box-sizing: border-box;
+}
+.reviewTools form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.reviewTools button {
+  margin: 4px 8px 4px 0;
+}
+.reviewTools article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  border-top: 1px solid #3a2c4c;
+  padding: 15px 0;
+}
+.reviewTools article strong {
+  font-size: 16px;
+  color: #fff;
+}
+.reviewTools a {
+  color: #c69aff;
+  text-decoration: underline;
+}
+.reviewTools summary {
+  cursor: pointer;
+}

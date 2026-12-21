@@ -2,7 +2,7 @@ import { DatabaseSync } from "node:sqlite";
 import type { CodeMap } from "./discovery.ts";
 
 // Bump when the extraction rules, serialized graph or limits change.
-const profile = "m515-ts5.9.3-v1";
+const profile = "m522-shape1-gocs2-java2-py1-ts5.9.3-v1";
 const week = 7 * 86400000;
 
 export class GraphCache {
@@ -50,7 +50,8 @@ export class GraphCache {
       map.failed.length ||
       map.truncated ||
       map.lockUnavailable ||
-      map.contractFailed?.length
+      map.contractFailed?.length ||
+      map.schemaFailed?.length
     )
       return false;
     const payload = JSON.stringify(map);

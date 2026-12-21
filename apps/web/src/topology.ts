@@ -1,6 +1,7 @@
 export type Review = {
   results: {
     name: string;
+    repositoryId?: number;
     status: string;
     sha: string;
     packageName: string;

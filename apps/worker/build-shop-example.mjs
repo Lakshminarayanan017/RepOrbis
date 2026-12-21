@@ -1,5 +1,11 @@
 import { writeFileSync } from "node:fs";
-import { sources, results, edges, documents } from "./shop-example.mjs";
+import {
+  sources,
+  results,
+  edges,
+  documents,
+  schemas,
+} from "./shop-example.mjs";
 import { extract } from "./code-map.mjs";
 const maps = results.map((r) => [
   r.name,
@@ -8,7 +14,10 @@ const maps = results.map((r) => [
       [{ path: "index.js", text: sources[r.packageName] }],
       ["index.js"],
       [{ path: "openapi.yaml", text: documents[r.packageName] }],
+      [{ path: "schema.prisma", text: schemas[r.packageName] }],
     ),
+    schemaSkipped: 0,
+    schemaFailed: [],
     contractSkipped: 0,
     contractFailed: [],
     failed: [],
@@ -23,5 +32,9 @@ const maps = results.map((r) => [
 ]);
 writeFileSync(
   new URL("../web/src/shop-example.json", import.meta.url),
-  JSON.stringify({ maps, results, edges, sources, documents }, null, 2) + "\n",
+  JSON.stringify(
+    { maps, results, edges, sources, documents, schemas },
+    null,
+    2,
+  ) + "\n",
 );

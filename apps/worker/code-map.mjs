@@ -1,3 +1,5 @@
+import { eventCollector } from "./events.mjs";
+import { schemaFacts } from "./schema.mjs";
 import ts from "typescript";
 import { contracts, prismaAccess } from "./contracts.mjs";
 import { fetchSignature } from "./framework.mjs";
@@ -12,6 +14,7 @@ export function extract(
   files,
   paths = files.map((f) => f.path),
   documents = [],
+  schemas = [],
 ) {
   const database = [];
   // An unreadable higher-priority module must not silently redirect to a sibling.
@@ -105,6 +108,7 @@ export function extract(
     edges = [],
     ids = new Map();
   const cjs = commonJS(checker, sources, resolve, ids);
+  const events = eventCollector(checker, cjs, ids, nodes);
   const route = expressBindings(checker, cjs, ids, nodes);
   const packages = [];
   const packageCalls = [];
@@ -141,7 +145,7 @@ export function extract(
     unresolvedCalls = 0,
     unresolvedImports = 0;
   function add(node, kind, name, file, line) {
-    if (nodes.length >= 6500) {
+    if (nodes.length >= 10000) {
       omitted++;
       return;
     }
@@ -151,7 +155,7 @@ export function extract(
     return id;
   }
   function edge(from, to, kind, line) {
-    if (edges.length >= 14000) {
+    if (edges.length >= 22000) {
       omitted++;
       return false;
     }
@@ -160,6 +164,18 @@ export function extract(
   }
   const lineOf = (file, node) =>
     file.getLineAndCharacterOfPosition(node.getStart(file)).line + 1;
+  // Record the callable binding only. Never interpret or retain the body.
+  function constructedFunction(decl) {
+    const init = decl.initializer;
+    return (
+      !!(decl.parent.flags & ts.NodeFlags.Const) &&
+      ts.isNewExpression(init) &&
+      ts.isIdentifier(init.expression) &&
+      init.expression.text === "Function" &&
+      !checker.getSymbolAtLocation(init.expression)?.declarations?.length &&
+      init.arguments?.every((arg) => ts.isStringLiteralLike(arg))
+    );
+  }
   for (const file of sources.values())
     add(file, "file", posix.basename(file.fileName), file.fileName.slice(1), 1);
   for (const file of sources.values()) {
@@ -196,7 +212,8 @@ export function extract(
               : ts.isVariableDeclaration(node) &&
                   node.initializer &&
                   (ts.isArrowFunction(node.initializer) ||
-                    ts.isFunctionExpression(node.initializer))
+                    ts.isFunctionExpression(node.initializer) ||
+                    constructedFunction(node))
                 ? "function"
                 : "";
       if (inline) {
@@ -303,6 +320,7 @@ export function extract(
           );
       } else if (ts.isCallExpression(node)) {
         const line = lineOf(file, node);
+        if (here !== undefined) events.collect(node, here, line);
         const registration = route(node);
         const access = prismaAccess(node, checker);
         if (access && here !== undefined) {
@@ -501,7 +519,9 @@ export function extract(
     packageCalls,
     requests,
     database,
+    events: events.finish(),
     contracts: contracts(documents),
+    schema: schemaFacts(schemas),
     packageExports: exportedFunctions(sources, ids, nodes, cjs).filter(
       (e) => !nestedPackage(e.path),
     ),
@@ -509,5 +529,10 @@ export function extract(
 }
 if (parentPort)
   parentPort.postMessage(
-    extract(workerData.files, workerData.paths, workerData.documents),
+    extract(
+      workerData.files,
+      workerData.paths,
+      workerData.documents,
+      workerData.schemas,
+    ),
   );

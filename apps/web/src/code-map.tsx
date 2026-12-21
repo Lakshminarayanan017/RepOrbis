@@ -82,8 +82,8 @@ export function SourceGraph({ name, sha, review, navigate, back }: Repo) {
             <>
               <progress />
               <p>
-                Verifying up to 192 JS and TS files at {sha.slice(0, 10)}.
-                Switch tabs to cancel.
+                Verifying up to 320 Go, C#, Java, Python, JS and TS files at{" "}
+                {sha.slice(0, 10)}. Switch tabs to cancel.
               </p>
             </>
           )
@@ -135,7 +135,7 @@ function Diagram({
         (e) =>
           layer === "All links" ||
           (layer === "Calls" && e.kind === "calls") ||
-          (layer === "Express routes" &&
+          (layer === "HTTP routes" &&
             (e.kind === "route candidate" || e.kind === "handler candidate")) ||
           (layer === "Call candidates" && e.kind === "call candidate") ||
           (layer === "Callbacks" &&
@@ -344,7 +344,7 @@ function Diagram({
             {[
               "All links",
               "Calls",
-              "Express routes",
+              "HTTP routes",
               "Call candidates",
               "Callbacks",
               "Imports",
@@ -689,7 +689,7 @@ function Diagram({
             {layer} · {edges.length} matching links
           </p>
         )}
-        {layer === "Express routes" && (
+        {layer === "HTTP routes" && (
           <p>
             Candidate registrations with literal paths. Test and example
             handlers may appear. Mounted paths and runtime exposure are unknown.
@@ -731,9 +731,31 @@ function Diagram({
         <details open={!current}>
           <summary>
             {partial ? "Partial scan" : "Scan coverage"} · {order.length}/
-            {map.eligible} eligible files
+            {map.eligible} eligible files{" "}
+            {map.goFiles ? " / " + map.goFiles + " Go files" : ""}
+            {map.csharpFiles ? " / " + map.csharpFiles + " C# files" : ""}
+            {map.javaFiles ? " · " + map.javaFiles + " Java files" : ""}
+            {map.pythonFiles ? " · " + map.pythonFiles + " Python files" : ""}
           </summary>
           <p>
+            {map.goUnavailable && (
+              <strong>Go parser stopped. Go files skipped. </strong>
+            )}
+            {map.csharpUnavailable && (
+              <strong>Roslyn unavailable or stopped. C# files skipped. </strong>
+            )}
+            {map.javaUnavailable && (
+              <strong>
+                Java parser unavailable or stopped. Java files were
+                skipped.{" "}
+              </strong>
+            )}
+            {map.pythonUnavailable && (
+              <strong>
+                Python parser unavailable or stopped. Python files were
+                skipped.{" "}
+              </strong>
+            )}
             {map.unscanned} over budget · {map.oversized} oversized ·{" "}
             {map.failed.length} unavailable · {map.invalid.length} parse
             failures · {map.omitted} omitted graph entries
@@ -745,9 +767,9 @@ function Diagram({
           </p>
           <p>
             {map.unresolvedImports} unresolved imports · {map.unresolvedCalls}{" "}
-            unresolved calls. Static JS/TS only, using relative paths without
-            project config. Method links identify static declarations. Runtime
-            dispatch can differ.
+            unresolved calls. Static Go, C#, Java, Python and JS/TS links are
+            inferred without project config. Method links identify static
+            declarations. Runtime dispatch can differ.
           </p>
           {[...map.invalid, ...map.failed].map((p) => (
             <div key={p}>{p}</div>
@@ -796,7 +818,8 @@ function Diagram({
         {current && (
           <>
             <h3>
-              {current.kind.toUpperCase()} · {names[id]}
+              {current.role?.toUpperCase() ?? current.kind.toUpperCase()} ·{" "}
+              {names[id]}
             </h3>
             <a
               href={link(current.file, current.line)}

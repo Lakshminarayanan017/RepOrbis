@@ -1,3 +1,6 @@
+import { Events } from "./events";
+import { Models } from "./models";
+import { Flow } from "./flow";
 import { useMemo, useState } from "react";
 import { serviceIndex, status, handlerEvidence } from "./service-index";
 import type { WorkspaceGraph, Repo } from "./workspace-graph";
@@ -7,9 +10,13 @@ import "./services.css";
 export function Services({
   graph: g,
   example = false,
+  initialFlow = false,
+  initialEvents = false,
 }: {
   graph: WorkspaceGraph;
   example?: boolean;
+  initialFlow?: boolean;
+  initialEvents?: boolean;
 }) {
   const { rows, consumers } = useMemo(() => serviceIndex(g), [g]);
   const [service, setService] = useState("");
@@ -47,7 +54,11 @@ export function Services({
   function proof(repo: Repo, file: string, line: number) {
     if (example) {
       const source = (
-        file === "index.js" ? sample.sources : sample.documents
+        file === "index.js"
+          ? sample.sources
+          : file === "schema.prisma"
+            ? sample.schemas
+            : sample.documents
       ) as Record<string, string>;
       return (
         <code>{source[repo.packageName]?.split("\n")[line - 1]?.trim()}</code>
@@ -72,6 +83,26 @@ export function Services({
       </a>
     );
   }
+  const [start, traceFrom] = useState<number | undefined>(() =>
+    initialFlow
+      ? g.nodes.find((n) => n.name === "POST /api/storefront/browseCatalog")?.id
+      : undefined,
+  );
+  const [models, displayModels] = useState(false);
+  const [events, showEvents] = useState(initialEvents);
+  if (events)
+    return <Events graph={g} proof={proof} back={() => showEvents(false)} />;
+  if (start !== undefined)
+    return (
+      <Flow
+        graph={g}
+        initial={start}
+        proof={proof}
+        back={() => traceFrom(undefined)}
+      />
+    );
+  if (models)
+    return <Models graph={g} proof={proof} back={() => displayModels(false)} />;
   const flags = ["Paired", "Contract only", "Route only", "Ambiguous"];
   return (
     <div className="serviceView">
@@ -92,6 +123,20 @@ export function Services({
           ))}
         </div>
         <div className="svcTools">
+          <button onClick={() => showEvents(true)}>Events</button>
+          <button onClick={() => displayModels(true)}>Data models</button>
+          <button
+            disabled={!g.nodes.length}
+            onClick={() =>
+              traceFrom(
+                row?.routes[0] ??
+                  g.nodes.find((n) => n.kind === "function")?.id ??
+                  0,
+              )
+            }
+          >
+            Request flows
+          </button>
           <input
             type="search"
             aria-label="Find API operation"
@@ -140,7 +185,19 @@ export function Services({
                   {r.repo.name} ·{" "}
                   {r.declared[0]?.op.operationId ||
                     r.declared[0]?.spec.title ||
-                    "Express"}
+                    (r.routes.length &&
+                    g.nodes[r.routes[0]].file.endsWith(".py")
+                      ? "Python"
+                      : r.routes.length &&
+                          g.nodes[r.routes[0]].file.endsWith(".java")
+                        ? "Spring"
+                        : r.routes.length &&
+                            g.nodes[r.routes[0]].file.endsWith(".go")
+                          ? "Go"
+                          : r.routes.length &&
+                              g.nodes[r.routes[0]].file.endsWith(".cs")
+                            ? "ASP.NET"
+                            : "Express")}
                 </small>
               </span>
               <span className={status(r) === "Paired" ? "svcGood" : "svcWarn"}>
@@ -177,6 +234,13 @@ export function Services({
             <small>OPERATION EVIDENCE</small>
             <h2>{row.declared[0]?.spec.title || row.repo.name}</h2>
             <strong>{row.name}</strong>
+            {row.routes.length === 1 && status(row) !== "Ambiguous" && (
+              <div>
+                <button onClick={() => traceFrom(row.routes[0])}>
+                  Trace this route
+                </button>
+              </div>
+            )}
             <p className="svcWarn">
               {status(row) === "Ambiguous"
                 ? "Multiple declarations or registrations. Links withheld."

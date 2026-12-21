@@ -1,0 +1,209 @@
+{
+  "inputs": [
+    {
+      "path": "util/Optional.java",
+      "sha256": "c14ff228f8b8123d4b3be79cf235b8df1bcf9131a142d59c384aa2df855696e4"
+    },
+    {
+      "path": "util/Objects.java",
+      "sha256": "5551950a5c814df9a925a2dfabf32758d44e60a4dfb00327f8a2a1ae3a2a05d7"
+    },
+    {
+      "path": "util/ArrayList.java",
+      "sha256": "59f2f19fe49450c657f0628661e03cd95a6ef34f7730a6d5ac95de69a52791db"
+    },
+    {
+      "path": "lang/Math.java",
+      "sha256": "19e4977d66a5895444f7d9ee50e5902306bb8c30cf5bf46f00822b0c6fb161a0"
+    }
+  ],
+  "labels": [
+    {
+      "file": "util/Optional.java",
+      "line": 215,
+      "provider": "util/Optional.java",
+      "declaration": 153,
+      "match": true
+    },
+    {
+      "file": "util/Optional.java",
+      "line": 257,
+      "provider": "util/Optional.java",
+      "declaration": 153,
+      "match": true
+    },
+    {
+      "file": "util/Optional.java",
+      "line": 285,
+      "provider": "util/Optional.java",
+      "declaration": 153,
+      "match": true
+    },
+    {
+      "file": "util/Optional.java",
+      "line": 309,
+      "provider": "util/Optional.java",
+      "declaration": 153,
+      "match": true
+    },
+    {
+      "file": "util/Optional.java",
+      "line": 334,
+      "provider": "util/Optional.java",
+      "declaration": 153,
+      "match": true
+    },
+    {
+      "file": "util/Optional.java",
+      "line": 218,
+      "provider": "util/Optional.java",
+      "declaration": 86,
+      "match": true
+    },
+    {
+      "file": "util/Optional.java",
+      "line": 258,
+      "provider": "util/Optional.java",
+      "declaration": 86,
+      "match": true
+    },
+    {
+      "file": "util/Optional.java",
+      "line": 286,
+      "provider": "util/Optional.java",
+      "declaration": 86,
+      "match": true
+    },
+    {
+      "file": "util/Optional.java",
+      "line": 260,
+      "provider": "util/Optional.java",
+      "declaration": 126,
+      "match": false
+    },
+    {
+      "file": "util/Optional.java",
+      "line": 427,
+      "provider": "util/Objects.java",
+      "declaration": 63,
+      "match": false
+    },
+    {
+      "file": "util/ArrayList.java",
+      "line": 220,
+      "provider": "util/ArrayList.java",
+      "declaration": 231,
+      "match": true
+    },
+    {
+      "file": "util/ArrayList.java",
+      "line": 244,
+      "provider": "util/ArrayList.java",
+      "declaration": 231,
+      "match": true
+    },
+    {
+      "file": "util/ArrayList.java",
+      "line": 678,
+      "provider": "util/ArrayList.java",
+      "declaration": 231,
+      "match": true
+    },
+    {
+      "file": "util/ArrayList.java",
+      "line": 710,
+      "provider": "util/ArrayList.java",
+      "declaration": 231,
+      "match": true
+    },
+    {
+      "file": "util/ArrayList.java",
+      "line": 454,
+      "provider": "util/ArrayList.java",
+      "declaration": 243,
+      "match": true
+    },
+    {
+      "file": "util/ArrayList.java",
+      "line": 486,
+      "provider": "util/ArrayList.java",
+      "declaration": 243,
+      "match": true
+    },
+    {
+      "file": "util/ArrayList.java",
+      "line": 286,
+      "provider": "util/ArrayList.java",
+      "declaration": 289,
+      "match": true
+    },
+    {
+      "file": "util/ArrayList.java",
+      "line": 315,
+      "provider": "util/ArrayList.java",
+      "declaration": 318,
+      "match": true
+    },
+    {
+      "file": "util/ArrayList.java",
+      "line": 481,
+      "provider": "util/ArrayList.java",
+      "declaration": 754,
+      "match": true
+    },
+    {
+      "file": "util/ArrayList.java",
+      "line": 700,
+      "provider": "util/ArrayList.java",
+      "declaration": 754,
+      "match": true
+    },
+    {
+      "file": "util/ArrayList.java",
+      "line": 508,
+      "provider": "util/ArrayList.java",
+      "declaration": 637,
+      "match": true
+    },
+    {
+      "file": "util/ArrayList.java",
+      "line": 629,
+      "provider": "util/ArrayList.java",
+      "declaration": 637,
+      "match": true
+    },
+    {
+      "file": "util/ArrayList.java",
+      "line": 532,
+      "provider": "util/ArrayList.java",
+      "declaration": 571,
+      "match": true
+    },
+    {
+      "file": "util/ArrayList.java",
+      "line": 583,
+      "provider": "util/ArrayList.java",
+      "declaration": 571,
+      "match": true
+    },
+    {
+      "file": "util/ArrayList.java",
+      "line": 543,
+      "provider": "util/Objects.java",
+      "declaration": 63,
+      "match": false
+    },
+    {
+      "file": "util/ArrayList.java",
+      "line": 561,
+      "provider": "util/Objects.java",
+      "declaration": 63,
+      "match": false
+    }
+  ],
+  "ambiguous": [],
+  "invalid": [],
+  "reported": 50,
+  "unresolved": 195,
+  "omitted": 0
+}

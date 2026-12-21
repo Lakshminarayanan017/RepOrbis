@@ -370,55 +370,62 @@
           },
           {
             "id": 52,
+            "kind": "function",
+            "name": "billOrder",
+            "file": "index.js",
+            "line": 70
+          },
+          {
+            "id": 53,
             "kind": "route",
             "name": "POST /api/payments/authorizeCard",
             "file": "index.js",
             "line": 14
           },
           {
-            "id": 53,
+            "id": 54,
             "kind": "route",
             "name": "POST /api/payments/validateToken",
             "file": "index.js",
             "line": 21
           },
           {
-            "id": 54,
+            "id": 55,
             "kind": "route",
             "name": "POST /api/payments/reserveFunds",
             "file": "index.js",
             "line": 28
           },
           {
-            "id": 55,
+            "id": 56,
             "kind": "route",
             "name": "POST /api/payments/settleLedger",
             "file": "index.js",
             "line": 35
           },
           {
-            "id": 56,
+            "id": 57,
             "kind": "route",
             "name": "POST /api/payments/issueReceipt",
             "file": "index.js",
             "line": 42
           },
           {
-            "id": 57,
+            "id": 58,
             "kind": "route",
             "name": "POST /api/payments/refundOrder",
             "file": "index.js",
             "line": 49
           },
           {
-            "id": 58,
+            "id": 59,
             "kind": "route",
             "name": "POST /api/payments/verifyMerchant",
             "file": "index.js",
             "line": 56
           },
           {
-            "id": 59,
+            "id": 60,
             "kind": "route",
             "name": "POST /api/payments/recordTransfer",
             "file": "index.js",
@@ -733,6 +740,12 @@
             "line": 62
           },
           {
+            "from": 0,
+            "to": 52,
+            "kind": "defines",
+            "line": 70
+          },
+          {
             "from": 2,
             "to": 1,
             "kind": "calls",
@@ -788,12 +801,12 @@
           },
           {
             "from": 0,
-            "to": 52,
+            "to": 53,
             "kind": "route candidate",
             "line": 14
           },
           {
-            "from": 52,
+            "from": 53,
             "to": 9,
             "kind": "handler candidate",
             "line": 14
@@ -842,12 +855,12 @@
           },
           {
             "from": 0,
-            "to": 53,
+            "to": 54,
             "kind": "route candidate",
             "line": 21
           },
           {
-            "from": 53,
+            "from": 54,
             "to": 15,
             "kind": "handler candidate",
             "line": 21
@@ -896,12 +909,12 @@
           },
           {
             "from": 0,
-            "to": 54,
+            "to": 55,
             "kind": "route candidate",
             "line": 28
           },
           {
-            "from": 54,
+            "from": 55,
             "to": 21,
             "kind": "handler candidate",
             "line": 28
@@ -950,12 +963,12 @@
           },
           {
             "from": 0,
-            "to": 55,
+            "to": 56,
             "kind": "route candidate",
             "line": 35
           },
           {
-            "from": 55,
+            "from": 56,
             "to": 27,
             "kind": "handler candidate",
             "line": 35
@@ -1004,12 +1017,12 @@
           },
           {
             "from": 0,
-            "to": 56,
+            "to": 57,
             "kind": "route candidate",
             "line": 42
           },
           {
-            "from": 56,
+            "from": 57,
             "to": 33,
             "kind": "handler candidate",
             "line": 42
@@ -1058,12 +1071,12 @@
           },
           {
             "from": 0,
-            "to": 57,
+            "to": 58,
             "kind": "route candidate",
             "line": 49
           },
           {
-            "from": 57,
+            "from": 58,
             "to": 39,
             "kind": "handler candidate",
             "line": 49
@@ -1112,12 +1125,12 @@
           },
           {
             "from": 0,
-            "to": 58,
+            "to": 59,
             "kind": "route candidate",
             "line": 56
           },
           {
-            "from": 58,
+            "from": 59,
             "to": 45,
             "kind": "handler candidate",
             "line": 56
@@ -1166,12 +1179,12 @@
           },
           {
             "from": 0,
-            "to": 59,
+            "to": 60,
             "kind": "route candidate",
             "line": 63
           },
           {
-            "from": 59,
+            "from": 60,
             "to": 51,
             "kind": "handler candidate",
             "line": 63
@@ -1179,8 +1192,8 @@
         ],
         "invalid": [],
         "omitted": 0,
-        "unresolvedCalls": 33,
-        "unresolvedImports": 2,
+        "unresolvedCalls": 40,
+        "unresolvedImports": 4,
         "reasons": {
           "Unbound identifier": {
             "count": 9,
@@ -1200,7 +1213,7 @@
             ]
           },
           "Unknown receiver or member": {
-            "count": 24,
+            "count": 31,
             "examples": [
               {
                 "file": "index.js",
@@ -1220,7 +1233,7 @@
         "scopes": {
           "Other source": {
             "resolved": 58,
-            "unresolved": 33
+            "unresolved": 40
           }
         },
         "packages": [
@@ -1234,6 +1247,18 @@
             "pkg": "@prisma/client",
             "file": 0,
             "line": 6,
+            "kind": "import"
+          },
+          {
+            "pkg": "kafkajs",
+            "file": 0,
+            "line": 64,
+            "kind": "import"
+          },
+          {
+            "pkg": "amqplib",
+            "file": 0,
+            "line": 65,
             "kind": "import"
           }
         ],
@@ -1402,6 +1427,27 @@
             "line": 59
           }
         ],
+        "events": {
+          "skipped": 0,
+          "sites": [
+            {
+              "broker": "RabbitMQ",
+              "direction": "publish",
+              "channel": "receipts.ready",
+              "caller": 52,
+              "line": 70
+            },
+            {
+              "broker": "Kafka",
+              "direction": "subscribe",
+              "channel": "orders.created",
+              "caller": 0,
+              "line": 71,
+              "target": 52,
+              "runLine": 72
+            }
+          ]
+        },
         "contracts": {
           "specs": [
             {
@@ -1470,14 +1516,78 @@
           "rejected": [],
           "omitted": 0
         },
+        "schema": {
+          "models": [
+            {
+              "file": "schema.prisma",
+              "line": 1,
+              "name": "Payment",
+              "table": "",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "Int",
+                  "arity": "",
+                  "line": 2,
+                  "id": true,
+                  "relation": false
+                },
+                {
+                  "name": "events",
+                  "type": "AuditEvent",
+                  "arity": "[]",
+                  "line": 3,
+                  "id": false,
+                  "relation": false
+                }
+              ]
+            },
+            {
+              "file": "schema.prisma",
+              "line": 6,
+              "name": "AuditEvent",
+              "table": "audit_events",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "Int",
+                  "arity": "",
+                  "line": 7,
+                  "id": true,
+                  "relation": false
+                },
+                {
+                  "name": "ownerId",
+                  "type": "Int",
+                  "arity": "?",
+                  "line": 8,
+                  "id": false,
+                  "relation": false
+                },
+                {
+                  "name": "owner",
+                  "type": "Payment",
+                  "arity": "?",
+                  "line": 9,
+                  "id": false,
+                  "relation": true
+                }
+              ]
+            }
+          ],
+          "gaps": 0
+        },
         "packageExports": [
           {
             "path": "index.js",
             "key": "charge",
             "format": "esm",
-            "id": 1
+            "id": 1,
+            "signature": "()"
           }
         ],
+        "schemaSkipped": 0,
+        "schemaFailed": [],
         "contractSkipped": 0,
         "contractFailed": [],
         "failed": [],
@@ -1864,55 +1974,69 @@
           },
           {
             "id": 52,
+            "kind": "function",
+            "name": "publishOrder",
+            "file": "index.js",
+            "line": 68
+          },
+          {
+            "id": 53,
+            "kind": "function",
+            "name": "publishReturns",
+            "file": "index.js",
+            "line": 69
+          },
+          {
+            "id": 54,
             "kind": "route",
             "name": "POST /api/checkout/prepareCart",
             "file": "index.js",
             "line": 15
           },
           {
-            "id": 53,
+            "id": 55,
             "kind": "route",
             "name": "POST /api/checkout/applyCoupon",
             "file": "index.js",
             "line": 22
           },
           {
-            "id": 54,
+            "id": 56,
             "kind": "route",
             "name": "POST /api/checkout/quoteShipping",
             "file": "index.js",
             "line": 29
           },
           {
-            "id": 55,
+            "id": 57,
             "kind": "route",
             "name": "POST /api/checkout/confirmAddress",
             "file": "index.js",
             "line": 36
           },
           {
-            "id": 56,
+            "id": 58,
             "kind": "route",
             "name": "POST /api/checkout/calculateTax",
             "file": "index.js",
             "line": 43
           },
           {
-            "id": 57,
+            "id": 59,
             "kind": "route",
             "name": "POST /api/checkout/holdStock",
             "file": "index.js",
             "line": 50
           },
           {
-            "id": 58,
+            "id": 60,
             "kind": "route",
             "name": "POST /api/checkout/saveOrder",
             "file": "index.js",
             "line": 57
           },
           {
-            "id": 59,
+            "id": 61,
             "kind": "route",
             "name": "POST /api/checkout/notifyBuyer",
             "file": "index.js",
@@ -2227,6 +2351,18 @@
             "line": 63
           },
           {
+            "from": 0,
+            "to": 52,
+            "kind": "defines",
+            "line": 68
+          },
+          {
+            "from": 0,
+            "to": 53,
+            "kind": "defines",
+            "line": 69
+          },
+          {
             "from": 2,
             "to": 1,
             "kind": "calls",
@@ -2282,12 +2418,12 @@
           },
           {
             "from": 0,
-            "to": 52,
+            "to": 54,
             "kind": "route candidate",
             "line": 15
           },
           {
-            "from": 52,
+            "from": 54,
             "to": 9,
             "kind": "handler candidate",
             "line": 15
@@ -2336,12 +2472,12 @@
           },
           {
             "from": 0,
-            "to": 53,
+            "to": 55,
             "kind": "route candidate",
             "line": 22
           },
           {
-            "from": 53,
+            "from": 55,
             "to": 15,
             "kind": "handler candidate",
             "line": 22
@@ -2390,12 +2526,12 @@
           },
           {
             "from": 0,
-            "to": 54,
+            "to": 56,
             "kind": "route candidate",
             "line": 29
           },
           {
-            "from": 54,
+            "from": 56,
             "to": 21,
             "kind": "handler candidate",
             "line": 29
@@ -2444,12 +2580,12 @@
           },
           {
             "from": 0,
-            "to": 55,
+            "to": 57,
             "kind": "route candidate",
             "line": 36
           },
           {
-            "from": 55,
+            "from": 57,
             "to": 27,
             "kind": "handler candidate",
             "line": 36
@@ -2498,12 +2634,12 @@
           },
           {
             "from": 0,
-            "to": 56,
+            "to": 58,
             "kind": "route candidate",
             "line": 43
           },
           {
-            "from": 56,
+            "from": 58,
             "to": 33,
             "kind": "handler candidate",
             "line": 43
@@ -2552,12 +2688,12 @@
           },
           {
             "from": 0,
-            "to": 57,
+            "to": 59,
             "kind": "route candidate",
             "line": 50
           },
           {
-            "from": 57,
+            "from": 59,
             "to": 39,
             "kind": "handler candidate",
             "line": 50
@@ -2606,12 +2742,12 @@
           },
           {
             "from": 0,
-            "to": 58,
+            "to": 60,
             "kind": "route candidate",
             "line": 57
           },
           {
-            "from": 58,
+            "from": 60,
             "to": 45,
             "kind": "handler candidate",
             "line": 57
@@ -2660,12 +2796,12 @@
           },
           {
             "from": 0,
-            "to": 59,
+            "to": 61,
             "kind": "route candidate",
             "line": 64
           },
           {
-            "from": 59,
+            "from": 61,
             "to": 51,
             "kind": "handler candidate",
             "line": 64
@@ -2673,8 +2809,8 @@
         ],
         "invalid": [],
         "omitted": 0,
-        "unresolvedCalls": 34,
-        "unresolvedImports": 3,
+        "unresolvedCalls": 37,
+        "unresolvedImports": 4,
         "reasons": {
           "Unbound identifier": {
             "count": 10,
@@ -2694,7 +2830,7 @@
             ]
           },
           "Unknown receiver or member": {
-            "count": 24,
+            "count": 27,
             "examples": [
               {
                 "file": "index.js",
@@ -2714,7 +2850,7 @@
         "scopes": {
           "Other source": {
             "resolved": 58,
-            "unresolved": 34
+            "unresolved": 37
           }
         },
         "packages": [
@@ -2734,6 +2870,12 @@
             "pkg": "@prisma/client",
             "file": 0,
             "line": 7,
+            "kind": "import"
+          },
+          {
+            "pkg": "kafkajs",
+            "file": 0,
+            "line": 65,
             "kind": "import"
           }
         ],
@@ -2909,6 +3051,25 @@
             "line": 60
           }
         ],
+        "events": {
+          "skipped": 0,
+          "sites": [
+            {
+              "broker": "Kafka",
+              "direction": "publish",
+              "channel": "orders.created",
+              "caller": 52,
+              "line": 68
+            },
+            {
+              "broker": "Kafka",
+              "direction": "publish",
+              "channel": "orders.returned",
+              "caller": 53,
+              "line": 69
+            }
+          ]
+        },
         "contracts": {
           "specs": [
             {
@@ -2971,14 +3132,78 @@
           "rejected": [],
           "omitted": 0
         },
+        "schema": {
+          "models": [
+            {
+              "file": "schema.prisma",
+              "line": 1,
+              "name": "Order",
+              "table": "",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "Int",
+                  "arity": "",
+                  "line": 2,
+                  "id": true,
+                  "relation": false
+                },
+                {
+                  "name": "events",
+                  "type": "AuditEvent",
+                  "arity": "[]",
+                  "line": 3,
+                  "id": false,
+                  "relation": false
+                }
+              ]
+            },
+            {
+              "file": "schema.prisma",
+              "line": 6,
+              "name": "AuditEvent",
+              "table": "audit_events",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "Int",
+                  "arity": "",
+                  "line": 7,
+                  "id": true,
+                  "relation": false
+                },
+                {
+                  "name": "ownerId",
+                  "type": "Int",
+                  "arity": "?",
+                  "line": 8,
+                  "id": false,
+                  "relation": false
+                },
+                {
+                  "name": "owner",
+                  "type": "Order",
+                  "arity": "?",
+                  "line": 9,
+                  "id": false,
+                  "relation": true
+                }
+              ]
+            }
+          ],
+          "gaps": 0
+        },
         "packageExports": [
           {
             "path": "index.js",
             "key": "placeOrder",
             "format": "esm",
-            "id": 1
+            "id": 1,
+            "signature": "()"
           }
         ],
+        "schemaSkipped": 0,
+        "schemaFailed": [],
         "contractSkipped": 0,
         "contractFailed": [],
         "failed": [],
@@ -4393,6 +4618,10 @@
             "line": 59
           }
         ],
+        "events": {
+          "skipped": 0,
+          "sites": []
+        },
         "contracts": {
           "specs": [
             {
@@ -4449,14 +4678,78 @@
           "rejected": [],
           "omitted": 0
         },
+        "schema": {
+          "models": [
+            {
+              "file": "schema.prisma",
+              "line": 1,
+              "name": "Product",
+              "table": "",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "Int",
+                  "arity": "",
+                  "line": 2,
+                  "id": true,
+                  "relation": false
+                },
+                {
+                  "name": "events",
+                  "type": "AuditEvent",
+                  "arity": "[]",
+                  "line": 3,
+                  "id": false,
+                  "relation": false
+                }
+              ]
+            },
+            {
+              "file": "schema.prisma",
+              "line": 6,
+              "name": "AuditEvent",
+              "table": "audit_events",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "Int",
+                  "arity": "",
+                  "line": 7,
+                  "id": true,
+                  "relation": false
+                },
+                {
+                  "name": "ownerId",
+                  "type": "Int",
+                  "arity": "?",
+                  "line": 8,
+                  "id": false,
+                  "relation": false
+                },
+                {
+                  "name": "owner",
+                  "type": "Product",
+                  "arity": "?",
+                  "line": 9,
+                  "id": false,
+                  "relation": true
+                }
+              ]
+            }
+          ],
+          "gaps": 0
+        },
         "packageExports": [
           {
             "path": "index.js",
             "key": "buyNow",
             "format": "esm",
-            "id": 1
+            "id": 1,
+            "signature": "()"
           }
         ],
+        "schemaSkipped": 0,
+        "schemaFailed": [],
         "contractSkipped": 0,
         "contractFailed": [],
         "failed": [],
@@ -4831,55 +5124,62 @@
           },
           {
             "id": 50,
+            "kind": "function",
+            "name": "saveReceipt",
+            "file": "index.js",
+            "line": 66
+          },
+          {
+            "id": 51,
             "kind": "route",
             "name": "POST /api/subscriptions/enrollMember",
             "file": "index.js",
             "line": 13
           },
           {
-            "id": 51,
+            "id": 52,
             "kind": "route",
             "name": "POST /api/subscriptions/scheduleRenewal",
             "file": "index.js",
             "line": 20
           },
           {
-            "id": 52,
+            "id": 53,
             "kind": "route",
             "name": "POST /api/subscriptions/checkTrial",
             "file": "index.js",
             "line": 27
           },
           {
-            "id": 53,
+            "id": 54,
             "kind": "route",
             "name": "POST /api/subscriptions/updatePlan",
             "file": "index.js",
             "line": 34
           },
           {
-            "id": 54,
+            "id": 55,
             "kind": "route",
             "name": "POST /api/subscriptions/previewInvoice",
             "file": "index.js",
             "line": 41
           },
           {
-            "id": 55,
+            "id": 56,
             "kind": "route",
             "name": "POST /api/subscriptions/syncBilling",
             "file": "index.js",
             "line": 48
           },
           {
-            "id": 56,
+            "id": 57,
             "kind": "route",
             "name": "POST /api/subscriptions/pauseAccount",
             "file": "index.js",
             "line": 55
           },
           {
-            "id": 57,
+            "id": 58,
             "kind": "route",
             "name": "POST /api/subscriptions/cancelPlan",
             "file": "index.js",
@@ -5182,6 +5482,12 @@
             "line": 61
           },
           {
+            "from": 0,
+            "to": 50,
+            "kind": "defines",
+            "line": 66
+          },
+          {
             "from": 3,
             "to": 2,
             "kind": "calls",
@@ -5225,12 +5531,12 @@
           },
           {
             "from": 0,
-            "to": 50,
+            "to": 51,
             "kind": "route candidate",
             "line": 13
           },
           {
-            "from": 50,
+            "from": 51,
             "to": 7,
             "kind": "handler candidate",
             "line": 13
@@ -5279,12 +5585,12 @@
           },
           {
             "from": 0,
-            "to": 51,
+            "to": 52,
             "kind": "route candidate",
             "line": 20
           },
           {
-            "from": 51,
+            "from": 52,
             "to": 13,
             "kind": "handler candidate",
             "line": 20
@@ -5333,12 +5639,12 @@
           },
           {
             "from": 0,
-            "to": 52,
+            "to": 53,
             "kind": "route candidate",
             "line": 27
           },
           {
-            "from": 52,
+            "from": 53,
             "to": 19,
             "kind": "handler candidate",
             "line": 27
@@ -5387,12 +5693,12 @@
           },
           {
             "from": 0,
-            "to": 53,
+            "to": 54,
             "kind": "route candidate",
             "line": 34
           },
           {
-            "from": 53,
+            "from": 54,
             "to": 25,
             "kind": "handler candidate",
             "line": 34
@@ -5441,12 +5747,12 @@
           },
           {
             "from": 0,
-            "to": 54,
+            "to": 55,
             "kind": "route candidate",
             "line": 41
           },
           {
-            "from": 54,
+            "from": 55,
             "to": 31,
             "kind": "handler candidate",
             "line": 41
@@ -5495,12 +5801,12 @@
           },
           {
             "from": 0,
-            "to": 55,
+            "to": 56,
             "kind": "route candidate",
             "line": 48
           },
           {
-            "from": 55,
+            "from": 56,
             "to": 37,
             "kind": "handler candidate",
             "line": 48
@@ -5549,12 +5855,12 @@
           },
           {
             "from": 0,
-            "to": 56,
+            "to": 57,
             "kind": "route candidate",
             "line": 55
           },
           {
-            "from": 56,
+            "from": 57,
             "to": 43,
             "kind": "handler candidate",
             "line": 55
@@ -5603,24 +5909,30 @@
           },
           {
             "from": 0,
-            "to": 57,
+            "to": 58,
             "kind": "route candidate",
             "line": 62
           },
           {
-            "from": 57,
+            "from": 58,
             "to": 49,
             "kind": "handler candidate",
             "line": 62
+          },
+          {
+            "from": 50,
+            "to": 4,
+            "kind": "calls",
+            "line": 66
           }
         ],
         "invalid": [],
         "omitted": 0,
-        "unresolvedCalls": 34,
-        "unresolvedImports": 3,
+        "unresolvedCalls": 37,
+        "unresolvedImports": 4,
         "reasons": {
           "Unbound identifier": {
-            "count": 10,
+            "count": 11,
             "examples": [
               {
                 "file": "index.js",
@@ -5637,7 +5949,7 @@
             ]
           },
           "Unknown receiver or member": {
-            "count": 24,
+            "count": 26,
             "examples": [
               {
                 "file": "index.js",
@@ -5656,8 +5968,8 @@
         },
         "scopes": {
           "Other source": {
-            "resolved": 56,
-            "unresolved": 34
+            "resolved": 57,
+            "unresolved": 37
           }
         },
         "packages": [
@@ -5678,6 +5990,12 @@
             "file": 0,
             "line": 5,
             "kind": "import"
+          },
+          {
+            "pkg": "amqplib",
+            "file": 0,
+            "line": 63,
+            "kind": "import"
           }
         ],
         "packageCalls": [
@@ -5694,6 +6012,13 @@
             "format": "esm",
             "caller": 0,
             "line": 4
+          },
+          {
+            "pkg": "amqplib",
+            "key": "connect",
+            "format": "esm",
+            "caller": 0,
+            "line": 64
           }
         ],
         "requests": [
@@ -5852,6 +6177,19 @@
             "line": 58
           }
         ],
+        "events": {
+          "skipped": 0,
+          "sites": [
+            {
+              "broker": "RabbitMQ",
+              "direction": "subscribe",
+              "channel": "receipts.ready",
+              "caller": 0,
+              "line": 67,
+              "target": 50
+            }
+          ]
+        },
         "contracts": {
           "specs": [
             {
@@ -5914,7 +6252,70 @@
           "rejected": [],
           "omitted": 0
         },
+        "schema": {
+          "models": [
+            {
+              "file": "schema.prisma",
+              "line": 1,
+              "name": "Plan",
+              "table": "",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "Int",
+                  "arity": "",
+                  "line": 2,
+                  "id": true,
+                  "relation": false
+                },
+                {
+                  "name": "events",
+                  "type": "AuditEvent",
+                  "arity": "[]",
+                  "line": 3,
+                  "id": false,
+                  "relation": false
+                }
+              ]
+            },
+            {
+              "file": "schema.prisma",
+              "line": 6,
+              "name": "AuditEvent",
+              "table": "audit_events",
+              "fields": [
+                {
+                  "name": "id",
+                  "type": "Int",
+                  "arity": "",
+                  "line": 7,
+                  "id": true,
+                  "relation": false
+                },
+                {
+                  "name": "ownerId",
+                  "type": "Int",
+                  "arity": "?",
+                  "line": 8,
+                  "id": false,
+                  "relation": false
+                },
+                {
+                  "name": "owner",
+                  "type": "Plan",
+                  "arity": "?",
+                  "line": 9,
+                  "id": false,
+                  "relation": true
+                }
+              ]
+            }
+          ],
+          "gaps": 0
+        },
         "packageExports": [],
+        "schemaSkipped": 0,
+        "schemaFailed": [],
         "contractSkipped": 0,
         "contractFailed": [],
         "failed": [],
@@ -6014,15 +6415,21 @@
     }
   ],
   "sources": {
-    "payments": "export function charge(){}\n function retryPayment(){charge()}\n function renewPlan(){charge()}\nimport express from 'express';\nconst app=express();\nimport {PrismaClient} from '@prisma/client';\nconst db=new PrismaClient();\nfunction readAuthorizeCard(){return db.payment.findMany()}\nfunction checkAuthorizeCard(){return readAuthorizeCard()}\nfunction logAuthorizeCard(){readAuthorizeCard();return db.auditEvent.create({data:{}})}\nfunction authorizeCard(){checkAuthorizeCard();logAuthorizeCard();charge();}\nfunction sendAuthorizeCard(){return fetch('/api/subscriptions/enrollMember',{method:'POST'})}\nfunction handleAuthorizeCard(){authorizeCard();sendAuthorizeCard()}\napp.post('/api/payments/authorizeCard',handleAuthorizeCard);\nfunction readValidateToken(){return db.payment.findMany()}\nfunction checkValidateToken(){return readValidateToken()}\nfunction logValidateToken(){readValidateToken();return db.auditEvent.create({data:{}})}\nfunction validateToken(){checkValidateToken();logValidateToken();authorizeCard();}\nfunction sendValidateToken(){return fetch('/api/subscriptions/scheduleRenewal',{method:'POST'})}\nfunction handleValidateToken(){validateToken();sendValidateToken()}\napp.post('/api/payments/validateToken',handleValidateToken);\nfunction readReserveFunds(){return db.payment.findMany()}\nfunction checkReserveFunds(){return readReserveFunds()}\nfunction logReserveFunds(){readReserveFunds();return db.auditEvent.create({data:{}})}\nfunction reserveFunds(){checkReserveFunds();logReserveFunds();validateToken();}\nfunction sendReserveFunds(){return fetch('/api/subscriptions/checkTrial',{method:'POST'})}\nfunction handleReserveFunds(){reserveFunds();sendReserveFunds()}\napp.post('/api/payments/reserveFunds',handleReserveFunds);\nfunction readSettleLedger(){return db.payment.findMany()}\nfunction checkSettleLedger(){return readSettleLedger()}\nfunction logSettleLedger(){readSettleLedger();return db.auditEvent.create({data:{}})}\nfunction settleLedger(){checkSettleLedger();logSettleLedger();reserveFunds();}\nfunction sendSettleLedger(){return fetch('/api/subscriptions/updatePlan',{method:'POST'})}\nfunction handleSettleLedger(){settleLedger();sendSettleLedger()}\napp.post('/api/payments/settleLedger',handleSettleLedger);\nfunction readIssueReceipt(){return db.payment.findMany()}\nfunction checkIssueReceipt(){return readIssueReceipt()}\nfunction logIssueReceipt(){readIssueReceipt();return db.auditEvent.create({data:{}})}\nfunction issueReceipt(){checkIssueReceipt();logIssueReceipt();settleLedger();}\nfunction sendIssueReceipt(){return fetch('/api/subscriptions/previewInvoice',{method:'POST'})}\nfunction handleIssueReceipt(){issueReceipt();sendIssueReceipt()}\napp.post('/api/payments/issueReceipt',handleIssueReceipt);\nfunction readRefundOrder(){return db.payment.findMany()}\nfunction checkRefundOrder(){return readRefundOrder()}\nfunction logRefundOrder(){readRefundOrder();return db.auditEvent.create({data:{}})}\nfunction refundOrder(){checkRefundOrder();logRefundOrder();issueReceipt();}\nfunction sendRefundOrder(){return fetch('/api/subscriptions/syncBilling',{method:'POST'})}\nfunction handleRefundOrder(){refundOrder();sendRefundOrder()}\napp.post('/api/payments/refundOrder',handleRefundOrder);\nfunction readVerifyMerchant(){return db.payment.findMany()}\nfunction checkVerifyMerchant(){return readVerifyMerchant()}\nfunction logVerifyMerchant(){readVerifyMerchant();return db.auditEvent.create({data:{}})}\nfunction verifyMerchant(){checkVerifyMerchant();logVerifyMerchant();refundOrder();}\nfunction sendVerifyMerchant(){return fetch('/api/subscriptions/pauseAccount',{method:'POST'})}\nfunction handleVerifyMerchant(){verifyMerchant();sendVerifyMerchant()}\napp.post('/api/payments/verifyMerchant',handleVerifyMerchant);\nfunction readRecordTransfer(){return db.payment.findMany()}\nfunction checkRecordTransfer(){return readRecordTransfer()}\nfunction logRecordTransfer(){readRecordTransfer();return db.auditEvent.create({data:{}})}\nfunction recordTransfer(){checkRecordTransfer();logRecordTransfer();verifyMerchant();}\nfunction sendRecordTransfer(){return fetch('/api/subscriptions/cancelPlan',{method:'POST'})}\nfunction handleRecordTransfer(){recordTransfer();sendRecordTransfer()}\napp.post('/api/payments/recordTransfer',handleRecordTransfer);",
-    "checkout": "import {charge} from 'payments';\n export function placeOrder(){charge()}\n function createInvoice(){placeOrder()}\n function confirmCart(){placeOrder()}\nimport express from 'express';\nconst app=express();\nimport {PrismaClient} from '@prisma/client';\nconst db=new PrismaClient();\nfunction readPrepareCart(){return db.order.findMany()}\nfunction checkPrepareCart(){return readPrepareCart()}\nfunction logPrepareCart(){readPrepareCart();return db.auditEvent.create({data:{}})}\nfunction prepareCart(){checkPrepareCart();logPrepareCart();placeOrder();}\nfunction sendPrepareCart(){return fetch('/api/payments/authorizeCard',{method:'POST'})}\nfunction handlePrepareCart(){prepareCart();sendPrepareCart()}\napp.post('/api/checkout/prepareCart',handlePrepareCart);\nfunction readApplyCoupon(){return db.order.findMany()}\nfunction checkApplyCoupon(){return readApplyCoupon()}\nfunction logApplyCoupon(){readApplyCoupon();return db.auditEvent.create({data:{}})}\nfunction applyCoupon(){checkApplyCoupon();logApplyCoupon();prepareCart();}\nfunction sendApplyCoupon(){return fetch('/api/payments/validateToken',{method:'POST'})}\nfunction handleApplyCoupon(){applyCoupon();sendApplyCoupon()}\napp.post('/api/checkout/applyCoupon',handleApplyCoupon);\nfunction readQuoteShipping(){return db.order.findMany()}\nfunction checkQuoteShipping(){return readQuoteShipping()}\nfunction logQuoteShipping(){readQuoteShipping();return db.auditEvent.create({data:{}})}\nfunction quoteShipping(){checkQuoteShipping();logQuoteShipping();applyCoupon();}\nfunction sendQuoteShipping(){return fetch('/api/payments/reserveFunds',{method:'POST'})}\nfunction handleQuoteShipping(){quoteShipping();sendQuoteShipping()}\napp.post('/api/checkout/quoteShipping',handleQuoteShipping);\nfunction readConfirmAddress(){return db.order.findMany()}\nfunction checkConfirmAddress(){return readConfirmAddress()}\nfunction logConfirmAddress(){readConfirmAddress();return db.auditEvent.create({data:{}})}\nfunction confirmAddress(){checkConfirmAddress();logConfirmAddress();quoteShipping();}\nfunction sendConfirmAddress(){return fetch('/api/payments/settleLedger',{method:'POST'})}\nfunction handleConfirmAddress(){confirmAddress();sendConfirmAddress()}\napp.post('/api/checkout/confirmAddress',handleConfirmAddress);\nfunction readCalculateTax(){return db.order.findMany()}\nfunction checkCalculateTax(){return readCalculateTax()}\nfunction logCalculateTax(){readCalculateTax();return db.auditEvent.create({data:{}})}\nfunction calculateTax(){checkCalculateTax();logCalculateTax();confirmAddress();}\nfunction sendCalculateTax(){return fetch('/api/payments/issueReceipt',{method:'POST'})}\nfunction handleCalculateTax(){calculateTax();sendCalculateTax()}\napp.post('/api/checkout/calculateTax',handleCalculateTax);\nfunction readHoldStock(){return db.order.findMany()}\nfunction checkHoldStock(){return readHoldStock()}\nfunction logHoldStock(){readHoldStock();return db.auditEvent.create({data:{}})}\nfunction holdStock(){checkHoldStock();logHoldStock();calculateTax();}\nfunction sendHoldStock(){return fetch('/api/payments/refundOrder',{method:'POST'})}\nfunction handleHoldStock(){holdStock();sendHoldStock()}\napp.post('/api/checkout/holdStock',handleHoldStock);\nfunction readSaveOrder(){return db.order.findMany()}\nfunction checkSaveOrder(){return readSaveOrder()}\nfunction logSaveOrder(){readSaveOrder();return db.auditEvent.create({data:{}})}\nfunction saveOrder(){checkSaveOrder();logSaveOrder();holdStock();}\nfunction sendSaveOrder(){return fetch('/api/payments/verifyMerchant',{method:'POST'})}\nfunction handleSaveOrder(){saveOrder();sendSaveOrder()}\napp.post('/api/checkout/saveOrder',handleSaveOrder);\nfunction readNotifyBuyer(){return db.order.findMany()}\nfunction checkNotifyBuyer(){return readNotifyBuyer()}\nfunction logNotifyBuyer(){readNotifyBuyer();return db.auditEvent.create({data:{}})}\nfunction notifyBuyer(){checkNotifyBuyer();logNotifyBuyer();saveOrder();}\nfunction sendNotifyBuyer(){return fetch('/api/payments/recordTransfer',{method:'POST'})}\nfunction handleNotifyBuyer(){notifyBuyer();sendNotifyBuyer()}\napp.post('/api/checkout/notifyBuyer',handleNotifyBuyer);",
+    "payments": "export function charge(){}\n function retryPayment(){charge()}\n function renewPlan(){charge()}\nimport express from 'express';\nconst app=express();\nimport {PrismaClient} from '@prisma/client';\nconst db=new PrismaClient();\nfunction readAuthorizeCard(){return db.payment.findMany()}\nfunction checkAuthorizeCard(){return readAuthorizeCard()}\nfunction logAuthorizeCard(){readAuthorizeCard();return db.auditEvent.create({data:{}})}\nfunction authorizeCard(){checkAuthorizeCard();logAuthorizeCard();charge();}\nfunction sendAuthorizeCard(){return fetch('/api/subscriptions/enrollMember',{method:'POST'})}\nfunction handleAuthorizeCard(){authorizeCard();sendAuthorizeCard()}\napp.post('/api/payments/authorizeCard',handleAuthorizeCard);\nfunction readValidateToken(){return db.payment.findMany()}\nfunction checkValidateToken(){return readValidateToken()}\nfunction logValidateToken(){readValidateToken();return db.auditEvent.create({data:{}})}\nfunction validateToken(){checkValidateToken();logValidateToken();authorizeCard();}\nfunction sendValidateToken(){return fetch('/api/subscriptions/scheduleRenewal',{method:'POST'})}\nfunction handleValidateToken(){validateToken();sendValidateToken()}\napp.post('/api/payments/validateToken',handleValidateToken);\nfunction readReserveFunds(){return db.payment.findMany()}\nfunction checkReserveFunds(){return readReserveFunds()}\nfunction logReserveFunds(){readReserveFunds();return db.auditEvent.create({data:{}})}\nfunction reserveFunds(){checkReserveFunds();logReserveFunds();validateToken();}\nfunction sendReserveFunds(){return fetch('/api/subscriptions/checkTrial',{method:'POST'})}\nfunction handleReserveFunds(){reserveFunds();sendReserveFunds()}\napp.post('/api/payments/reserveFunds',handleReserveFunds);\nfunction readSettleLedger(){return db.payment.findMany()}\nfunction checkSettleLedger(){return readSettleLedger()}\nfunction logSettleLedger(){readSettleLedger();return db.auditEvent.create({data:{}})}\nfunction settleLedger(){checkSettleLedger();logSettleLedger();reserveFunds();}\nfunction sendSettleLedger(){return fetch('/api/subscriptions/updatePlan',{method:'POST'})}\nfunction handleSettleLedger(){settleLedger();sendSettleLedger()}\napp.post('/api/payments/settleLedger',handleSettleLedger);\nfunction readIssueReceipt(){return db.payment.findMany()}\nfunction checkIssueReceipt(){return readIssueReceipt()}\nfunction logIssueReceipt(){readIssueReceipt();return db.auditEvent.create({data:{}})}\nfunction issueReceipt(){checkIssueReceipt();logIssueReceipt();settleLedger();}\nfunction sendIssueReceipt(){return fetch('/api/subscriptions/previewInvoice',{method:'POST'})}\nfunction handleIssueReceipt(){issueReceipt();sendIssueReceipt()}\napp.post('/api/payments/issueReceipt',handleIssueReceipt);\nfunction readRefundOrder(){return db.payment.findMany()}\nfunction checkRefundOrder(){return readRefundOrder()}\nfunction logRefundOrder(){readRefundOrder();return db.auditEvent.create({data:{}})}\nfunction refundOrder(){checkRefundOrder();logRefundOrder();issueReceipt();}\nfunction sendRefundOrder(){return fetch('/api/subscriptions/syncBilling',{method:'POST'})}\nfunction handleRefundOrder(){refundOrder();sendRefundOrder()}\napp.post('/api/payments/refundOrder',handleRefundOrder);\nfunction readVerifyMerchant(){return db.payment.findMany()}\nfunction checkVerifyMerchant(){return readVerifyMerchant()}\nfunction logVerifyMerchant(){readVerifyMerchant();return db.auditEvent.create({data:{}})}\nfunction verifyMerchant(){checkVerifyMerchant();logVerifyMerchant();refundOrder();}\nfunction sendVerifyMerchant(){return fetch('/api/subscriptions/pauseAccount',{method:'POST'})}\nfunction handleVerifyMerchant(){verifyMerchant();sendVerifyMerchant()}\napp.post('/api/payments/verifyMerchant',handleVerifyMerchant);\nfunction readRecordTransfer(){return db.payment.findMany()}\nfunction checkRecordTransfer(){return readRecordTransfer()}\nfunction logRecordTransfer(){readRecordTransfer();return db.auditEvent.create({data:{}})}\nfunction recordTransfer(){checkRecordTransfer();logRecordTransfer();verifyMerchant();}\nfunction sendRecordTransfer(){return fetch('/api/subscriptions/cancelPlan',{method:'POST'})}\nfunction handleRecordTransfer(){recordTransfer();sendRecordTransfer()}\napp.post('/api/payments/recordTransfer',handleRecordTransfer);\nimport {Kafka} from \"kafkajs\";\nimport amqp from \"amqplib\";\nconst kafka=new Kafka({brokers:[\"example.invalid:9092\"]});\nconst orders=kafka.consumer({groupId:\"billing\"});\nconst broker=await amqp.connect(\"amqp://example.invalid\");\nconst billing=await broker.createChannel();\nasync function billOrder(){billing.sendToQueue(\"receipts.ready\",Buffer.from(\"example\"))}\nawait orders.subscribe({topic:\"orders.created\"});\nawait orders.run({eachMessage:billOrder});",
+    "checkout": "import {charge} from 'payments';\n export function placeOrder(){charge()}\n function createInvoice(){placeOrder()}\n function confirmCart(){placeOrder()}\nimport express from 'express';\nconst app=express();\nimport {PrismaClient} from '@prisma/client';\nconst db=new PrismaClient();\nfunction readPrepareCart(){return db.order.findMany()}\nfunction checkPrepareCart(){return readPrepareCart()}\nfunction logPrepareCart(){readPrepareCart();return db.auditEvent.create({data:{}})}\nfunction prepareCart(){checkPrepareCart();logPrepareCart();placeOrder();}\nfunction sendPrepareCart(){return fetch('/api/payments/authorizeCard',{method:'POST'})}\nfunction handlePrepareCart(){prepareCart();sendPrepareCart()}\napp.post('/api/checkout/prepareCart',handlePrepareCart);\nfunction readApplyCoupon(){return db.order.findMany()}\nfunction checkApplyCoupon(){return readApplyCoupon()}\nfunction logApplyCoupon(){readApplyCoupon();return db.auditEvent.create({data:{}})}\nfunction applyCoupon(){checkApplyCoupon();logApplyCoupon();prepareCart();}\nfunction sendApplyCoupon(){return fetch('/api/payments/validateToken',{method:'POST'})}\nfunction handleApplyCoupon(){applyCoupon();sendApplyCoupon()}\napp.post('/api/checkout/applyCoupon',handleApplyCoupon);\nfunction readQuoteShipping(){return db.order.findMany()}\nfunction checkQuoteShipping(){return readQuoteShipping()}\nfunction logQuoteShipping(){readQuoteShipping();return db.auditEvent.create({data:{}})}\nfunction quoteShipping(){checkQuoteShipping();logQuoteShipping();applyCoupon();}\nfunction sendQuoteShipping(){return fetch('/api/payments/reserveFunds',{method:'POST'})}\nfunction handleQuoteShipping(){quoteShipping();sendQuoteShipping()}\napp.post('/api/checkout/quoteShipping',handleQuoteShipping);\nfunction readConfirmAddress(){return db.order.findMany()}\nfunction checkConfirmAddress(){return readConfirmAddress()}\nfunction logConfirmAddress(){readConfirmAddress();return db.auditEvent.create({data:{}})}\nfunction confirmAddress(){checkConfirmAddress();logConfirmAddress();quoteShipping();}\nfunction sendConfirmAddress(){return fetch('/api/payments/settleLedger',{method:'POST'})}\nfunction handleConfirmAddress(){confirmAddress();sendConfirmAddress()}\napp.post('/api/checkout/confirmAddress',handleConfirmAddress);\nfunction readCalculateTax(){return db.order.findMany()}\nfunction checkCalculateTax(){return readCalculateTax()}\nfunction logCalculateTax(){readCalculateTax();return db.auditEvent.create({data:{}})}\nfunction calculateTax(){checkCalculateTax();logCalculateTax();confirmAddress();}\nfunction sendCalculateTax(){return fetch('/api/payments/issueReceipt',{method:'POST'})}\nfunction handleCalculateTax(){calculateTax();sendCalculateTax()}\napp.post('/api/checkout/calculateTax',handleCalculateTax);\nfunction readHoldStock(){return db.order.findMany()}\nfunction checkHoldStock(){return readHoldStock()}\nfunction logHoldStock(){readHoldStock();return db.auditEvent.create({data:{}})}\nfunction holdStock(){checkHoldStock();logHoldStock();calculateTax();}\nfunction sendHoldStock(){return fetch('/api/payments/refundOrder',{method:'POST'})}\nfunction handleHoldStock(){holdStock();sendHoldStock()}\napp.post('/api/checkout/holdStock',handleHoldStock);\nfunction readSaveOrder(){return db.order.findMany()}\nfunction checkSaveOrder(){return readSaveOrder()}\nfunction logSaveOrder(){readSaveOrder();return db.auditEvent.create({data:{}})}\nfunction saveOrder(){checkSaveOrder();logSaveOrder();holdStock();}\nfunction sendSaveOrder(){return fetch('/api/payments/verifyMerchant',{method:'POST'})}\nfunction handleSaveOrder(){saveOrder();sendSaveOrder()}\napp.post('/api/checkout/saveOrder',handleSaveOrder);\nfunction readNotifyBuyer(){return db.order.findMany()}\nfunction checkNotifyBuyer(){return readNotifyBuyer()}\nfunction logNotifyBuyer(){readNotifyBuyer();return db.auditEvent.create({data:{}})}\nfunction notifyBuyer(){checkNotifyBuyer();logNotifyBuyer();saveOrder();}\nfunction sendNotifyBuyer(){return fetch('/api/payments/recordTransfer',{method:'POST'})}\nfunction handleNotifyBuyer(){notifyBuyer();sendNotifyBuyer()}\napp.post('/api/checkout/notifyBuyer',handleNotifyBuyer);\nimport {Kafka} from \"kafkajs\";\nconst kafka=new Kafka({brokers:[\"example.invalid:9092\"]});\nconst producer=kafka.producer();\nasync function publishOrder(){await producer.send({topic:\"orders.created\",messages:[{value:\"example\"}]})}\nasync function publishReturns(){await producer.send({topic:\"orders.returned\",messages:[{value:\"example\"}]})}",
     "storefront": "import {placeOrder} from 'checkout';\n export function buyNow(){placeOrder()}\n function submitOrder(){buyNow()}\nimport express from 'express';\nconst app=express();\nimport {PrismaClient} from '@prisma/client';\nconst db=new PrismaClient();\nfunction readBrowseCatalog(){return db.product.findMany()}\nfunction checkBrowseCatalog(){return readBrowseCatalog()}\nfunction logBrowseCatalog(){readBrowseCatalog();return db.auditEvent.create({data:{}})}\nfunction browseCatalog(){checkBrowseCatalog();logBrowseCatalog();buyNow();}\nfunction sendBrowseCatalog(){return fetch('/api/checkout/prepareCart',{method:'POST'})}\nfunction handleBrowseCatalog(){browseCatalog();sendBrowseCatalog()}\napp.post('/api/storefront/browseCatalog',handleBrowseCatalog);\nfunction readLoadProduct(){return db.product.findMany()}\nfunction checkLoadProduct(){return readLoadProduct()}\nfunction logLoadProduct(){readLoadProduct();return db.auditEvent.create({data:{}})}\nfunction loadProduct(){checkLoadProduct();logLoadProduct();browseCatalog();}\nfunction sendLoadProduct(){return fetch('/api/checkout/applyCoupon',{method:'POST'})}\nfunction handleLoadProduct(){loadProduct();sendLoadProduct()}\napp.post('/api/storefront/loadProduct',handleLoadProduct);\nfunction readCheckInventory(){return db.product.findMany()}\nfunction checkCheckInventory(){return readCheckInventory()}\nfunction logCheckInventory(){readCheckInventory();return db.auditEvent.create({data:{}})}\nfunction checkInventory(){checkCheckInventory();logCheckInventory();loadProduct();}\nfunction sendCheckInventory(){return fetch('/api/checkout/quoteShipping',{method:'POST'})}\nfunction handleCheckInventory(){checkInventory();sendCheckInventory()}\napp.post('/api/storefront/checkInventory',handleCheckInventory);\nfunction readAddToBasket(){return db.product.findMany()}\nfunction checkAddToBasket(){return readAddToBasket()}\nfunction logAddToBasket(){readAddToBasket();return db.auditEvent.create({data:{}})}\nfunction addToBasket(){checkAddToBasket();logAddToBasket();checkInventory();}\nfunction sendAddToBasket(){return fetch('/api/checkout/confirmAddress',{method:'POST'})}\nfunction handleAddToBasket(){addToBasket();sendAddToBasket()}\napp.post('/api/storefront/addToBasket',handleAddToBasket);\nfunction readStartCheckout(){return db.product.findMany()}\nfunction checkStartCheckout(){return readStartCheckout()}\nfunction logStartCheckout(){readStartCheckout();return db.auditEvent.create({data:{}})}\nfunction startCheckout(){checkStartCheckout();logStartCheckout();addToBasket();}\nfunction sendStartCheckout(){return fetch('/api/checkout/calculateTax',{method:'POST'})}\nfunction handleStartCheckout(){startCheckout();sendStartCheckout()}\napp.post('/api/storefront/startCheckout',handleStartCheckout);\nfunction readViewReceipt(){return db.product.findMany()}\nfunction checkViewReceipt(){return readViewReceipt()}\nfunction logViewReceipt(){readViewReceipt();return db.auditEvent.create({data:{}})}\nfunction viewReceipt(){checkViewReceipt();logViewReceipt();startCheckout();}\nfunction sendViewReceipt(){return fetch('/api/checkout/holdStock',{method:'POST'})}\nfunction handleViewReceipt(){viewReceipt();sendViewReceipt()}\napp.post('/api/storefront/viewReceipt',handleViewReceipt);\nfunction readTrackDelivery(){return db.product.findMany()}\nfunction checkTrackDelivery(){return readTrackDelivery()}\nfunction logTrackDelivery(){readTrackDelivery();return db.auditEvent.create({data:{}})}\nfunction trackDelivery(){checkTrackDelivery();logTrackDelivery();viewReceipt();}\nfunction sendTrackDelivery(){return fetch('/api/checkout/saveOrder',{method:'POST'})}\nfunction handleTrackDelivery(){trackDelivery();sendTrackDelivery()}\napp.post('/api/storefront/trackDelivery',handleTrackDelivery);\nfunction readRequestRefund(){return db.product.findMany()}\nfunction checkRequestRefund(){return readRequestRefund()}\nfunction logRequestRefund(){readRequestRefund();return db.auditEvent.create({data:{}})}\nfunction requestRefund(){checkRequestRefund();logRequestRefund();trackDelivery();}\nfunction sendRequestRefund(){return fetch('/api/checkout/notifyBuyer',{method:'POST'})}\nfunction handleRequestRefund(){requestRefund();sendRequestRefund()}\napp.post('/api/storefront/requestRefund',handleRequestRefund);",
-    "subscriptions": "import {charge} from 'payments';\n function billCustomer(){charge()}\nimport express from 'express';\nconst app=express();\nimport {PrismaClient} from '@prisma/client';\nconst db=new PrismaClient();\nfunction readEnrollMember(){return db.plan.findMany()}\nfunction checkEnrollMember(){return readEnrollMember()}\nfunction logEnrollMember(){readEnrollMember();return db.auditEvent.create({data:{}})}\nfunction enrollMember(){checkEnrollMember();logEnrollMember();billCustomer();}\nfunction sendEnrollMember(){return fetch('/api/payments/authorizeCard',{method:'POST'})}\nfunction handleEnrollMember(){enrollMember();sendEnrollMember()}\napp.post('/api/subscriptions/enrollMember',handleEnrollMember);\nfunction readScheduleRenewal(){return db.plan.findMany()}\nfunction checkScheduleRenewal(){return readScheduleRenewal()}\nfunction logScheduleRenewal(){readScheduleRenewal();return db.auditEvent.create({data:{}})}\nfunction scheduleRenewal(){checkScheduleRenewal();logScheduleRenewal();enrollMember();}\nfunction sendScheduleRenewal(){return fetch('/api/payments/validateToken',{method:'POST'})}\nfunction handleScheduleRenewal(){scheduleRenewal();sendScheduleRenewal()}\napp.post('/api/subscriptions/scheduleRenewal',handleScheduleRenewal);\nfunction readCheckTrial(){return db.plan.findMany()}\nfunction checkCheckTrial(){return readCheckTrial()}\nfunction logCheckTrial(){readCheckTrial();return db.auditEvent.create({data:{}})}\nfunction checkTrial(){checkCheckTrial();logCheckTrial();scheduleRenewal();}\nfunction sendCheckTrial(){return fetch('/api/payments/reserveFunds',{method:'POST'})}\nfunction handleCheckTrial(){checkTrial();sendCheckTrial()}\napp.post('/api/subscriptions/checkTrial',handleCheckTrial);\nfunction readUpdatePlan(){return db.plan.findMany()}\nfunction checkUpdatePlan(){return readUpdatePlan()}\nfunction logUpdatePlan(){readUpdatePlan();return db.auditEvent.create({data:{}})}\nfunction updatePlan(){checkUpdatePlan();logUpdatePlan();checkTrial();}\nfunction sendUpdatePlan(){return fetch('/api/payments/settleLedger',{method:'POST'})}\nfunction handleUpdatePlan(){updatePlan();sendUpdatePlan()}\napp.post('/api/subscriptions/updatePlan',handleUpdatePlan);\nfunction readPreviewInvoice(){return db.plan.findMany()}\nfunction checkPreviewInvoice(){return readPreviewInvoice()}\nfunction logPreviewInvoice(){readPreviewInvoice();return db.auditEvent.create({data:{}})}\nfunction previewInvoice(){checkPreviewInvoice();logPreviewInvoice();updatePlan();}\nfunction sendPreviewInvoice(){return fetch('/api/payments/issueReceipt',{method:'POST'})}\nfunction handlePreviewInvoice(){previewInvoice();sendPreviewInvoice()}\napp.post('/api/subscriptions/previewInvoice',handlePreviewInvoice);\nfunction readSyncBilling(){return db.plan.findMany()}\nfunction checkSyncBilling(){return readSyncBilling()}\nfunction logSyncBilling(){readSyncBilling();return db.auditEvent.create({data:{}})}\nfunction syncBilling(){checkSyncBilling();logSyncBilling();previewInvoice();}\nfunction sendSyncBilling(){return fetch('/api/payments/refundOrder',{method:'POST'})}\nfunction handleSyncBilling(){syncBilling();sendSyncBilling()}\napp.post('/api/subscriptions/syncBilling',handleSyncBilling);\nfunction readPauseAccount(){return db.plan.findMany()}\nfunction checkPauseAccount(){return readPauseAccount()}\nfunction logPauseAccount(){readPauseAccount();return db.auditEvent.create({data:{}})}\nfunction pauseAccount(){checkPauseAccount();logPauseAccount();syncBilling();}\nfunction sendPauseAccount(){return fetch('/api/payments/verifyMerchant',{method:'POST'})}\nfunction handlePauseAccount(){pauseAccount();sendPauseAccount()}\napp.post('/api/subscriptions/pauseAccount',handlePauseAccount);\nfunction readCancelPlan(){return db.plan.findMany()}\nfunction checkCancelPlan(){return readCancelPlan()}\nfunction logCancelPlan(){readCancelPlan();return db.auditEvent.create({data:{}})}\nfunction cancelPlan(){checkCancelPlan();logCancelPlan();pauseAccount();}\nfunction sendCancelPlan(){return fetch('/api/payments/recordTransfer',{method:'POST'})}\nfunction handleCancelPlan(){cancelPlan();sendCancelPlan()}\napp.post('/api/subscriptions/cancelPlan',handleCancelPlan);"
+    "subscriptions": "import {charge} from 'payments';\n function billCustomer(){charge()}\nimport express from 'express';\nconst app=express();\nimport {PrismaClient} from '@prisma/client';\nconst db=new PrismaClient();\nfunction readEnrollMember(){return db.plan.findMany()}\nfunction checkEnrollMember(){return readEnrollMember()}\nfunction logEnrollMember(){readEnrollMember();return db.auditEvent.create({data:{}})}\nfunction enrollMember(){checkEnrollMember();logEnrollMember();billCustomer();}\nfunction sendEnrollMember(){return fetch('/api/payments/authorizeCard',{method:'POST'})}\nfunction handleEnrollMember(){enrollMember();sendEnrollMember()}\napp.post('/api/subscriptions/enrollMember',handleEnrollMember);\nfunction readScheduleRenewal(){return db.plan.findMany()}\nfunction checkScheduleRenewal(){return readScheduleRenewal()}\nfunction logScheduleRenewal(){readScheduleRenewal();return db.auditEvent.create({data:{}})}\nfunction scheduleRenewal(){checkScheduleRenewal();logScheduleRenewal();enrollMember();}\nfunction sendScheduleRenewal(){return fetch('/api/payments/validateToken',{method:'POST'})}\nfunction handleScheduleRenewal(){scheduleRenewal();sendScheduleRenewal()}\napp.post('/api/subscriptions/scheduleRenewal',handleScheduleRenewal);\nfunction readCheckTrial(){return db.plan.findMany()}\nfunction checkCheckTrial(){return readCheckTrial()}\nfunction logCheckTrial(){readCheckTrial();return db.auditEvent.create({data:{}})}\nfunction checkTrial(){checkCheckTrial();logCheckTrial();scheduleRenewal();}\nfunction sendCheckTrial(){return fetch('/api/payments/reserveFunds',{method:'POST'})}\nfunction handleCheckTrial(){checkTrial();sendCheckTrial()}\napp.post('/api/subscriptions/checkTrial',handleCheckTrial);\nfunction readUpdatePlan(){return db.plan.findMany()}\nfunction checkUpdatePlan(){return readUpdatePlan()}\nfunction logUpdatePlan(){readUpdatePlan();return db.auditEvent.create({data:{}})}\nfunction updatePlan(){checkUpdatePlan();logUpdatePlan();checkTrial();}\nfunction sendUpdatePlan(){return fetch('/api/payments/settleLedger',{method:'POST'})}\nfunction handleUpdatePlan(){updatePlan();sendUpdatePlan()}\napp.post('/api/subscriptions/updatePlan',handleUpdatePlan);\nfunction readPreviewInvoice(){return db.plan.findMany()}\nfunction checkPreviewInvoice(){return readPreviewInvoice()}\nfunction logPreviewInvoice(){readPreviewInvoice();return db.auditEvent.create({data:{}})}\nfunction previewInvoice(){checkPreviewInvoice();logPreviewInvoice();updatePlan();}\nfunction sendPreviewInvoice(){return fetch('/api/payments/issueReceipt',{method:'POST'})}\nfunction handlePreviewInvoice(){previewInvoice();sendPreviewInvoice()}\napp.post('/api/subscriptions/previewInvoice',handlePreviewInvoice);\nfunction readSyncBilling(){return db.plan.findMany()}\nfunction checkSyncBilling(){return readSyncBilling()}\nfunction logSyncBilling(){readSyncBilling();return db.auditEvent.create({data:{}})}\nfunction syncBilling(){checkSyncBilling();logSyncBilling();previewInvoice();}\nfunction sendSyncBilling(){return fetch('/api/payments/refundOrder',{method:'POST'})}\nfunction handleSyncBilling(){syncBilling();sendSyncBilling()}\napp.post('/api/subscriptions/syncBilling',handleSyncBilling);\nfunction readPauseAccount(){return db.plan.findMany()}\nfunction checkPauseAccount(){return readPauseAccount()}\nfunction logPauseAccount(){readPauseAccount();return db.auditEvent.create({data:{}})}\nfunction pauseAccount(){checkPauseAccount();logPauseAccount();syncBilling();}\nfunction sendPauseAccount(){return fetch('/api/payments/verifyMerchant',{method:'POST'})}\nfunction handlePauseAccount(){pauseAccount();sendPauseAccount()}\napp.post('/api/subscriptions/pauseAccount',handlePauseAccount);\nfunction readCancelPlan(){return db.plan.findMany()}\nfunction checkCancelPlan(){return readCancelPlan()}\nfunction logCancelPlan(){readCancelPlan();return db.auditEvent.create({data:{}})}\nfunction cancelPlan(){checkCancelPlan();logCancelPlan();pauseAccount();}\nfunction sendCancelPlan(){return fetch('/api/payments/recordTransfer',{method:'POST'})}\nfunction handleCancelPlan(){cancelPlan();sendCancelPlan()}\napp.post('/api/subscriptions/cancelPlan',handleCancelPlan);\nimport {connect} from \"amqplib\";\nconst broker=await connect(\"amqp://example.invalid\");\nconst receipts=await broker.createChannel();\nfunction saveReceipt(){logEnrollMember()}\nawait receipts.consume(\"receipts.ready\",saveReceipt);"
   },
   "documents": {
     "payments": "openapi: 3.1.0\ninfo:\n  title: Payments API\n  version: 1.0.0\npaths:\n  /api/payments/authorizeCard:\n    post:\n      operationId: authorizeCard\n      responses:\n        '200': {description: OK}\n  /api/payments/validateToken:\n    post:\n      operationId: validateToken\n      responses:\n        '200': {description: OK}\n  /api/payments/reserveFunds:\n    post:\n      operationId: reserveFunds\n      responses:\n        '200': {description: OK}\n  /api/payments/settleLedger:\n    post:\n      operationId: settleLedger\n      responses:\n        '200': {description: OK}\n  /api/payments/issueReceipt:\n    post:\n      operationId: issueReceipt\n      responses:\n        '200': {description: OK}\n  /api/payments/refundOrder:\n    post:\n      operationId: refundOrder\n      responses:\n        '200': {description: OK}\n  /api/payments/verifyMerchant:\n    post:\n      operationId: verifyMerchant\n      responses:\n        '200': {description: OK}\n  /api/payments/recordTransfer:\n    post:\n      operationId: recordTransfer\n      responses:\n        '200': {description: OK}\n  /api/payments/voidPayment:\n    post:\n      operationId: voidPayment\n      responses:\n        '200': {description: OK}",
     "checkout": "openapi: 3.1.0\ninfo:\n  title: Checkout API\n  version: 1.0.0\npaths:\n  /api/checkout/prepareCart:\n    post:\n      operationId: prepareCart\n      responses:\n        '200': {description: OK}\n  /api/checkout/applyCoupon:\n    post:\n      operationId: applyCoupon\n      responses:\n        '200': {description: OK}\n  /api/checkout/quoteShipping:\n    post:\n      operationId: quoteShipping\n      responses:\n        '200': {description: OK}\n  /api/checkout/confirmAddress:\n    post:\n      operationId: confirmAddress\n      responses:\n        '200': {description: OK}\n  /api/checkout/calculateTax:\n    post:\n      operationId: calculateTax\n      responses:\n        '200': {description: OK}\n  /api/checkout/holdStock:\n    post:\n      operationId: holdStock\n      responses:\n        '200': {description: OK}\n  /api/checkout/saveOrder:\n    post:\n      operationId: saveOrder\n      responses:\n        '200': {description: OK}\n  /api/checkout/notifyBuyer:\n    post:\n      operationId: notifyBuyer\n      responses:\n        '200': {description: OK}",
     "storefront": "openapi: 3.1.0\ninfo:\n  title: Storefront API\n  version: 1.0.0\npaths:\n  /api/storefront/browseCatalog:\n    post:\n      operationId: browseCatalog\n      responses:\n        '200': {description: OK}\n  /api/storefront/loadProduct:\n    post:\n      operationId: loadProduct\n      responses:\n        '200': {description: OK}\n  /api/storefront/checkInventory:\n    post:\n      operationId: checkInventory\n      responses:\n        '200': {description: OK}\n  /api/storefront/addToBasket:\n    post:\n      operationId: addToBasket\n      responses:\n        '200': {description: OK}\n  /api/storefront/startCheckout:\n    post:\n      operationId: startCheckout\n      responses:\n        '200': {description: OK}\n  /api/storefront/viewReceipt:\n    post:\n      operationId: viewReceipt\n      responses:\n        '200': {description: OK}\n  /api/storefront/trackDelivery:\n    post:\n      operationId: trackDelivery\n      responses:\n        '200': {description: OK}",
     "subscriptions": "openapi: 3.1.0\ninfo:\n  title: Subscriptions API\n  version: 1.0.0\npaths:\n  /api/subscriptions/enrollMember:\n    post:\n      operationId: enrollMember\n      responses:\n        '200': {description: OK}\n  /api/subscriptions/scheduleRenewal:\n    post:\n      operationId: scheduleRenewal\n      responses:\n        '200': {description: OK}\n  /api/subscriptions/checkTrial:\n    post:\n      operationId: checkTrial\n      responses:\n        '200': {description: OK}\n  /api/subscriptions/updatePlan:\n    post:\n      operationId: updatePlan\n      responses:\n        '200': {description: OK}\n  /api/subscriptions/previewInvoice:\n    post:\n      operationId: previewInvoice\n      responses:\n        '200': {description: OK}\n  /api/subscriptions/syncBilling:\n    post:\n      operationId: syncBilling\n      responses:\n        '200': {description: OK}\n  /api/subscriptions/pauseAccount:\n    post:\n      operationId: pauseAccount\n      responses:\n        '200': {description: OK}\n  /api/subscriptions/cancelPlan:\n    post:\n      operationId: cancelPlan\n      responses:\n        '200': {description: OK}"
+  },
+  "schemas": {
+    "payments": "model Payment {\n  id Int @id\n  events AuditEvent[]\n}\n\nmodel AuditEvent {\n  id Int @id @default(autoincrement())\n  ownerId Int?\n  owner Payment? @relation(fields: [ownerId], references: [id])\n  @@map(\"audit_events\")\n}",
+    "checkout": "model Order {\n  id Int @id\n  events AuditEvent[]\n}\n\nmodel AuditEvent {\n  id Int @id @default(autoincrement())\n  ownerId Int?\n  owner Order? @relation(fields: [ownerId], references: [id])\n  @@map(\"audit_events\")\n}",
+    "storefront": "model Product {\n  id Int @id\n  events AuditEvent[]\n}\n\nmodel AuditEvent {\n  id Int @id @default(autoincrement())\n  ownerId Int?\n  owner Product? @relation(fields: [ownerId], references: [id])\n  @@map(\"audit_events\")\n}",
+    "subscriptions": "model Plan {\n  id Int @id\n  events AuditEvent[]\n}\n\nmodel AuditEvent {\n  id Int @id @default(autoincrement())\n  ownerId Int?\n  owner Plan? @relation(fields: [ownerId], references: [id])\n  @@map(\"audit_events\")\n}"
   }
 }

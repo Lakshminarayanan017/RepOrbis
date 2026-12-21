@@ -42,6 +42,8 @@ export function publicAnalysis(
       throw Error();
     const base = {
       name,
+      repositoryId:
+        Number.isSafeInteger(repo.id) && repo.id > 0 ? repo.id : undefined,
       language: typeof repo.language === "string" ? repo.language : "Unknown",
       packageName: "",
       dependencies: [] as string[],
@@ -117,6 +119,7 @@ export function publicAnalysis(
             return res.code(503).send({ error: "retry_later" });
           results.push({
             name,
+            repositoryId: undefined,
             status:
               e instanceof Error &&
               (e.cause as { code?: string } | undefined)?.code === "EACCES"

@@ -1,3 +1,7 @@
+import { appendGraph } from "./language-facts.ts";
+import { typedGraph, csharp, type Parsed } from "./typed.ts";
+import { javaGraph, mergeJava } from "./java.ts";
+import { pythonGraph, mergePython } from "./python.ts";
 import type { FastifyInstance } from "fastify";
 import { createHash } from "node:crypto";
 import { Worker } from "node:worker_threads";
@@ -30,6 +34,7 @@ const languages = new Map(
     kt: "Kotlin",
     vue: "Vue",
     svelte: "Svelte",
+    prisma: "Prisma",
     sql: "SQL",
     css: "CSS",
     html: "HTML",
@@ -108,7 +113,10 @@ export function inventory(tree: any) {
       language,
       marker,
       readable:
-        size <= 65536 && ["JavaScript", "TypeScript"].includes(language),
+        size <= 65536 &&
+        ["JavaScript", "TypeScript", "Python", "Java", "Go", "C#"].includes(
+          language,
+        ),
     });
   }
   return { files, skipped, truncated: tree.truncated };
@@ -159,6 +167,35 @@ function verified(file: FileInfo, bytes: Buffer) {
   return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
 }
 export type CodeFacts = {
+  events?: {
+    skipped: number;
+    sites: {
+      broker: "Kafka" | "RabbitMQ";
+      direction: "publish" | "subscribe";
+      channel: string;
+      caller: number;
+      line: number;
+      target?: number;
+      runLine?: number;
+    }[];
+  };
+  schema?: {
+    gaps: number;
+    models: {
+      file: string;
+      line: number;
+      name: string;
+      table: string;
+      fields: {
+        name: string;
+        type: string;
+        arity: string;
+        line: number;
+        id: boolean;
+        relation: boolean;
+      }[];
+    }[];
+  };
   contracts: {
     specs: {
       file: string;
@@ -184,6 +221,7 @@ export type CodeFacts = {
   }[];
   requests: { caller: number; signature: string; line: number }[];
   nodes: {
+    role?: string;
     id: number;
     kind: string;
     name: string;
@@ -203,7 +241,13 @@ export type CodeFacts = {
     caller: number;
     line: number;
   }[];
-  packageExports: { path: string; key: string; format: string; id: number }[];
+  packageExports: {
+    path: string;
+    key: string;
+    format: string;
+    id: number;
+    signature?: string;
+  }[];
   scopes: Record<string, { resolved: number; unresolved: number }>;
   reasons: Record<
     string,
@@ -230,10 +274,15 @@ async function scanTree(
         ? 0
         : 1;
   const eligible = snapshot.files
-    .filter((f) => f.readable)
+    .filter(
+      (f) =>
+        ["JavaScript", "TypeScript", "Python", "Java", "Go", "C#"].includes(
+          f.language,
+        ) && f.size <= 131072,
+    )
     .sort((a, b) => rank(a.path) - rank(b.path));
   let budget = 4 * 1024 * 1024;
-  const selected = eligible.slice(0, 192).filter((f) => {
+  const selected = eligible.slice(0, 320).filter((f) => {
     if (f.size > budget) return false;
     budget -= f.size;
     return true;
@@ -246,7 +295,14 @@ async function scanTree(
     /(^|\/)(openapi|swagger)(?:[.-][\w.-]+)?\.(json|ya?ml)$/i.test(f.path),
   );
   const documents = specs.filter((f) => f.size <= 131072).slice(0, 8);
-  const queue = [...selected, ...documents, ...(lock ? [lock] : [])];
+  const schemas = snapshot.files.filter((f) => f.language === "Prisma");
+  const schemaFiles = schemas.filter((f) => f.size <= 131072).slice(0, 8);
+  const queue = [
+    ...selected,
+    ...documents,
+    ...schemaFiles,
+    ...(lock ? [lock] : []),
+  ];
   let cursor = 0,
     stop = false;
   async function lane() {
@@ -271,7 +327,7 @@ async function scanTree(
           file.size,
         );
         loaded.set(file.path, verified(file, bytes));
-        if (file.readable) cache.remember(repoId, file.sha, bytes);
+        cache.remember(repoId, file.sha, bytes);
       } catch (e) {
         if (signal.aborted || (e instanceof Error && e.message === "quota")) {
           stop = true;
@@ -285,11 +341,16 @@ async function scanTree(
   const files = selected
     .filter((f) => loaded.has(f.path))
     .map((f) => ({ path: f.path, text: loaded.get(f.path)! }));
+  const java = files.filter((f) => /\.java$/i.test(f.path));
+  const python = files.filter((f) => /\.py$/i.test(f.path));
   const facts = await runWorker<CodeFacts>(
     "code-map",
     {
-      files,
+      files: files.filter((f) => !/\.(py|java|go|cs)$/i.test(f.path)),
       paths: snapshot.files.map((f) => f.path),
+      schemas: schemaFiles
+        .filter((f) => loaded.has(f.path))
+        .map((f) => ({ path: f.path, text: loaded.get(f.path)! })),
       documents: documents
         .filter((f) => loaded.has(f.path))
         .map((f) => ({ path: f.path, text: loaded.get(f.path)! })),
@@ -297,8 +358,71 @@ async function scanTree(
     30000,
     384,
   );
+  let pythonUnavailable = false;
+  try {
+    await mergePython(
+      facts,
+      python,
+      snapshot.files.map((f) => f.path),
+    );
+  } catch {
+    pythonUnavailable = true;
+  }
+  let javaUnavailable = false;
+  try {
+    await mergeJava(
+      facts,
+      java,
+      snapshot.files.map((f) => f.path),
+    );
+  } catch {
+    javaUnavailable = true;
+  }
+  const typed = await Promise.all(
+    (["Go", "C#"] as const).map(async (language) => {
+      const group = files.filter((f) =>
+        language === "Go" ? /\.go$/i.test(f.path) : /\.cs$/i.test(f.path),
+      );
+      if (!group.length) return { count: 0 };
+      try {
+        return {
+          count: group.length,
+          units: await parseTyped(language, group),
+          group,
+        };
+      } catch {
+        return { count: group.length };
+      }
+    }),
+  );
+  for (const [i, result] of typed.entries())
+    if (result.units && result.group)
+      appendGraph(
+        facts,
+        typedGraph(
+          i === 0 ? "Go" : "C#",
+          result.group,
+          result.units,
+          10000 - facts.nodes.length,
+          22000 - facts.edges.length,
+        ),
+      );
+  const goUnavailable = !!typed[0].count && !typed[0].units,
+    csharpUnavailable = !!typed[1].count && !typed[1].units;
   return {
     ...facts,
+    goFiles: typed[0].count,
+    csharpFiles: typed[1].count,
+    goUnavailable,
+    csharpUnavailable,
+    javaUnavailable,
+    javaFiles: java.length,
+    pythonUnavailable,
+    pythonFiles: python.length,
+    schemaSkipped: schemas.length - schemaFiles.length,
+    schemaFailed: schemaFiles
+      .filter((f) => !loaded.has(f.path))
+      .map((f) => f.path),
     contractSkipped: specs.length - documents.length,
     contractFailed: documents
       .filter((f) => !loaded.has(f.path))
@@ -310,9 +434,22 @@ async function scanTree(
     lockUnavailable: !!lock && !loaded.has(lock.path),
     eligible: eligible.length,
     unscanned: eligible.length - selected.length,
-    failed: selected.filter((f) => !loaded.has(f.path)).map((f) => f.path),
+    failed: selected
+      .filter(
+        (f) =>
+          !loaded.has(f.path) ||
+          (pythonUnavailable && f.language === "Python") ||
+          (javaUnavailable && f.language === "Java") ||
+          (goUnavailable && f.language === "Go") ||
+          (csharpUnavailable && f.language === "C#"),
+      )
+      .map((f) => f.path),
     oversized: snapshot.files.filter(
-      (f) => !f.readable && ["TypeScript", "JavaScript"].includes(f.language),
+      (f) =>
+        f.size > 131072 &&
+        ["TypeScript", "JavaScript", "Python", "Java", "Go", "C#"].includes(
+          f.language,
+        ),
     ).length,
     skipped: snapshot.skipped,
     truncated: snapshot.truncated,
@@ -324,8 +461,16 @@ type Outline = {
   imports: { specifier: string; line: number }[];
   limited: boolean;
 };
+function parseTyped(
+  language: "Go" | "C#",
+  files: { path: string; text: string }[],
+) {
+  return language === "Go"
+    ? runWorker<Parsed[]>("go", { files }, 15000, 256)
+    : csharp(files);
+}
 function runWorker<T>(
-  task: "outline" | "code-map",
+  task: "outline" | "code-map" | "go",
   workerData: unknown,
   timeout = 8000,
   memory = 128,
@@ -442,6 +587,7 @@ export function registerDiscovery(
           name,
           sha,
           map,
+          repositoryId: repo.id,
           scan: {
             hit: !!prior,
             persistent: saved && cache.persistent,
@@ -462,6 +608,35 @@ export function registerDiscovery(
       )
         throw Error();
       const source = verified(file, Buffer.from(blob.content, "base64"));
+      if (["Python", "Java", "Go", "C#"].includes(file.language)) {
+        const parse = file.language === "Java" ? javaGraph : pythonGraph;
+        const group = [{ path, text: source }];
+        const facts =
+          file.language === "Go" || file.language === "C#"
+            ? typedGraph(
+                file.language,
+                group,
+                await parseTyped(file.language, group),
+              )
+            : await parse(
+                [{ path, text: source }],
+                snapshot.files.map((f) => f.path),
+                true,
+              );
+        if (facts.invalid.length) throw Error("parse");
+        const symbols = facts.nodes.filter((n) => n.kind !== "file");
+        return {
+          name,
+          sha,
+          path,
+          symbols: symbols.slice(0, 200),
+          imports: facts.imports.slice(0, 150),
+          limited:
+            !!facts.omitted ||
+            symbols.length > 200 ||
+            facts.imports.length > 150,
+        };
+      }
       const outline = await runWorker<Outline>("outline", {
         path,
         text: source,

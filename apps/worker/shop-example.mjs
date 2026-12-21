@@ -131,6 +131,29 @@ for (const [repo, names] of Object.entries(flows)) {
       ].join("\n");
   });
 }
+// A dedicated asynchronous path keeps the HTTP example independent.
+sources.checkout += `
+import {Kafka} from "kafkajs";
+const kafka=new Kafka({brokers:["example.invalid:9092"]});
+const producer=kafka.producer();
+async function publishOrder(){await producer.send({topic:"orders.created",messages:[{value:"example"}]})}
+async function publishReturns(){await producer.send({topic:"orders.returned",messages:[{value:"example"}]})}`;
+sources.payments += `
+import {Kafka} from "kafkajs";
+import amqp from "amqplib";
+const kafka=new Kafka({brokers:["example.invalid:9092"]});
+const orders=kafka.consumer({groupId:"billing"});
+const broker=await amqp.connect("amqp://example.invalid");
+const billing=await broker.createChannel();
+async function billOrder(){billing.sendToQueue("receipts.ready",Buffer.from("example"))}
+await orders.subscribe({topic:"orders.created"});
+await orders.run({eachMessage:billOrder});`;
+sources.subscriptions += `
+import {connect} from "amqplib";
+const broker=await connect("amqp://example.invalid");
+const receipts=await broker.createChannel();
+function saveReceipt(){logEnrollMember()}
+await receipts.consume("receipts.ready",saveReceipt);`;
 const results = Object.keys(sources).map((key, i) => ({
   name: "shop/" + key,
   sha: String(i + 1).repeat(40),
@@ -149,4 +172,25 @@ const edges = results.flatMap((r) =>
     ambiguous: false,
   })),
 );
-export { sources, results, edges, documents };
+const schemas = {};
+for (const [repo, model] of Object.entries({
+  payments: "Payment",
+  checkout: "Order",
+  storefront: "Product",
+  subscriptions: "Plan",
+})) {
+  schemas[repo] = [
+    "model " + model + " {",
+    "  id Int @id",
+    "  events AuditEvent[]",
+    "}",
+    "",
+    "model AuditEvent {",
+    "  id Int @id @default(autoincrement())",
+    "  ownerId Int?",
+    "  owner " + model + "? @relation(fields: [ownerId], references: [id])",
+    '  @@map("audit_events")',
+    "}",
+  ].join("\n");
+}
+export { sources, results, edges, documents, schemas };

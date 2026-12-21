@@ -52,3 +52,24 @@ test("layout is deterministic and keeps IDs local to their repository", () => {
       assert.ok(Number.isFinite(layout.points[i].x + layout.points[i].y));
     }
 });
+
+test("parameter routes match one nonempty segment and suppress overlaps", () => {
+  const app = (path) =>
+    map(
+      "import express from 'express'; const app=express(); app.get('" +
+        path +
+        "',()=>{});",
+    );
+  const request = map(
+    "fetch('/orders/42');fetch('/orders/');fetch('/orders/42/status');fetch('/orders/42',{method:'POST'})",
+  );
+  const p = app("/orders/:id");
+  const graph = build(request, p);
+  assert.equal(graph.http.length, 1);
+  assert.equal(graph.unmatchedRequests, 3);
+  for (const other of [app("/orders/42"), app("/orders/:orderId")]) {
+    const clash = build(request, p, other);
+    assert.equal(clash.http.length, 0);
+    assert.equal(clash.ambiguousRequests, 1);
+  }
+});

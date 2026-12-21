@@ -27,6 +27,20 @@ Start with the [system architecture](docs/mark-3/architecture.md) and [technical
 
 ## MARK_5 local implementation
 
+**MARK_5.19C through MARK_5.22** add [Go and C# tracing, breaking-change review, incremental public GitHub sync and evidence-grounded questions](docs/mark-5/pre-mark-6.md). In **Workspace**, choose **Breaking changes**, **Sync latest** or **Ask RepOrbis**. The [local example](http://127.0.0.1:4317/account#workspace-example) supports previews and questions. [Validation through 5.22](validation/mark-5/pre-mark-6.md) records 96 passing tests and 12 offline browser suites. Live GitHub access remains unverified.
+
+**MARK_5.19B** adds [Java and Spring HTTP tracing](docs/mark-5/java.md). With JDK 17 available, inspect a Java file in **Files** or follow a request through **Workspace → Services**. [JDK benchmark and browser checks](validation/mark-5/java.md)
+
+**MARK_5.19A** adds [Python source analysis and cross-language HTTP tracing](docs/mark-5/python.md). With Python 3.10 available, inspect a Python file under **Files**, select **HTTP routes** in **Code graph**, or trace calls through **Workspace → Services**. [Real source checks and browser evidence](validation/mark-5/python.md)
+
+**MARK_5.18** adds [Kafka and RabbitMQ message tracing](docs/mark-5/events.md). Choose **Workspace → Services → Events** or [open the local event example](http://127.0.0.1:4317/account#events-example). [Validation results](validation/mark-5/events.md)
+
+**MARK_5.17** adds [Prisma models and access sites](docs/mark-5/models.md). Open **Workspace → Services → Data models** or choose **Data models** in the [local shop example](http://127.0.0.1:4317/account#services-example). [Tracing accuracy, coverage and validation](validation/mark-5/models.md)
+
+**MARK_5.16 tracing accuracy** expands CommonJS resolution and adds a [public package benchmark](validation/mark-5/public-flow.md). On the held-out files, six of seven cross-package calls and two of three paths matched. Live repository ingestion remains unverified for this run.
+
+**MARK_5.16** adds [cross-repository request flows](docs/mark-5/flow.md). Choose **Workspace → Services → Request flows** or [trace the shop example](http://127.0.0.1:4317/account#flow-example). [Validation and reproduction](validation/mark-5/flow.md)
+
 **MARK_5.15** adds [API services and source evidence](docs/mark-5/services.md). Choose **Services** in the workspace or [open the four-repository example](http://127.0.0.1:4317/account#services-example). [Validation results and offline browser checks](validation/mark-5/services.md)
 
 **MARK_5.14** adds a [zoomable network overview and HTTP candidates](docs/mark-5/network.md). [Open the local network example](http://127.0.0.1:4317/account#network-example) or choose **Workspace** and **Network overview** after a scan. [Browser and benchmark results](validation/mark-5/network.md)

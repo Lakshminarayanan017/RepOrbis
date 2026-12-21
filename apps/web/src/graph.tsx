@@ -28,9 +28,11 @@ const short = (s: string, n = 21) =>
 const zero = { x: 0, y: 0 };
 export function RepoGraph({
   data,
+  update,
   close,
 }: {
   data: Review;
+  update: (next: Review) => void;
   close: () => void;
 }) {
   const modal = useRef<HTMLDialogElement>(null);
@@ -143,7 +145,7 @@ export function RepoGraph({
         </div>
         <button onClick={close}>Close ×</button>
       </div>
-      {view === "Workspace" && <Workspace review={data} />}
+      {view === "Workspace" && <Workspace review={data} update={update} />}
       {view === "Files" && (
         <Files key={repo.name} name={repo.name} sha={repo.sha} />
       )}
@@ -363,7 +365,12 @@ export function RepoGraph({
                             " · " +
                             n.dependencies.length +
                             " deps"
-                          : "Manifest unavailable"}
+                          : n.sha &&
+                              ["Python", "Java", "Go", "C#"].includes(
+                                n.language,
+                              )
+                            ? n.language + " · no npm manifest"
+                            : "Manifest unavailable"}
                       </text>
                     </g>
                   );

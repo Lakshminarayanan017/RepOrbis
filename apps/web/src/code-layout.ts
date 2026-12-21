@@ -11,6 +11,7 @@ export type Region = {
 // Use the first varying path component, so a common src/ wrapper doesn't
 // collapse a whole repository into one group. Root files stay separate.
 function partition(files: CodeMap["nodes"], order: number[]) {
+  const index = new Map(files.map((file, i) => [file.id, i]));
   const paths = files.map((f) => f.file.split("/").slice(0, -1));
   let depth = 0;
   while (
@@ -20,7 +21,7 @@ function partition(files: CodeMap["nodes"], order: number[]) {
     depth++;
   const folders = new Map<string, number[]>();
   for (const i of order) {
-    const name = paths[i].slice(0, depth + 1).join("/") + "/";
+    const name = paths[index.get(i)!].slice(0, depth + 1).join("/") + "/";
     if (!folders.has(name)) folders.set(name, []);
     folders.get(name)!.push(i);
   }
@@ -61,8 +62,13 @@ function partition(files: CodeMap["nodes"], order: number[]) {
 export function positions(map: CodeMap, folders = false) {
   const files = map.nodes.filter((n) => n.kind === "file");
   const byPath = new Map(files.map((f) => [f.file, f.id]));
-  const groups = files.map(() => [] as number[]);
-  const neighbors = files.map(() => new Set<number>());
+  // Language passes append their own files after earlier declarations.
+  const groups: number[][] = [];
+  const neighbors: Set<number>[] = [];
+  for (const file of files) {
+    groups[file.id] = [];
+    neighbors[file.id] = new Set();
+  }
   for (const n of map.nodes)
     if (n.kind !== "file") groups[byPath.get(n.file)!].push(n.id);
   for (const e of map.edges) {

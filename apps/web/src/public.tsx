@@ -5,9 +5,13 @@ import type { Review } from "./topology";
 export function PublicAnalysis({ selected }: { selected: string[] }) {
   const [opened, open] = useState(false);
   const [example, showExample] = useState(
-    ["#workspace-example", "#network-example", "#services-example"].includes(
-      location.hash,
-    ),
+    [
+      "#workspace-example",
+      "#network-example",
+      "#services-example",
+      "#flow-example",
+      "#events-example",
+    ].includes(location.hash),
   );
   const [urls, edit] = useState(""),
     [analysis, show] = useState<Review>(),
@@ -81,6 +85,8 @@ export function PublicAnalysis({ selected }: { selected: string[] }) {
                 "#workspace-example",
                 "#network-example",
                 "#services-example",
+                "#flow-example",
+                "#events-example",
               ].includes(location.hash)
             )
               history.replaceState(
@@ -93,7 +99,7 @@ export function PublicAnalysis({ selected }: { selected: string[] }) {
       )}
       {error && <p role="alert">{error}</p>}
       {analysis && opened && (
-        <RepoGraph data={analysis} close={() => open(false)} />
+        <RepoGraph update={show} data={analysis} close={() => open(false)} />
       )}
       {analysis && (
         <div aria-live="polite">

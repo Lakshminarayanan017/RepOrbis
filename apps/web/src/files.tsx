@@ -185,10 +185,10 @@ export function Files({ name, sha }: { name: string; sha: string }) {
                 </p>
               ))}
             <p>
-              Select a JavaScript or TypeScript file up to 64 KiB to read its
-              declarations and static imports. Project markers suggest package
-              roots and tooling from filenames. Each inspection uses anonymous
-              GitHub requests.
+              Select a Go, C#, Java, Python, JavaScript or TypeScript file up to
+              64 KiB to read its declarations and static imports. Project
+              markers suggest package roots and tooling from filenames. Each
+              inspection uses anonymous GitHub requests.
             </p>
           </>
         ) : (
@@ -200,7 +200,8 @@ export function Files({ name, sha }: { name: string; sha: string }) {
             </a>
             {!file.readable ? (
               <p>
-                Metadata only. Inspection supports JS and TS files up to 64 KiB.
+                Metadata only. Inspection supports Go, C#, Java, Python, JS and
+                TS files up to 64 KiB.
               </p>
             ) : !outline ? (
               <p>Verifying and parsing source…</p>

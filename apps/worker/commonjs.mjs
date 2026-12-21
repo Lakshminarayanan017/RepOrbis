@@ -163,8 +163,18 @@ export function commonJS(checker, sources, resolve, ids) {
       : ts.isIdentifier(node)
         ? checker.getSymbolAtLocation(node)
         : undefined;
-    if (symbol?.declarations?.length === 1)
-      return ids.get(symbol.declarations[0]);
+    // JS function objects can acquire extra TypeScript declarations from
+    // attached properties and JSDoc. Neither defines another callable value.
+    const values = symbol?.declarations?.filter(
+      (d) =>
+        !ts.isJSDocCallbackTag(d) &&
+        !(
+          ts.isIdentifier(d) &&
+          ts.isPropertyAccessExpression(d.parent) &&
+          d.parent.expression === d
+        ),
+    );
+    if (values?.length === 1) return ids.get(values[0]);
   }
   return {
     isRequire,
