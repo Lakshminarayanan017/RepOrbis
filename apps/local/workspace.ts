@@ -141,6 +141,7 @@ export function scan(selection: Selection[], links: string[] = []) {
               !!r.lfs,
               r.mount?.parent,
               r.mount?.path,
+              ...(r.mount?.ancestors ?? []),
               scopedRules(r.mount),
             ]
           : [r.id, r.cwd],

@@ -1,0 +1,93 @@
+{
+  "node": "v22.19.0",
+  "platform": "win32",
+  "checks": [
+    {
+      "name": "typecheck",
+      "exit": 0,
+      "elapsedMs": 79367
+    },
+    {
+      "name": "bundle",
+      "exit": 0,
+      "elapsedMs": 10306
+    },
+    {
+      "name": "tests",
+      "exit": 0,
+      "elapsedMs": 116576,
+      "tests": 125,
+      "pass": 125,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "name": "browser.mjs",
+      "exit": 0,
+      "elapsedMs": 14525
+    },
+    {
+      "name": "events-browser.mjs",
+      "exit": 0,
+      "elapsedMs": 12889
+    },
+    {
+      "name": "flow-browser.mjs",
+      "exit": 0,
+      "elapsedMs": 14606
+    },
+    {
+      "name": "graph-browser.mjs",
+      "exit": 0,
+      "elapsedMs": 11034
+    },
+    {
+      "name": "ingestion-browser.mjs",
+      "exit": 0,
+      "elapsedMs": 13312
+    },
+    {
+      "name": "java-browser.mjs",
+      "exit": 0,
+      "elapsedMs": 22123
+    },
+    {
+      "name": "models-browser.mjs",
+      "exit": 0,
+      "elapsedMs": 15185
+    },
+    {
+      "name": "network-browser.mjs",
+      "exit": 0,
+      "elapsedMs": 16479
+    },
+    {
+      "name": "python-browser.mjs",
+      "exit": 0,
+      "elapsedMs": 25898
+    },
+    {
+      "name": "revisions-browser.mjs",
+      "exit": 0,
+      "elapsedMs": 22703
+    },
+    {
+      "name": "services-browser.mjs",
+      "exit": 0,
+      "elapsedMs": 18085
+    },
+    {
+      "name": "typed-browser.mjs",
+      "exit": 0,
+      "elapsedMs": 40640
+    },
+    {
+      "name": "workspace-browser.mjs",
+      "exit": 0,
+      "elapsedMs": 5961
+    }
+  ],
+  "bundle": "6a8ce0a048861df7a6b64e48794bb108e764dae26360a3a1f53a10517ce0a642"
+}

@@ -7,7 +7,13 @@ import { createStore } from "../../packages/core/store.ts";
 import { report } from "../../packages/core/impact.ts";
 import { hash, type Snapshot } from "../worker/index.ts";
 
-type Grant = { tenant: string; actor: string; epoch: number; repos: string[] };
+type Grant = {
+  tenant: string;
+  actor: string;
+  epoch: number;
+  repos: string[];
+  restricted?: boolean;
+};
 type Resolve = (token: string) => Grant | undefined | null;
 const spec = parse(readFileSync("docs/mark-3/openapi.yaml", "utf8"));
 const ajv = new Ajv({ strict: false });
@@ -78,17 +84,20 @@ export function server(
       };
       const { workspace } = req.params;
       const rev = store.current(grant.tenant, workspace);
-      if (!rev) return missing();
+      if (!rev || !store.canRead(grant.tenant, workspace, rev, grant.repos))
+        return missing();
       const s = store.read(grant.tenant, workspace, rev);
       const job = store.job(grant.tenant, workspace);
       const stale =
         !!job && (job.state !== "done" || Number(job.expected) + 1 !== rev);
-      const allowed = (repo: string) => grant.repos.includes(repo);
+      const visible = new Set(grant.repos);
+      const allowed = (repo: string) => visible.has(repo);
       s.proof = s.proof.filter((e) => allowed(e.repository));
       s.entities = s.entities.filter((e) => allowed(e.repository));
       s.issues = s.issues.filter(allowed);
+      const evidence = new Set(s.proof.map((p) => p.id));
       s.edges = s.edges.filter((e) =>
-        e.evidence.every((id) => s.proof.some((p) => p.id === id)),
+        e.evidence.every((id) => evidence.has(id)),
       );
       const generation = hash([
         workspace,
@@ -129,7 +138,9 @@ export function server(
         }
         if (path.length === 4 && path[2] === "evidence") {
           const e = s.proof.find((p) => p.id === path[3]);
-          return e ? deliver(e) : missing();
+          return e
+            ? deliver(grant.restricted ? { ...e, excerpt: "[withheld]" } : e)
+            : missing();
         }
         // Local label extension keeps opaque identifiers out of display text.
         if (path.length === 3 && path[2] === "labels")

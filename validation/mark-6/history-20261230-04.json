@@ -1,0 +1,81 @@
+{
+  "node": "v22.19.0",
+  "history": [
+    {
+      "revision": "60c4bfac1850f9944bf4f4e3d8ea273821f8c646",
+      "listed": 179,
+      "skipped": {
+        "excluded": 0,
+        "unsafe": 0,
+        "limit": 0
+      },
+      "roots": 5,
+      "members": 4,
+      "manifestGaps": 0,
+      "cleanAndReopenEqual": true,
+      "inventoryDigest": "004795971a6086a34518454c8edbc14fc04bceb99ed9db036e9ee0c7e233a5f5"
+    },
+    {
+      "revision": "08cf689f13d147716be1819dbf0e901d06a91b1e",
+      "listed": 292,
+      "skipped": {
+        "excluded": 0,
+        "unsafe": 0,
+        "limit": 0
+      },
+      "roots": 5,
+      "members": 4,
+      "manifestGaps": 0,
+      "changes": {
+        "added": 113,
+        "changed": 24,
+        "removed": 0
+      },
+      "cleanAndReopenEqual": true,
+      "inventoryDigest": "1b9088cde85a925e2c14a24f88f0cf7372d9420016116739cd991d730ba26a5e"
+    },
+    {
+      "revision": "750bb92e81ddc02c4150b1c0517e4dd1bb0a081c",
+      "listed": 358,
+      "skipped": {
+        "excluded": 0,
+        "unsafe": 0,
+        "limit": 0
+      },
+      "roots": 5,
+      "members": 4,
+      "manifestGaps": 0,
+      "changes": {
+        "added": 66,
+        "changed": 13,
+        "removed": 0
+      },
+      "cleanAndReopenEqual": true,
+      "inventoryDigest": "29628d4f0a6936f98cb54bc57e4e90b18c8246675ebe13c46454efdbd293d83a"
+    }
+  ],
+  "synthetic": [
+    {
+      "count": 5001,
+      "calls": 3,
+      "listed": 5001,
+      "overLimit": 0,
+      "elapsedMs": 42
+    },
+    {
+      "count": 25000,
+      "calls": 3,
+      "listed": 25000,
+      "overLimit": 0,
+      "elapsedMs": 161
+    },
+    {
+      "count": 27000,
+      "calls": 3,
+      "listed": 25000,
+      "overLimit": 2000,
+      "elapsedMs": 171
+    }
+  ],
+  "elapsedMs": 6269
+}

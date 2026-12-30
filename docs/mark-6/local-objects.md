@@ -15,7 +15,7 @@ npm.cmd run --silent scan -- shop=../shop billing=../shop/modules/billing --modu
 
 The three fields identify the child alias, parent alias and exact repository-relative path. Select both repositories. Pin only the parent. RepOrbis resolves the parent commit, checks for a Git entry of mode 160000 at that path and uses its recorded child commit. A standalone local clone also works if it contains that commit. For an initialized submodule with a Git directory pointer, the worktree must match the selected path and its administrative directory must resolve inside the parent's `.git/modules`.
 
-The commands never initialize a submodule or use a URL from `.gitmodules`. Only one level of mappings is supported. An explicit mount records provenance. Package linkage still requires the [existing impact checks](../mark-5/local-repositories.md). Parent exclusions apply to mapped child paths alongside ordinary repository exclusions.
+The commands never initialize a submodule or use a URL from `.gitmodules`. The [30 December update](verification.md) extends the original single-level implementation to explicitly mapped nested modules. An explicit mount records provenance. Package linkage still requires the [existing impact checks](../mark-5/local-repositories.md). Parent exclusions apply to mapped child paths alongside ordinary repository exclusions.
 
 Inventory publishes per repository. A failed child can leave a successful parent result. Inspect the process exit status and each alias. Repeat all options and aliases with `--resume`, omitting explicit pins. A saved child revision that differs from the parent gitlink is rejected. Run a fresh inventory if a child was never saved or the mapping has changed.
 

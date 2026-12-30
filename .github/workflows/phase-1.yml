@@ -1,0 +1,47 @@
+name: Phase 1 public verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.19.0"
+      - name: Prepare locked dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          mkdir -p "$RUNNER_TEMP/results"
+          git rev-parse HEAD > "$RUNNER_TEMP/results/revision.txt"
+      - name: Public GitHub and GitLab replay
+        run: node --import tsx research/mark-6/live.mjs "$RUNNER_TEMP/results/live.json"
+      - name: Synthetic permissions and worker recovery
+        if: always() && !cancelled()
+        run: node research/mark-6/controls.mjs "$RUNNER_TEMP/results/controls.json"
+      - name: Verify isolated worker and effective controls
+        if: always() && !cancelled()
+        run: |
+          docker pull node:22.19.0-bookworm
+          export REPORBIS_INVENTORY_IMAGE="$(docker image inspect --format '{{.Id}}' node:22.19.0-bookworm)"
+          echo "$REPORBIS_INVENTORY_IMAGE" > "$RUNNER_TEMP/results/image.txt"
+          node --import tsx research/mark-6/isolation.mjs "$RUNNER_TEMP/results/isolation.json"
+      - name: Compare public repository history with Git
+        if: always() && !cancelled()
+        run: |
+          git clone --no-checkout --depth=2 --no-tags https://github.com/microsoft/TypeScript.git "$RUNNER_TEMP/upstream"
+          node --import tsx research/mark-6/history-parity.mjs "$RUNNER_TEMP/results/history.json" "$RUNNER_TEMP/upstream"
+      - name: Save measurements even when a check fails
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phase-1-verification
+          path: ${{ runner.temp }}/results/
+          if-no-files-found: error
+          retention-days: 7

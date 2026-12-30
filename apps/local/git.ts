@@ -12,8 +12,13 @@ export type Selection = {
   root: string;
   pin?: string;
   lfs?: boolean;
-  ownerRoot?: string;
-  mount?: { parent: string; path: string; parentCommit: string };
+  owner?: Selection;
+  mount?: {
+    parent: string;
+    path: string;
+    parentCommit: string;
+    ancestors?: string[];
+  };
 };
 export type Inventory = {
   id: string;
@@ -60,30 +65,31 @@ Object.assign(env, {
 export function scopedRules(mount?: Selection["mount"]) {
   const rules = readExclusions();
   if (!mount) return rules;
-  if (excluded(mount.path, rules)) throw Error("Submodule excluded by policy");
-  return [
-    ...new Set([
-      ...rules,
-      ...rules
-        .filter((r) => r.startsWith(mount.path + "/"))
-        .map((r) => r.slice(mount.path.length + 1)),
-    ]),
-  ].sort();
+  const scoped = new Set(rules);
+  let prefix = mount.path;
+  for (const path of [undefined, ...(mount.ancestors ?? [])]) {
+    if (path) prefix = path + "/" + prefix;
+    if (excluded(prefix, rules)) throw Error("Submodule excluded by policy");
+    for (const rule of rules)
+      if (rule.startsWith(prefix + "/"))
+        scoped.add(rule.slice(prefix.length + 1));
+  }
+  return [...scoped].sort();
 }
 function gitDirectory(
   cwd: string,
-  ownerRoot?: string,
+  owner?: Selection,
   mount?: Selection["mount"],
-) {
+): string {
   const marker = join(cwd, ".git");
   const st = lstatSync(marker);
   if (st.isDirectory() && !st.isSymbolicLink()) return marker;
   if (
     !mount ||
-    !ownerRoot ||
+    !owner ||
     !st.isFile() ||
     st.size > 4096 ||
-    relative(ownerRoot, cwd).split(sep).join("/") !== mount.path
+    relative(realpathSync(owner.root), cwd).split(sep).join("/") !== mount.path
   )
     throw Error("Select a normal Git repository root");
   const target = /^gitdir: ([^\r\n\x00]+)\r?\n?$/.exec(
@@ -91,7 +97,10 @@ function gitDirectory(
   )?.[1];
   if (!target) throw Error("Missing module Git directory");
   const directory = resolve(cwd, target);
-  const parent = join(ownerRoot, ".git", "modules");
+  const parent = join(
+    gitDirectory(realpathSync(owner.root), owner.owner, owner.mount),
+    "modules",
+  );
   const inside = relative(parent, directory);
   if (
     !inside ||
@@ -103,11 +112,11 @@ function gitDirectory(
     throw Error("Module Git directory outside parent");
   return directory;
 }
-export function pin({ id, root, pin, lfs, mount, ownerRoot }: Selection) {
+export function pin({ id, root, pin, lfs, mount, owner }: Selection) {
   if (!/^[a-z][a-z0-9_-]{0,39}$/.test(id))
     throw Error("Use a lowercase repository alias");
   const cwd = realpathSync(root);
-  const gitDir = gitDirectory(cwd, ownerRoot, mount);
+  const gitDir = gitDirectory(cwd, owner, mount);
   const git = (args: string[], input?: string) =>
     execFileSync(
       "git",

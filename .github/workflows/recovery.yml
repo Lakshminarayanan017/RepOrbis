@@ -1,0 +1,39 @@
+name: RepOrbis cross-runner recovery
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  HANDOFF_RUN: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+jobs:
+  claim:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      packet: ${{ steps.checkpoint.outputs.packet }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.19.0"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - id: checkpoint
+        run: node --import tsx research/mark-6/handoff.mjs claim
+  resume:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    needs: claim
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.19.0"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - id: checkpoint
+        env:
+          HANDOFF_PACKET: ${{ needs.claim.outputs.packet }}
+        run: node --import tsx research/mark-6/handoff.mjs resume

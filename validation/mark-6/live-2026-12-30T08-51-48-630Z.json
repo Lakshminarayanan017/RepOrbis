@@ -1,0 +1,19 @@
+{
+  "node": "v22.19.0",
+  "results": [
+    {
+      "provider": "github.com",
+      "project": "expressjs/express",
+      "status": "unverified",
+      "stage": "initial lookup",
+      "reason": "ENOTFOUND"
+    },
+    {
+      "provider": "gitlab.com",
+      "project": "gitlab-org/cli",
+      "status": "unverified",
+      "stage": "default branch inventory",
+      "reason": "ENOTFOUND"
+    }
+  ]
+}

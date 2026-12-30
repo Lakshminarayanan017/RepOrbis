@@ -2,9 +2,11 @@
 
 22 December 2026 · [Inventory guide](phase-1.md) · [Phase 1 decision](../../validation/mark-6/phase-1-review.md)
 
+See the [30 December update](verification.md) for opt-in GitLab LFS manifests and hosted verification.
+
 ## Public GitLab.com inventory
 
-From the project root with project dependencies installed, run the following command against a public project. This example uses a public GitLab project. Live verification is pending.
+From the project root with project dependencies installed, run the following command against a public project. This example uses a public GitLab project. The [GitLab CLI inventory and replay](../../validation/mark-6/live-2026-12-30T08-53-07-855Z.json) passed on 30 December.
 
 ```powershell
 npm.cmd run --silent inventory:gitlab -- https://gitlab.com/gitlab-org/cli --files
@@ -32,7 +34,7 @@ Classic lowercase `.sln` files support relative C#, F# and Visual Basic project 
 
 ## Optional container inventory
 
-**Runtime verification is pending. Use only approved non-sensitive test repositories.** The ordinary inventory command still uses a local worker. The isolated command is a separate one-shot operation and never falls back to the ordinary command.
+The [Docker Desktop check](../../validation/mark-6/isolation-2026-12-30T08-47-59-193Z.json) passed on 30 December. Use only approved non-sensitive test repositories. The ordinary inventory command still uses a local worker. The isolated command is a separate one-shot operation and never falls back to the ordinary command.
 
 Use a local Docker engine with Linux containers, cgroup v2 and a locally installed, approved Linux image containing Node 22.19 or compatible, Git and GNU timeout at `/usr/bin/timeout`. The runtime user must be able to read the selected Git metadata. Supply the full immutable local image ID in `REPORBIS_INVENTORY_IMAGE`. No image is downloaded. Run the [control probe](../../research/mark-6/isolation.mjs) first with the RepOrbis checkout and required history available.
 

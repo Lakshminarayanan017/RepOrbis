@@ -1,0 +1,21 @@
+{
+  "node": "v22.19.0",
+  "platform": "win32",
+  "status": "passed",
+  "image": "sha256:afff6d8c97964a438d2e6a9c96509367e45d8bf93f790ad561a1eaea926303d9",
+  "stage": "complete",
+  "controls": {
+    "uid": 65534,
+    "interfaces": [
+      "lo"
+    ],
+    "readOnly": true,
+    "noPrivileges": true,
+    "noCapabilities": true,
+    "memory": "805306368",
+    "swap": "0",
+    "pids": "64",
+    "cpu": "100000 100000"
+  },
+  "listed": 292
+}

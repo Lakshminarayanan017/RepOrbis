@@ -1,0 +1,31 @@
+{
+  "node": "v22.19.0",
+  "platform": "win32",
+  "checks": [
+    {
+      "revision": "08cf689f13d147716be1819dbf0e901d06a91b1e",
+      "listed": 292,
+      "excluded": 0,
+      "unsupported": 0,
+      "elapsedMs": 689,
+      "reopenAndRebuildMatch": true,
+      "manifestGaps": 0,
+      "skippedManifests": 0
+    },
+    {
+      "revision": "750bb92e81ddc02c4150b1c0517e4dd1bb0a081c",
+      "listed": 358,
+      "excluded": 0,
+      "unsupported": 0,
+      "elapsedMs": 683,
+      "changes": {
+        "added": 66,
+        "changed": 13,
+        "removed": 0
+      },
+      "reopenAndRebuildMatch": true,
+      "manifestGaps": 0,
+      "skippedManifests": 0
+    }
+  ]
+}

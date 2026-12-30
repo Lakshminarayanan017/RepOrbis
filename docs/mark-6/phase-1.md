@@ -1,8 +1,10 @@
 # MARK_6A · Phase 1 repository ingestion
 
-This stage extends the [MARK_5 local release](../mark-5/pre-mark-6.md). It covers discovery and snapshot reliability. [Evidence and remaining gates](../../validation/mark-6/phase-1-review.md) determine whether Phase 1 can close. MARK_6B covers subsequent intelligence work.
+This stage extends the [MARK_5 local release](../mark-5/pre-mark-6.md). It covers discovery and snapshot reliability. [Evidence and remaining gates](../../validation/mark-6/review-20261230.md) determine whether Phase 1 can close. MARK_6B covers subsequent intelligence work.
 
 See [provider and worker controls](providers.md) for GitLab, Gradle and .NET membership, GitHub cache eviction and optional container execution.
+
+The [30 December update](verification.md) adds nested mappings, GitLab LFS manifest verification and a hosted test workflow.
 
 ## Local repositories
 
@@ -46,5 +48,5 @@ Framework indicators include selected JS dependencies, Python requirement names,
 
 Set an optional environment variable before starting the server or running a local command. For example, in PowerShell use `$env:REPORBIS_EXCLUDE = '["internal/fixtures","tools/generated"]'`. Clear it with `Remove-Item Env:REPORBIS_EXCLUDE` when finished. These are case-sensitive repository-relative paths. A directory excludes itself and descendants. Up to 64 literal paths are accepted. Invalid rules fail startup or the scan. Built-in exclusions still apply. Exclusion policies partition caches. Old entries remain subject to their existing retention periods.
 
-Symbolic links are skipped. Submodules are counted and skipped by default. See [local submodule and LFS options](local-objects.md) for explicit mappings, object verification and the updated cache keys. Standard Git LFS pointers are identified without fetching objects. The local inventory checks up to 4,096 small candidate files and reports remaining candidates. The public graph withholds selected source pointers and shows a coverage warning. Neither receipts nor process limits guarantee isolation against hostile input. Approved private access and operating-system containment remain open.
+Symbolic links are skipped. Submodules are counted and skipped by default. See [local submodule and LFS options](local-objects.md) for explicit mappings, object verification and the updated cache keys. Standard Git LFS pointers are identified without fetching objects. The local inventory checks up to 4,096 small candidate files and reports remaining candidates. The public graph withholds selected source pointers and shows a coverage warning. Neither receipts nor process limits guarantee isolation against hostile input. The optional Docker Desktop control probe passed for the pinned fixture. Private access and broader hostile-input testing remain open.
 

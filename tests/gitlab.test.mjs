@@ -112,3 +112,84 @@ test("GitLab stops at the page budget, rejects URL redirects and respects cancel
   assert.equal(result.truncated, true);
   assert.equal(result.files.length, 50);
 });
+
+test("remote GitLab LFS manifests require opt-in, a matching digest and final project authorization", async () => {
+  const content = '{"name":"catalog"}';
+  for (const mode of [
+    "pointer",
+    "success",
+    "corrupt",
+    "quota",
+    "over",
+    "revoked",
+  ]) {
+    const size = mode === "over" ? 65537 : content.length;
+    const pointer =
+      "version https://git-lfs.github.com/spec/v1\noid sha256:" +
+      createHash("sha256").update(content).digest("hex") +
+      "\nsize " +
+      size +
+      "\n";
+    const blob = createHash("sha1")
+      .update("blob " + pointer.length + "\0" + pointer)
+      .digest("hex");
+    let downloads = 0,
+      lookups = 0;
+    const send = async (input, init) => {
+      assert.equal(init.credentials, "omit");
+      assert.equal(init.redirect, "error");
+      const path = input.slice(base.length);
+      if (path === "org%2Fteam%2Fdemo")
+        return Response.json({
+          id: 5,
+          visibility:
+            ++lookups > 1 && mode === "revoked" ? "private" : "public",
+          path_with_namespace: "org/team/demo",
+        });
+      if (path === "5/repository/commits/" + pin)
+        return Response.json({ id: pin });
+      if (path.startsWith("5/repository/tree?"))
+        return Response.json([{ ...entry("app/package.json"), id: blob }]);
+      if (path === "5/repository/blobs/" + blob + "/raw")
+        return new Response(pointer);
+      assert.equal(
+        path,
+        "5/repository/files/app%2Fpackage.json/raw?lfs=true&ref=" + pin,
+      );
+      downloads++;
+      if (mode === "quota") return new Response(null, { status: 429 });
+      return new Response(
+        mode === "corrupt" ? "x".repeat(content.length) : content,
+      );
+    };
+    const pending = gitlabInventory(
+      url,
+      pin,
+      send,
+      undefined,
+      mode !== "pointer",
+    );
+    if (["corrupt", "quota", "revoked"].includes(mode))
+      await assert.rejects(
+        pending,
+        /LFS manifest mismatch|quota|Public project/,
+      );
+    else {
+      const report = await pending;
+      assert.equal(
+        report.lfs[0].status,
+        mode === "over"
+          ? "over-budget"
+          : mode === "pointer"
+            ? "pointer"
+            : "verified",
+      );
+      assert.equal(
+        report.layout.roots[0].name,
+        mode === "success" ? "catalog" : undefined,
+      );
+      assert.equal(report.layout.gaps.length, mode === "success" ? 0 : 1);
+    }
+    assert.equal(downloads, ["pointer", "over"].includes(mode) ? 0 : 1);
+  }
+});

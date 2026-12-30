@@ -240,3 +240,131 @@ test("initialized module gitfiles stay within the parent administrative director
   );
   assert.throws(() => pin(selection), /outside parent/);
 });
+
+test("nested modules preserve exact commits, parent exclusions and resume through workers", (t) => {
+  const { repo, run } = fixture(t);
+  const root = repo("root"),
+    child = repo("child"),
+    leaf = repo("leaf");
+  function link(repo, path, sha) {
+    repo.git(
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "160000," + sha + "," + path,
+    );
+    repo.git("commit", "-qm", "link");
+    return repo.git("rev-parse", "HEAD");
+  }
+  leaf.write("private.ts", "export const token=0");
+  leaf.write("value.ts", "export const value=1");
+  const first = leaf.commit();
+  const middle = link(child, "lib/leaf", first);
+  const top = link(root, "modules/child", middle);
+  leaf.write("other.ts", "export const changed=1");
+  link(child, "lib/leaf", leaf.commit());
+  const args = [
+    "leaf=" + leaf.cwd,
+    "child=" + child.cwd,
+    "root=" + root.cwd,
+    "--module=leaf:child:lib/leaf",
+    "--module=child:root:modules/child",
+  ];
+  assert.deepEqual(
+    selections(args).ordered.map((x) => x.id),
+    ["root", "child", "leaf"],
+  );
+  const parent = bindModule(
+    child.selection,
+    { parent: "root", path: "modules/child" },
+    { ...root.selection, pin: top },
+  );
+  const binding = { parent: "child", path: "lib/leaf" };
+  const previous = process.env.REPORBIS_EXCLUDE;
+  try {
+    process.env.REPORBIS_EXCLUDE = '["modules/child/lib/leaf/private.ts"]';
+    const q = new SnapshotQueue(":memory:");
+    try {
+      assert.deepEqual(
+        q
+          .run(bindModule(leaf.selection, binding, parent))
+          .report.files.map((x) => x.path),
+        ["value.ts"],
+      );
+    } finally {
+      q.close();
+    }
+    process.env.REPORBIS_EXCLUDE = '["modules/child/lib"]';
+    assert.throws(
+      () => bindModule(leaf.selection, binding, parent),
+      /excluded/,
+    );
+  } finally {
+    if (previous === undefined) delete process.env.REPORBIS_EXCLUDE;
+    else process.env.REPORBIS_EXCLUDE = previous;
+  }
+  for (const flags of [[], ["--resume"]]) {
+    const list = run("inventory", ...args, ...flags)
+      .trim()
+      .split(/\r?\n/)
+      .map(JSON.parse);
+    assert.deepEqual(
+      list.map((x) => x.commit),
+      [top, middle, first],
+    );
+    assert.deepEqual(list[2].mount.ancestors, ["modules/child"]);
+    assert.equal(list[2].count, 2);
+    assert.ok(!JSON.stringify(list).includes(leaf.cwd));
+  }
+  assert.ok(run("scan", ...args).includes(first));
+  const childTree = join(root.cwd, "modules", "child");
+  const leafTree = join(childTree, "lib", "leaf");
+  const childAdmin = join(root.cwd, ".git", "modules", "child");
+  const leafAdmin = join(childAdmin, "modules", "leaf");
+  mkdirSync(leafTree, { recursive: true });
+  cpSync(join(child.cwd, ".git"), childAdmin, { recursive: true });
+  cpSync(join(leaf.cwd, ".git"), leafAdmin, { recursive: true });
+  writeFileSync(join(childTree, ".git"), "gitdir: " + childAdmin + "\n");
+  writeFileSync(join(leafTree, ".git"), "gitdir: " + leafAdmin + "\n");
+  const initialized = bindModule(
+    { ...child.selection, root: childTree },
+    { parent: "root", path: "modules/child" },
+    { ...root.selection, pin: top },
+  );
+  const nested = bindModule(
+    { ...leaf.selection, root: leafTree },
+    binding,
+    initialized,
+  );
+  assert.equal(pin(nested).commit, first);
+  writeFileSync(join(leafTree, ".git"), "gitdir: " + childAdmin + "\n");
+  assert.throws(() => pin(nested), /outside parent/);
+});
+test("nested mappings reject duplicate locations, long cycles and unbounded depth", () => {
+  const roots = ["a=a", "b=b", "c=c"];
+  assert.throws(
+    () => selections([...roots, "--module=a:b:s", "--module=c:b:s"]),
+    /Duplicate/,
+  );
+  assert.throws(
+    () =>
+      selections([
+        ...roots,
+        "--module=a:b:x",
+        "--module=b:c:y",
+        "--module=c:a:z",
+      ]),
+    /Cyclic/,
+  );
+  assert.throws(
+    () =>
+      selections([
+        "x0=root",
+        ...Array.from({ length: 13 }, (_, i) => [
+          "x" + (i + 1) + "=dir",
+          "--module=x" + (i + 1) + ":x" + i + ":lib",
+        ]).flat(),
+      ]),
+    /depth/,
+  );
+});

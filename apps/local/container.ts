@@ -16,6 +16,10 @@ export function bundleWorker(outfile: string) {
     outfile,
   });
 }
+export const localDockerHost =
+  process.platform === "win32"
+    ? "--host=npipe:////./pipe/docker_engine"
+    : "--host=unix:///var/run/docker.sock";
 export function containerArgs(root: string, worker: string, image: string) {
   if (!/^sha256:[a-f0-9]{64}$/.test(image))
     throw Error("Set REPORBIS_INVENTORY_IMAGE to an approved local image ID");
@@ -33,9 +37,7 @@ export function containerArgs(root: string, worker: string, image: string) {
     );
   };
   return [
-    process.platform === "win32"
-      ? "--host=npipe:////./pipe/docker_engine"
-      : "--host=unix:///var/run/docker.sock",
+    localDockerHost,
     "run",
     "--rm",
     "--pull=never",

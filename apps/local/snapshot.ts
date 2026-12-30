@@ -199,11 +199,16 @@ export class SnapshotQueue {
     const token = randomUUID();
     const base = pin({
       ...selection,
-      pin: options.resume ? undefined : selection.pin,
+      pin: options.resume && !selection.mount ? undefined : selection.pin,
     });
     const scope =
       selection.lfs || selection.mount
-        ? [!!selection.lfs, selection.mount?.parent, selection.mount?.path]
+        ? [
+            !!selection.lfs,
+            selection.mount?.parent,
+            selection.mount?.path,
+            ...(selection.mount?.ancestors ?? []),
+          ]
         : [];
     const key = digest(
       JSON.stringify([

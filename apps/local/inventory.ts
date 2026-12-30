@@ -1,5 +1,5 @@
 import { once } from "node:events";
-import { selections } from "./selection.ts";
+import { selections, mounted } from "./selection.ts";
 import { supervise } from "./supervisor.ts";
 import { fileURLToPath } from "node:url";
 import { mkdirSync } from "node:fs";
@@ -40,7 +40,10 @@ for (const root of ordered) {
       worker,
       JSON.stringify({ database, root, binding, parent, options }),
     );
-    published.set(root.id, { ...root, pin: commit });
+    published.set(root.id, {
+      ...(binding ? mounted(root, binding, parent!) : root),
+      pin: commit,
+    });
     if (!process.stdout.write(body)) await once(process.stdout, "drain");
   } catch (error) {
     console.error(

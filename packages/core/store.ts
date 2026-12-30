@@ -239,7 +239,20 @@ export function createStore(
       throw Error("Snapshot receipt mismatch");
     return snapshot;
   }
+  const membership = db.prepare(
+    "SELECT 1 FROM member WHERE tenant=? AND workspace=? AND revision=? AND repository=? LIMIT 1",
+  );
   return {
+    canRead(
+      tenant: string,
+      workspace: string,
+      revision: number,
+      repositories: string[],
+    ) {
+      return repositories.some(
+        (repo) => !!membership.get(tenant, workspace, revision, repo),
+      );
+    },
     current,
     publish,
     read,

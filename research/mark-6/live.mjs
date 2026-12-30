@@ -4,13 +4,20 @@ import { writeFileSync } from "node:fs";
 import { publicAnalysis } from "../../apps/api/public.ts";
 import { gitlabInventory } from "../../apps/api/gitlab.ts";
 import { bounded } from "../../apps/api/discovery.ts";
-const output = process.argv[2];
+const output =
+  process.argv[2] === "--desktop"
+    ? "validation/mark-6/live-" +
+      new Date().toISOString().replace(/[:.]/g, "-") +
+      ".json"
+    : process.argv[2];
 if (!output || process.env.REPORBIS_EXCLUDE)
   throw Error("Use a fresh path and default exclusions");
 const origin = "http://127.0.0.1:4317";
 const results = [];
 async function probe(provider, project, run) {
+  console.log("Checking", provider, project);
   let transport;
+  let stage = "initial lookup";
   async function send(url, options) {
     try {
       const response = await fetch(url, {
@@ -26,13 +33,17 @@ async function probe(provider, project, run) {
     }
   }
   try {
-    const evidence = await run(send);
+    const evidence = await run(send, (label) => {
+      stage = label;
+      transport = undefined;
+    });
     results.push({ provider, project, status: "passed", ...evidence });
   } catch (e) {
     results.push({
       provider,
       project,
       status: "unverified",
+      stage,
       reason:
         transport ??
         (e.code === "ERR_ASSERTION" ? "evidence mismatch" : e.name),
@@ -40,7 +51,7 @@ async function probe(provider, project, run) {
     process.exitCode = 1;
   }
 }
-await probe("github.com", "expressjs/express", async (send) => {
+await probe("github.com", "expressjs/express", async (send, step) => {
   const app = Fastify();
   try {
     publicAnalysis(app, origin, send);
@@ -57,6 +68,7 @@ await probe("github.com", "expressjs/express", async (send) => {
     }
     const head = (await post("public-analysis", { urls: [url] })).results[0];
     assert.match(head.sha, /^[a-f0-9]{40}$/);
+    step("parent lookup");
     const metadata = await send(
       "https://api.github.com/repos/expressjs/express/git/commits/" + head.sha,
       { redirect: "error", signal: AbortSignal.timeout(15000) },
@@ -68,11 +80,13 @@ await probe("github.com", "expressjs/express", async (send) => {
     assert.notEqual(parent, head.sha);
     const measurements = [];
     for (const sha of [parent, head.sha]) {
+      step("inventory " + sha);
       const listing = await post("discovery", { url, sha });
       assert.equal(listing.sha, sha);
       assert.ok(
         listing.files.length && !listing.truncated && !listing.skipped.limit,
       );
+      step("graph " + sha);
       const scan = await post("discovery", { url, sha, graph: true });
       assert.equal(scan.repositoryId, head.repositoryId);
       assert.ok(scan.map.nodes.length);
@@ -84,7 +98,9 @@ await probe("github.com", "expressjs/express", async (send) => {
         reused: scan.scan.reused,
       });
     }
+    step("graph replay");
     const replay = await post("discovery", { url, sha: head.sha, graph: true });
+    step("clean graph comparison");
     const clean = await post("discovery", {
       url,
       sha: head.sha,
@@ -97,10 +113,12 @@ await probe("github.com", "expressjs/express", async (send) => {
     await app.close();
   }
 });
-await probe("gitlab.com", "gitlab-org/cli", async (send) => {
+await probe("gitlab.com", "gitlab-org/cli", async (send, step) => {
   const url = "https://gitlab.com/gitlab-org/cli";
+  step("default branch inventory");
   const head = await gitlabInventory(url, undefined, send);
   assert.ok(head.files.length && !head.truncated);
+  step("pinned replay");
   const replay = await gitlabInventory(url, head.commit, send);
   assert.deepEqual(replay, head);
   return { commit: head.commit, files: head.files.length, replayParity: true };
@@ -110,4 +128,5 @@ writeFileSync(
   JSON.stringify({ node: process.version, results }, null, 2) + "\n",
   { flag: "wx" },
 );
-console.log(results);
+console.dir(results, { depth: null });
+console.log("Report saved to", output);

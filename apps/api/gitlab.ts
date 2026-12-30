@@ -1,6 +1,11 @@
 import { createHash } from "node:crypto";
 import { bounded } from "./discovery.ts";
-import { inventory, readExclusions, safePath } from "../worker/inventory.ts";
+import {
+  inventory,
+  parseLfs,
+  readExclusions,
+  safePath,
+} from "../worker/inventory.ts";
 import { metadataFiles, projects } from "../worker/projects.ts";
 
 function oid(value: unknown): value is string {
@@ -13,6 +18,7 @@ export async function gitlabInventory(
   pin?: string,
   send: typeof fetch = fetch,
   signal = AbortSignal.timeout(90000),
+  resolveLfs = false,
 ) {
   const path =
     /^https:\/\/gitlab\.com\/([A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)+)$/
@@ -109,6 +115,10 @@ export async function gitlabInventory(
   }
   const tree = inventory({ tree: entries, truncated }, rules);
   const texts = new Map<string, string>();
+  const lfs: {
+    path: string;
+    status: "pointer" | "over-budget" | "verified";
+  }[] = [];
   let remaining = 1024 * 1024;
   for (const file of metadataFiles(tree.files).selected) {
     if (remaining <= 0) break;
@@ -134,6 +144,35 @@ export async function gitlabInventory(
         .digest("hex") !== file.sha
     )
       throw Error("Manifest mismatch");
+    const pointer = parseLfs(bytes.toString("utf8"));
+    if (pointer) {
+      if (!resolveLfs) {
+        lfs.push({ path: file.path, status: "pointer" });
+        continue;
+      }
+      if (
+        !Number.isSafeInteger(pointer.size) ||
+        pointer.size > Math.min(remaining, 65536)
+      ) {
+        lfs.push({ path: file.path, status: "over-budget" });
+        continue;
+      }
+      const raw = await request(
+        repo +
+          "files/" +
+          encodeURIComponent(file.path) +
+          "/raw?lfs=true&ref=" +
+          commit,
+      );
+      bytes = await bounded(raw, pointer.size);
+      if (
+        bytes.length !== pointer.size ||
+        createHash("sha256").update(bytes).digest("hex") !== pointer.oid
+      )
+        throw Error("LFS manifest mismatch");
+      remaining -= bytes.length;
+      lfs.push({ path: file.path, status: "verified" });
+    }
     try {
       texts.set(
         file.path,
@@ -152,6 +191,7 @@ export async function gitlabInventory(
     repositoryId: project.id,
     commit,
     ...tree,
+    lfs,
     files: tree.files.map(({ path, sha, language, marker }) => ({
       path,
       sha,
