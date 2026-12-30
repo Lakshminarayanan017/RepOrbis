@@ -1,0 +1,116 @@
+name: RepOrbis Phase 1 concurrent validation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  east:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      start: ${{ steps.load.outputs.start }}
+      end: ${{ steps.load.outputs.end }}
+      completed: ${{ steps.load.outputs.completed }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.19.0"
+      - name: Prepare locked dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          mkdir -p "$RUNNER_TEMP/results"
+          git rev-parse HEAD > "$RUNNER_TEMP/results/revision.txt"
+      - id: load
+        run: node --import tsx research/mark-6/concurrent.mjs "$RUNNER_TEMP/results/load.json" --hosted
+      - name: Save measurements even when a check fails
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phase-1-east
+          path: ${{ runner.temp }}/results/
+          if-no-files-found: error
+          retention-days: 7
+  west:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      start: ${{ steps.load.outputs.start }}
+      end: ${{ steps.load.outputs.end }}
+      completed: ${{ steps.load.outputs.completed }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.19.0"
+      - name: Prepare locked dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          mkdir -p "$RUNNER_TEMP/results"
+          git rev-parse HEAD > "$RUNNER_TEMP/results/revision.txt"
+      - id: load
+        run: node --import tsx research/mark-6/concurrent.mjs "$RUNNER_TEMP/results/load.json" --hosted
+      - name: Save measurements even when a check fails
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phase-1-west
+          path: ${{ runner.temp }}/results/
+          if-no-files-found: error
+          retention-days: 7
+  layouts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.19.0"
+      - name: Prepare locked dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          mkdir -p "$RUNNER_TEMP/results"
+          git rev-parse HEAD > "$RUNNER_TEMP/results/revision.txt"
+      - name: Directory controls and permission simulations
+        run: node research/mark-6/controls.mjs "$RUNNER_TEMP/results/controls.json"
+      - name: React workspace membership
+        if: always() && !cancelled()
+        run: |
+          git clone --no-checkout --depth=1 --branch v18.3.1 https://github.com/facebook/react.git "$RUNNER_TEMP/react"
+          node --import tsx research/mark-6/public-layouts.mjs "$RUNNER_TEMP/results/react.json" react "$RUNNER_TEMP/react"
+      - name: Vue workspace membership
+        if: always() && !cancelled()
+        run: |
+          git clone --no-checkout --depth=1 --branch v3.5.13 https://github.com/vuejs/core.git "$RUNNER_TEMP/vue"
+          node --import tsx research/mark-6/public-layouts.mjs "$RUNNER_TEMP/results/vue.json" vue "$RUNNER_TEMP/vue"
+      - name: Save measurements even when a check fails
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phase-1-layouts
+          path: ${{ runner.temp }}/results/
+          if-no-files-found: error
+          retention-days: 7
+  overlap:
+    needs: [east, west]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Require two minutes of overlapping load
+        env:
+          EAST: ${{ toJSON(needs.east.outputs) }}
+          WEST: ${{ toJSON(needs.west.outputs) }}
+        run: |
+          node <<'NODE'
+          const a = JSON.parse(process.env.EAST), b = JSON.parse(process.env.WEST);
+          const overlap = Math.min(+a.end, +b.end) - Math.max(+a.start, +b.start);
+          if (!(overlap >= 120000 && +a.completed >= 1080 && +b.completed >= 1080))
+            throw Error("Insufficient concurrent evidence. Rerun both jobs together.");
+          console.log({ overlapMs: overlap, completed: +a.completed + +b.completed });
+          NODE

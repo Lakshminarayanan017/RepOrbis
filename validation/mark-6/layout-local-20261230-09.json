@@ -1,0 +1,13 @@
+{
+  "example": "local",
+  "commit": "b8b6ef6b6f0569f2ca15011e4508a6d16b59ae41",
+  "expected": 4,
+  "observed": 4,
+  "missing": 0,
+  "extra": 0,
+  "manifestGaps": 0,
+  "skipped": 0,
+  "replay": true,
+  "clean": true,
+  "selectedMembershipsMatch": true
+}

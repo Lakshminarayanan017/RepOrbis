@@ -1,0 +1,36 @@
+{
+  "scope": "synthetic API and loopback workers",
+  "platform": "win32",
+  "node": "v22.19.0",
+  "inputs": {
+    "tests/directory.test.mjs": "aa5b5bca6a9b799902abbfae3790d9fa8e69bceeda64f4831054b32ed9ed13a8",
+    "tests/private-fixture.test.mjs": "8c54b5c0547e744d71f2029a651cbff1ea086ca1c9d7403dc72d2dea25c40aa3",
+    "tests/revocation.test.mjs": "4473809262d8381e0abad091022525a0b5b024239a19c75a4e0f43637fd207de",
+    "tests/authority.test.mjs": "3329789c8d662efaea7e3e92f3c01d3872f75c6f77c9f7bc506c417f29b4eaa8",
+    "tests/tenant-access.test.mjs": "53a0524907876b291220b76a8251130d1497a50e511c167cedb1a7e3f9596f09",
+    "packages/core/directory.ts": "7986e63343871e0b3faa22ecbf44fd957ab9410d56e1131a906766fa90cc0243",
+    "research/mark-6/private-fixture.mjs": "38c356cab030b5c6518e7241a8aee867e43e6549691122057e334de835af597c",
+    "packages/core/access.ts": "abb98864ce3a359bc7d29cc549f861d6872f02cf4459af20ec354a08437dcade",
+    "packages/core/store.ts": "0881b5cc8e47aa4d28182182d7f50b569ac86b41695b7c77565266fe200d97c4",
+    "apps/api/server.ts": "41908acc337b568c6df25a696e0c2d1ee059dd76578cddd2019d76a335ee643c",
+    "apps/api/coordinator.ts": "f4a585fb423d899067853a75647474cdd2515330398de6109a83121eed1c440a",
+    "apps/worker/index.ts": "77200855fcab04ba8d8c47e74f6459c17230fb85ba0021be18d8cc601d3d6cf0",
+    "apps/worker/fixtures.ts": "76f9561a8929d29546f127bd86955239498f50d3da3b67bffb9c3913cc131d83",
+    "packages/core/impact.ts": "dd710c1f86167d3c11696064d4670ef6e80069e8306a44e86e6558bfcba3fed4",
+    "docs/mark-3/openapi.yaml": "4f1b8df12e49653b4733cb80de850e7b81316d39dfd9dec2f4e42352a94e0780",
+    "docs/mark-3/reference.sql": "17f02f4a2edfccd987b82d207449abbf68e4aaab34054cfc1bf50b33f7a336dd",
+    "validation/mark-4/prepare_fixtures.py": "f8ae6a086fea7c7ebb7875a0bd47a1c231e5a64d0328dc6c22941c41f558f92e",
+    "research/mark-6/replay-worker.mjs": "cf8423d7b9e824799b21d8da506a618ae5337e8041410fd8b468bc2e71da1cbd",
+    "research/mark-6/controls.mjs": "182f6618e067df73092cfa43aab485883591c1b6f68f55ef05004fc1c65e3935",
+    "package-lock.json": "3ae9a85359595ba83e2f8aaf38811b59c10cdc566b227ce697718240f4679416"
+  },
+  "counts": {
+    "tests": 18,
+    "pass": 18,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "passed": true
+}

@@ -12,6 +12,7 @@
     "scan": "tsx apps/local/scan.ts",
     "inventory": "tsx apps/local/inventory.ts",
     "prepare:permission-lab": "node research/mark-6/private-fixture.mjs",
+    "verify:concurrent": "node --import tsx research/mark-6/concurrent.mjs",
     "verify:handoff": "node --import tsx research/mark-6/handoff.mjs",
     "verify:controls": "node research/mark-6/controls.mjs",
     "verify:large": "node --import tsx research/mark-6/large.mjs",

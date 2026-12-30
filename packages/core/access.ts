@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 type Policy = {
   tenant: string;
   epoch: number;
-  state: "active" | "removed" | "hold" | "deleted";
+  state: "offline" | "active" | "removed" | "hold" | "deleted";
   until: number;
   members: Record<
     string,
@@ -36,7 +36,7 @@ export function authority(file: string, now = Date.now) {
       throw e;
     }
   }
-  function apply(policy: Policy) {
+  function apply(policy: Policy, directory = false) {
     return locked(() => {
       const old = current(policy.tenant);
       if (
@@ -45,7 +45,10 @@ export function authority(file: string, now = Date.now) {
         policy.epoch < 1 ||
         policy.epoch <= (old?.epoch ?? 0) ||
         old?.state === "deleted" ||
-        !["active", "removed", "hold", "deleted"].includes(policy.state) ||
+        (directory && old && !["active", "offline"].includes(old.state)) ||
+        !["offline", "active", "removed", "hold", "deleted"].includes(
+          policy.state,
+        ) ||
         !Number.isSafeInteger(policy.until)
       )
         throw Error("Invalid policy transition");
@@ -109,7 +112,8 @@ export function authority(file: string, now = Date.now) {
     };
   }
   return {
-    apply,
+    apply: (policy: Policy) => apply(policy),
+    applyDirectory: (policy: Policy) => apply(policy, true),
     issue,
     resolve: (token: string) => lookup(token, false),
     // Serialize admission and publication with tenant-wide policy changes.

@@ -1,0 +1,17 @@
+{
+  "seconds": 60,
+  "clients": 4,
+  "completed": 720,
+  "duplicatesRefused": 720,
+  "batches": 60,
+  "passed": true,
+  "start": 1798624368375,
+  "end": 1798624428376,
+  "perClient": [
+    180,
+    180,
+    180,
+    180
+  ],
+  "p95ClaimThroughPublishMs": 82
+}

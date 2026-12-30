@@ -7,9 +7,17 @@ const out =
     new Date().toISOString().replace(/[:.]/g, "-") +
     ".json";
 if (existsSync(out)) throw Error("Choose a new report filename");
-const tests = ["tests/authority.test.mjs", "tests/tenant-access.test.mjs"];
+const tests = [
+  "tests/directory.test.mjs",
+  "tests/private-fixture.test.mjs",
+  "tests/revocation.test.mjs",
+  "tests/authority.test.mjs",
+  "tests/tenant-access.test.mjs",
+];
 const files = [
   ...tests,
+  "packages/core/directory.ts",
+  "research/mark-6/private-fixture.mjs",
   "packages/core/access.ts",
   "packages/core/store.ts",
   "apps/api/server.ts",
@@ -50,7 +58,7 @@ const counts = Object.fromEntries(
 );
 const passed =
   run.status === 0 &&
-  counts.tests >= 8 &&
+  counts.tests >= 18 &&
   counts.tests === counts.pass &&
   ["fail", "cancelled", "skipped", "todo"].every((k) => counts[k] === 0);
 const result = {
