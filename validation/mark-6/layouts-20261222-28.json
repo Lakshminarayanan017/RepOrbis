@@ -1,0 +1,45 @@
+{
+  "commit": "2eabb0c2f0b235803ab75339187f10661f5c53f6",
+  "paths": 26,
+  "local": "Git",
+  "remote": "simulated GitLab",
+  "results": [
+    {
+      "excluded": [],
+      "expected": 9,
+      "providersMatch": true,
+      "missed": 0,
+      "extra": 0,
+      "flaggedUnsupported": [
+        "other/settings.gradle"
+      ],
+      "reused": false
+    },
+    {
+      "excluded": [
+        "apps/ui-shell",
+        "services/api",
+        "mobile/support"
+      ],
+      "expected": 6,
+      "providersMatch": true,
+      "missed": 0,
+      "extra": 0,
+      "flaggedUnsupported": [
+        "other/settings.gradle"
+      ],
+      "reused": false
+    },
+    {
+      "excluded": [],
+      "expected": 9,
+      "providersMatch": true,
+      "missed": 0,
+      "extra": 0,
+      "flaggedUnsupported": [
+        "other/settings.gradle"
+      ],
+      "reused": true
+    }
+  ]
+}

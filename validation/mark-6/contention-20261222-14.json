@@ -1,0 +1,63 @@
+{
+  "node": "v22.19.0",
+  "platform": "win32",
+  "workers": 4,
+  "cycles": 6,
+  "writes": 24,
+  "retries": 141,
+  "elapsedMs": 30094,
+  "final": "08cf689f13d147716be1819dbf0e901d06a91b1e",
+  "integrity": "ok",
+  "cacheReused": true,
+  "allDigestsMatch": true,
+  "results": [
+    {
+      "index": 0,
+      "retries": 43,
+      "commits": [
+        "c6a2080db492adb8f0936d1bdac5184fefeb13b8",
+        "60c4bfac1850f9944bf4f4e3d8ea273821f8c646",
+        "08cf689f13d147716be1819dbf0e901d06a91b1e",
+        "c6a2080db492adb8f0936d1bdac5184fefeb13b8",
+        "60c4bfac1850f9944bf4f4e3d8ea273821f8c646",
+        "08cf689f13d147716be1819dbf0e901d06a91b1e"
+      ]
+    },
+    {
+      "index": 1,
+      "retries": 13,
+      "commits": [
+        "60c4bfac1850f9944bf4f4e3d8ea273821f8c646",
+        "08cf689f13d147716be1819dbf0e901d06a91b1e",
+        "c6a2080db492adb8f0936d1bdac5184fefeb13b8",
+        "60c4bfac1850f9944bf4f4e3d8ea273821f8c646",
+        "08cf689f13d147716be1819dbf0e901d06a91b1e",
+        "c6a2080db492adb8f0936d1bdac5184fefeb13b8"
+      ]
+    },
+    {
+      "index": 2,
+      "retries": 38,
+      "commits": [
+        "08cf689f13d147716be1819dbf0e901d06a91b1e",
+        "c6a2080db492adb8f0936d1bdac5184fefeb13b8",
+        "60c4bfac1850f9944bf4f4e3d8ea273821f8c646",
+        "08cf689f13d147716be1819dbf0e901d06a91b1e",
+        "c6a2080db492adb8f0936d1bdac5184fefeb13b8",
+        "60c4bfac1850f9944bf4f4e3d8ea273821f8c646"
+      ]
+    },
+    {
+      "index": 3,
+      "retries": 47,
+      "commits": [
+        "c6a2080db492adb8f0936d1bdac5184fefeb13b8",
+        "60c4bfac1850f9944bf4f4e3d8ea273821f8c646",
+        "08cf689f13d147716be1819dbf0e901d06a91b1e",
+        "c6a2080db492adb8f0936d1bdac5184fefeb13b8",
+        "60c4bfac1850f9944bf4f4e3d8ea273821f8c646",
+        "08cf689f13d147716be1819dbf0e901d06a91b1e"
+      ]
+    }
+  ]
+}

@@ -25,6 +25,14 @@ Start with the [system architecture](docs/mark-3/architecture.md) and [technical
 - [Delivery, staffing and decision gates](docs/mark-4/implementation-plan.md) and [task backlog](docs/mark-4/backlog.csv)
 - [First build specification](docs/mark-4/first-build.md) and [fixture checks and acceptance procedure](validation/mark-4/README.md)
 
+## MARK_6A repository ingestion
+
+**Phase 1 remains open.** The [Phase 1 review](validation/mark-6/phase-1-review.md) records the local results and unresolved live, isolation and private pilot checks. MARK_6B has not started.
+
+- Run `npm.cmd run --silent inventory -- project=.` or open **Files → Project roots** after public GitHub analysis. The [inventory guide](docs/mark-6/phase-1.md) covers pins, exclusions and recovery.
+- See [GitLab inventory and optional container execution](docs/mark-6/providers.md) and [local submodule and LFS options](docs/mark-6/local-objects.md).
+- Review [large inventory tests](validation/mark-6/scale.md), [local object validation](validation/mark-6/local-objects.md) and [initial ingestion evidence](validation/mark-6/ingestion.md).
+
 ## MARK_5 local implementation
 
 **MARK_5.19C through MARK_5.22** add [Go and C# tracing, breaking-change review, incremental public GitHub sync and evidence-grounded questions](docs/mark-5/pre-mark-6.md). In **Workspace**, choose **Breaking changes**, **Sync latest** or **Ask RepOrbis**. The [local example](http://127.0.0.1:4317/account#workspace-example) supports previews and questions. [Validation through 5.22](validation/mark-5/pre-mark-6.md) records 96 passing tests and 12 offline browser suites. Live GitHub access remains unverified.

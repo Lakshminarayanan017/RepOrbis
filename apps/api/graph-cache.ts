@@ -1,8 +1,14 @@
+import { createHash } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import type { CodeMap } from "./discovery.ts";
 
 // Bump when the extraction rules, serialized graph or limits change.
-const profile = "m522-shape1-gocs2-java2-py1-ts5.9.3-v1";
+const profile = "m6a2-shape1-gocs2-java2-py1-ts5.9.3-v1";
+function receipt(key: string, payload: string) {
+  return createHash("sha256")
+    .update(key + "\0" + payload)
+    .digest("hex");
+}
 const week = 7 * 86400000;
 
 export class GraphCache {
@@ -10,7 +16,10 @@ export class GraphCache {
   private blobs = new Map<string, Buffer>();
   private bytes = 0;
   readonly persistent: boolean;
-  constructor(path = ":memory:") {
+  private readonly namespace: string;
+  constructor(path = ":memory:", policy = "[]") {
+    this.namespace =
+      profile + ":" + createHash("sha256").update(policy).digest("hex");
     this.persistent = path !== ":memory:";
     this.db = new DatabaseSync(path);
     this.db.exec(
@@ -28,12 +37,16 @@ export class GraphCache {
   }
   get(repo: number, tree: string): CodeMap | undefined {
     this.prune();
+    const key = [this.namespace, repo, tree].join(":");
     const row = this.db
       .prepare("SELECT payload FROM graphs WHERE key=?")
-      .get([profile, repo, tree].join(":"));
+      .get(key);
     if (!row) return;
     try {
-      const map: CodeMap = JSON.parse(String(row.payload));
+      const raw = String(row.payload);
+      if (raw[64] !== "\n" || receipt(key, raw.slice(65)) !== raw.slice(0, 64))
+        return;
+      const map: CodeMap = JSON.parse(raw.slice(65));
       if (
         Array.isArray(map.nodes) &&
         Array.isArray(map.edges) &&
@@ -54,11 +67,13 @@ export class GraphCache {
       map.schemaFailed?.length
     )
       return false;
-    const payload = JSON.stringify(map);
+    const key = [this.namespace, repo, tree].join(":");
+    const text = JSON.stringify(map);
+    const payload = receipt(key, text) + "\n" + text;
     if (Buffer.byteLength(payload) > 4 * 1024 * 1024) return false;
     this.db
       .prepare("INSERT OR REPLACE INTO graphs VALUES(?,?,?)")
-      .run([profile, repo, tree].join(":"), Date.now(), payload);
+      .run(key, Date.now(), payload);
     this.prune();
     return true;
   }
@@ -76,6 +91,20 @@ export class GraphCache {
       this.bytes -= this.blobs.get(first)!.length;
       this.blobs.delete(first);
     }
+  }
+  // Repository IDs are stable across renames. Drop all policy namespaces
+  // for this repository, including profiles from earlier versions.
+  revoke(repo: number) {
+    if (!Number.isSafeInteger(repo) || repo <= 0) return;
+    const prefix = repo + ":";
+    for (const [key, data] of this.blobs) {
+      if (!key.startsWith(prefix)) continue;
+      this.blobs.delete(key);
+      this.bytes -= data.length;
+    }
+    this.db
+      .prepare("DELETE FROM graphs WHERE key GLOB ?")
+      .run("*:" + repo + ":*");
   }
   close() {
     this.blobs.clear();

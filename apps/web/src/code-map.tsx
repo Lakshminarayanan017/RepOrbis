@@ -761,6 +761,12 @@ function Diagram({
             failures · {map.omitted} omitted graph entries
           </p>
           <p>
+            {map.lfs?.length ? (
+              <strong>{map.lfs.length} Git LFS pointers skipped. </strong>
+            ) : null}
+            {map.submodules ? (
+              <strong>{map.submodules} submodules skipped. </strong>
+            ) : null}
             {map.truncated ? "Tree truncated. " : ""}
             {map.skipped.limit} beyond tree limit · {map.skipped.excluded}{" "}
             excluded · {map.skipped.unsafe} unsupported

@@ -1,0 +1,13 @@
+{
+  "transport": "Fastify inject with simulated GitHub",
+  "rounds": 25,
+  "requests": 200,
+  "counts": {
+    "accepted": 125,
+    "backpressure": 25,
+    "withheld": 25,
+    "recovered": 25
+  },
+  "peak": 1,
+  "elapsedMs": 3998
+}

@@ -1,15 +1,29 @@
+import { runtimeEnvironment } from "./supervisor.ts";
+import { createHash } from "node:crypto";
+import { localObjects } from "./objects.ts";
+import { lfsPointer, excluded, readExclusions } from "../worker/inventory.ts";
 import { execFileSync } from "node:child_process";
-import { realpathSync, lstatSync } from "node:fs";
-import { join } from "node:path";
+import { realpathSync, lstatSync, readFileSync } from "node:fs";
+import { join, resolve, relative, isAbsolute, sep } from "node:path";
 import { hash, type Evidence } from "../worker/index.ts";
 
-export type Selection = { id: string; root: string; pin?: string };
+export type Selection = {
+  id: string;
+  root: string;
+  pin?: string;
+  lfs?: boolean;
+  ownerRoot?: string;
+  mount?: { parent: string; path: string; parentCommit: string };
+};
 export type Inventory = {
   id: string;
   commit: string;
   files: number;
   stack: Record<string, number>;
   skipped: number;
+  mount?: Selection["mount"];
+  lfsVerified: number;
+  lfsSkipped: number;
   packageName?: string;
   version?: string;
   entry?: string;
@@ -34,11 +48,7 @@ const stacks = new Map(
     graphql: "GraphQL",
   }),
 );
-const env = Object.fromEntries(
-  Object.entries(process.env).filter(
-    ([k]) => !k.toUpperCase().startsWith("GIT_"),
-  ),
-);
+const env = runtimeEnvironment();
 Object.assign(env, {
   GIT_TERMINAL_PROMPT: "0",
   GIT_NO_LAZY_FETCH: "1",
@@ -47,41 +57,98 @@ Object.assign(env, {
   GIT_CONFIG_NOSYSTEM: "1",
   GIT_CONFIG_GLOBAL: process.platform === "win32" ? "NUL" : "/dev/null",
 });
-export function pin({ id, root, pin }: Selection) {
+export function scopedRules(mount?: Selection["mount"]) {
+  const rules = readExclusions();
+  if (!mount) return rules;
+  if (excluded(mount.path, rules)) throw Error("Submodule excluded by policy");
+  return [
+    ...new Set([
+      ...rules,
+      ...rules
+        .filter((r) => r.startsWith(mount.path + "/"))
+        .map((r) => r.slice(mount.path.length + 1)),
+    ]),
+  ].sort();
+}
+function gitDirectory(
+  cwd: string,
+  ownerRoot?: string,
+  mount?: Selection["mount"],
+) {
+  const marker = join(cwd, ".git");
+  const st = lstatSync(marker);
+  if (st.isDirectory() && !st.isSymbolicLink()) return marker;
+  if (
+    !mount ||
+    !ownerRoot ||
+    !st.isFile() ||
+    st.size > 4096 ||
+    relative(ownerRoot, cwd).split(sep).join("/") !== mount.path
+  )
+    throw Error("Select a normal Git repository root");
+  const target = /^gitdir: ([^\r\n\x00]+)\r?\n?$/.exec(
+    readFileSync(marker, "utf8"),
+  )?.[1];
+  if (!target) throw Error("Missing module Git directory");
+  const directory = resolve(cwd, target);
+  const parent = join(ownerRoot, ".git", "modules");
+  const inside = relative(parent, directory);
+  if (
+    !inside ||
+    isAbsolute(inside) ||
+    inside.split(sep)[0] === ".." ||
+    realpathSync(directory) !== directory ||
+    !lstatSync(directory).isDirectory()
+  )
+    throw Error("Module Git directory outside parent");
+  return directory;
+}
+export function pin({ id, root, pin, lfs, mount, ownerRoot }: Selection) {
   if (!/^[a-z][a-z0-9_-]{0,39}$/.test(id))
     throw Error("Use a lowercase repository alias");
   const cwd = realpathSync(root);
-  if (!lstatSync(join(cwd, ".git")).isDirectory())
-    throw Error("Select a normal Git repository root");
+  const gitDir = gitDirectory(cwd, ownerRoot, mount);
   const git = (args: string[], input?: string) =>
     execFileSync(
       "git",
-      ["--no-replace-objects", "-c", "core.fsmonitor=false", ...args],
+      [
+        "--no-replace-objects",
+        "--git-dir=" + gitDir,
+        "--work-tree=" + cwd,
+        "-c",
+        "core.fsmonitor=false",
+        ...args,
+      ],
       {
         cwd,
         env,
         timeout: 15000,
-        maxBuffer: 8 * 1024 * 1024,
+        maxBuffer:
+          (args[0] === "ls-tree" && args[1] === "-rz" ? 32 : 8) * 1024 * 1024,
         input,
         windowsHide: true,
       },
     );
-  if (pin && !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(pin))
-    throw Error("Pin must be a full commit ID");
+  const ref = pin && /^refs\/(heads|tags)\/[a-zA-Z0-9._/-]+$/.test(pin);
+  if (ref) git(["check-ref-format", pin!]);
+  if (pin && !ref && !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(pin))
+    throw Error("Pin must be a full commit ID, branch ref or tag ref");
   const commit = git(["rev-parse", "--verify", (pin || "HEAD") + "^{commit}"])
     .toString()
     .trim();
   if (
     !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(commit) ||
-    (pin && pin !== commit)
+    (pin && !ref && pin !== commit)
   )
     throw Error("Pin mismatch");
-  return { id, cwd, commit, git };
+  return { id, cwd, commit, git, lfs, mount, gitDir };
 }
 export function inventory(
-  { id, commit, git }: ReturnType<typeof pin>,
+  { id, commit, git, lfs, mount, gitDir }: ReturnType<typeof pin>,
   sources: Map<string, Evidence>,
 ) {
+  const rules = scopedRules(mount);
+  const readObject = localObjects(gitDir);
   const rows = git(["ls-tree", "-rlz", commit])
     .toString()
     .split("\0")
@@ -92,6 +159,9 @@ export function inventory(
     files: rows.length,
     stack: {},
     skipped: 0,
+    ...(mount ? { mount } : {}),
+    lfsVerified: 0,
+    lfsSkipped: 0,
     dependencies: {},
   };
   const selected: { path: string; oid: string; size: number }[] = [];
@@ -99,6 +169,10 @@ export function inventory(
     const split = row.indexOf("\t"),
       path = row.slice(split + 1);
     const [mode, type, oid, length] = row.slice(0, split).split(/\s+/);
+    if (excluded(path, rules)) {
+      info.skipped++;
+      continue;
+    }
     const ext = path.split(".").pop()!;
     const language = stacks.get(ext);
     if (language) info.stack[language] = (info.stack[language] ?? 0) + 1;
@@ -116,7 +190,10 @@ export function inventory(
       continue;
     }
     selected.push({ path, oid, size: Number(length) });
-    if (selected.length > 201)
+    if (
+      selected.length >
+      200 + Number(selected.some((f) => f.path === "package.json"))
+    )
       throw Error("More than 200 small TypeScript files per repository");
   }
   if (!selected.length) return info;
@@ -132,10 +209,28 @@ export function inventory(
       data[end + size + 1] !== 10
     )
       throw Error("Incomplete Git object");
-    const excerpt = new TextDecoder("utf-8", { fatal: true }).decode(
-      data.subarray(end + 1, end + 1 + size),
-    );
+    const body = data.subarray(end + 1, end + 1 + size);
+    if (
+      createHash(oid.length === 40 ? "sha1" : "sha256")
+        .update("blob " + size + "\0")
+        .update(body)
+        .digest("hex") !== oid
+    )
+      throw Error("Git object mismatch");
+    let excerpt = new TextDecoder("utf-8", { fatal: true }).decode(body);
     start = end + size + 2;
+    if (lfsPointer(excerpt)) {
+      const result = lfs
+        ? readObject(excerpt, path === "package.json" ? 131072 : 8192)
+        : undefined;
+      if (result?.status !== "verified") {
+        info.skipped++;
+        info.lfsSkipped++;
+        continue;
+      }
+      excerpt = new TextDecoder("utf-8", { fatal: true }).decode(result.bytes);
+      info.lfsVerified++;
+    }
     if (path === "package.json") {
       let pkg;
       try {
@@ -171,5 +266,6 @@ export function inventory(
       lastLine: excerpt.split(/\r?\n/).length,
     });
   }
+  if (start !== data.length) throw Error("Unexpected batch data");
   return info;
 }

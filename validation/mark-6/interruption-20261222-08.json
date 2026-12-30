@@ -1,0 +1,11 @@
+{
+  "childExit": 77,
+  "previous": "60c4bfac1850f9944bf4f4e3d8ea273821f8c646",
+  "interrupted": "08cf689f13d147716be1819dbf0e901d06a91b1e",
+  "recovered": "08cf689f13d147716be1819dbf0e901d06a91b1e",
+  "previousPayloadIntact": true,
+  "expiryClock": "simulated",
+  "earlyResumeRejected": true,
+  "attempt": 2,
+  "cleanParity": true
+}

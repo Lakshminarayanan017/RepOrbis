@@ -1,5 +1,6 @@
+import { readExclusions, excluded } from "../worker/inventory.ts";
 import type { FastifyInstance } from "fastify";
-import { registerDiscovery } from "./discovery.ts";
+import { bounded, registerDiscovery } from "./discovery.ts";
 import { manifestEvidence, compatibility } from "./package-evidence.ts";
 
 export function repositoryName(input: unknown) {
@@ -19,6 +20,7 @@ export function publicAnalysis(
   send: typeof fetch,
   graphPath?: string,
 ) {
+  const rules = readExclusions();
   async function get(path: string, signal: AbortSignal, optional = false) {
     const r = await send("https://api.github.com/repos/" + path, {
       headers: { Accept: "application/vnd.github+json" },
@@ -30,7 +32,7 @@ export function publicAnalysis(
       throw Error(
         r.status === 429 || r.status === 403 ? "quota" : "unavailable",
       );
-    return r.json();
+    return JSON.parse((await bounded(r, 512000)).toString("utf8"));
   }
   async function inspect(name: string, signal: AbortSignal) {
     const repo = await get(name, signal);
@@ -38,8 +40,10 @@ export function publicAnalysis(
       repo.private !== false ||
       repo.visibility !== "public" ||
       repo.full_name?.toLowerCase() !== name.toLowerCase()
-    )
+    ) {
+      revoke(repo.id);
       throw Error();
+    }
     const base = {
       name,
       repositoryId:
@@ -51,16 +55,43 @@ export function publicAnalysis(
       sha: "",
       status: "Empty repository",
     };
-    if (!repo.default_branch) return base;
+    async function authorize() {
+      const fresh = await get(name, signal).catch((error) => {
+        if (error instanceof Error && error.message === "unavailable")
+          revoke(repo.id);
+        throw error;
+      });
+      if (
+        fresh.id !== repo.id ||
+        fresh.private !== false ||
+        fresh.visibility !== "public" ||
+        fresh.full_name?.toLowerCase() !== name.toLowerCase()
+      ) {
+        revoke(repo.id);
+        throw Error();
+      }
+    }
+    if (!repo.default_branch) {
+      await authorize();
+      return base;
+    }
     const commits = await get(name + "/commits?per_page=1", signal);
     const sha = commits[0]?.sha;
-    if (!/^[0-9a-f]{40}$/.test(sha)) return base;
+    if (!/^[0-9a-f]{40}$/.test(sha)) {
+      await authorize();
+      return base;
+    }
     base.sha = sha;
+    if (excluded("package.json", rules)) {
+      await authorize();
+      return { ...base, status: "Root manifest excluded" };
+    }
     const file = await get(
       name + "/contents/package.json?ref=" + sha,
       signal,
       true,
     );
+    await authorize();
     if (!file) return { ...base, status: "No root package.json" };
     if (
       file.type !== "file" ||
@@ -89,7 +120,13 @@ export function publicAnalysis(
     base.evidence = manifestEvidence(pkg, base.dependencies);
     return { ...base, status: "Root manifest read" };
   }
-  registerDiscovery(app, origin, send, repositoryName, graphPath);
+  const revoke = registerDiscovery(
+    app,
+    origin,
+    send,
+    repositoryName,
+    graphPath,
+  );
   let running = false;
   app.post("/account/public-analysis", async (req, res) => {
     if (

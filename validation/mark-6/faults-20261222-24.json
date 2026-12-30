@@ -1,0 +1,51 @@
+{
+  "node": "v22.19.0",
+  "platform": "win32",
+  "initial": "60c4bfac1850f9944bf4f4e3d8ea273821f8c646",
+  "pending": "08cf689f13d147716be1819dbf0e901d06a91b1e",
+  "expiry": "simulated",
+  "results": [
+    {
+      "mode": "timeout",
+      "limits": {
+        "heapMiB": 128,
+        "timeoutMs": 15000,
+        "outputBytes": 1048576
+      },
+      "observed": "ETIMEDOUT",
+      "previousIntact": true,
+      "earlyRetryRejected": true,
+      "recoveredAttempt": 2,
+      "cleanParity": true,
+      "integrity": "ok"
+    },
+    {
+      "mode": "heap",
+      "limits": {
+        "heapMiB": 64,
+        "timeoutMs": 45000,
+        "outputBytes": 1048576
+      },
+      "observed": "V8 heap out of memory",
+      "previousIntact": true,
+      "earlyRetryRejected": true,
+      "recoveredAttempt": 2,
+      "cleanParity": true,
+      "integrity": "ok"
+    },
+    {
+      "mode": "output",
+      "limits": {
+        "heapMiB": 128,
+        "timeoutMs": 45000,
+        "outputBytes": 16384
+      },
+      "observed": "ENOBUFS",
+      "previousIntact": true,
+      "earlyRetryRejected": true,
+      "recoveredAttempt": 2,
+      "cleanParity": true,
+      "integrity": "ok"
+    }
+  ]
+}

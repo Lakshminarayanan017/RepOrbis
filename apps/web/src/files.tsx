@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { projects } from "../../worker/projects";
 import type { inventory } from "../../api/discovery";
 import "./files.css";
 
@@ -7,7 +8,11 @@ type Outline = {
   symbols: { line: number; kind: string; name: string }[];
   imports: { line: number; specifier: string; candidates: string[] }[];
 };
-type Tree = ReturnType<typeof inventory>;
+type Tree = ReturnType<typeof inventory> & {
+  layout?: ReturnType<typeof projects>;
+  recovery?: string;
+  skippedDirs?: number;
+};
 export function Files({ name, sha }: { name: string; sha: string }) {
   const [tree, setTree] = useState<Tree>();
   const [query, search] = useState("");
@@ -16,6 +21,7 @@ export function Files({ name, sha }: { name: string; sha: string }) {
   const [attempt, retry] = useState(0);
   const [outline, show] = useState<Outline>();
   const [error, fail] = useState("");
+  const [folder, focusRoot] = useState("");
   const [markers, onlyMarkers] = useState(false);
   const file = tree?.files.find((f) => f.path === path);
   const readable = file?.readable;
@@ -74,6 +80,7 @@ export function Files({ name, sha }: { name: string; sha: string }) {
   const files = tree?.files ?? [];
   const matching = files.filter(
     (f) =>
+      (!folder || f.path.startsWith(folder + "/")) &&
       (!markers || f.marker) &&
       f.path.toLowerCase().includes(query.toLowerCase()),
   );
@@ -115,6 +122,78 @@ export function Files({ name, sha }: { name: string; sha: string }) {
               {tree.skipped.excluded} excluded · {tree.skipped.unsafe}{" "}
               unsupported entries
             </p>
+            {tree.recovery === "recovered" && (
+              <p>
+                Recovered the listing from pinned subtrees.{" "}
+                {tree.skippedDirs ?? 0} directories pruned.
+              </p>
+            )}
+            {tree.layout && (
+              <details className="projectRoots">
+                <summary>Project roots ({tree.layout.roots.length})</summary>
+                <p>
+                  {tree.layout.roots.filter((r) => r.memberships.length).length}{" "}
+                  declared workspace members. Other roots are marker matches.
+                </p>
+                {tree.layout.gaps.length + tree.layout.skipped > 0 && (
+                  <p className="partial">
+                    {tree.layout.gaps.length + tree.layout.skipped} manifests
+                    unavailable, unsupported or over budget.
+                  </p>
+                )}
+                {tree.layout.gaps.slice(0, 10).map((p) => (
+                  <small key={p}>{p}</small>
+                ))}
+                {tree.layout.roots.slice(0, 200).map((r) => (
+                  <button
+                    type="button"
+                    key={r.path}
+                    className="chain"
+                    onClick={() => {
+                      focusRoot(r.path === "." ? "" : r.path);
+                      setPage(0);
+                      onlyMarkers(false);
+                      search("");
+                      select("");
+                    }}
+                  >
+                    {r.name || r.path}
+                    <small>
+                      {r.path} / {r.markers.join(", ")}
+                    </small>
+                    {!!r.frameworks.length && (
+                      <small>Detected {r.frameworks.join(", ")}</small>
+                    )}
+                    {r.memberships.map((m) => (
+                      <small key={m}>Member of {m}</small>
+                    ))}
+                  </button>
+                ))}
+                {tree.layout.roots.length > 200 && (
+                  <p>
+                    Showing the first 200 roots. Search files for other markers.
+                  </p>
+                )}
+              </details>
+            )}
+            {folder && (
+              <button
+                onClick={() => {
+                  focusRoot("");
+                  setPage(0);
+                }}
+              >
+                Clear folder filter ({folder})
+              </button>
+            )}
+            {(tree.symlinks > 0 ||
+              tree.submodules > 0 ||
+              tree.policyExcluded > 0) && (
+              <small>
+                {tree.symlinks} symbolic links / {tree.submodules} submodules /{" "}
+                {tree.policyExcluded} excluded by policy
+              </small>
+            )}
             <input
               aria-label="Find file"
               type="search"

@@ -1,0 +1,45 @@
+{
+  "node": "v22.19.0",
+  "platform": "win32",
+  "listingBytes": 10500000,
+  "samples": [
+    {
+      "pin": "8de9a7d2a1c0678db5d930cc5126af34c6996d43",
+      "reused": true,
+      "listed": 100000,
+      "overLimit": 0,
+      "elapsedMs": 739
+    },
+    {
+      "pin": "f22b2db67eb1f8540b166c979a2c77bf2f23b096",
+      "reused": false,
+      "listed": 100000,
+      "overLimit": 10000,
+      "elapsedMs": 3424
+    },
+    {
+      "pin": "8de9a7d2a1c0678db5d930cc5126af34c6996d43",
+      "reused": false,
+      "listed": 100000,
+      "overLimit": 0,
+      "elapsedMs": 3372
+    },
+    {
+      "pin": "f22b2db67eb1f8540b166c979a2c77bf2f23b096",
+      "reused": false,
+      "listed": 100000,
+      "overLimit": 10000,
+      "elapsedMs": 3224
+    },
+    {
+      "pin": "8de9a7d2a1c0678db5d930cc5126af34c6996d43",
+      "reused": false,
+      "listed": 100000,
+      "overLimit": 0,
+      "elapsedMs": 2949
+    }
+  ],
+  "oversizePaths": 270000,
+  "previousPublicationRetained": true,
+  "peakDriverRssKiB": 495708
+}

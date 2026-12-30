@@ -40,7 +40,7 @@ export function render(a: Analysis, before?: Analysis) {
           Object.entries(r.stack)
             .map(([l, count]) => l + " × " + count)
             .join(" · ") || "No recognized extensions",
-        )}</p>${r.files} tracked entries · ${r.analyzed} TS inputs · ${r.skipped} skipped<br><code>${r.commit}</code>${before && before.pins[r.id] !== r.commit ? `<br>Previous <code>${before.pins[r.id]}</code>` : ""}${a.issues.includes(r.id) ? '<p class="warn">Compiler diagnostics · confirmation withheld</p>' : ""}</article>`,
+        )}</p>${r.files} tracked entries · ${r.analyzed} TS inputs · ${r.skipped} skipped${r.lfsVerified || r.lfsSkipped ? `<br>${r.lfsVerified} LFS verified, ${r.lfsSkipped} LFS skipped` : ""}${r.mount ? `<br>Gitlink ${escape(r.mount.parent)}/${escape(r.mount.path)} at <code>${escape(r.mount.parentCommit)}</code>` : ""}<br><code>${r.commit}</code>${before && before.pins[r.id] !== r.commit ? `<br>Previous <code>${before.pins[r.id]}</code>` : ""}${a.issues.includes(r.id) ? '<p class="warn">Compiler diagnostics · confirmation withheld</p>' : ""}</article>`,
     )
     .join("")}</section>
 <h2>Package relationships</h2><p>Linked means an explicit mapping with an exact declared version. A candidate needs verification.</p>

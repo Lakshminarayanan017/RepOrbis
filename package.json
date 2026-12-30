@@ -10,6 +10,9 @@
     "build": "tsc --noEmit && vite build apps/web",
     "setup:auth": "node apps/api/configure.mjs",
     "scan": "tsx apps/local/scan.ts",
+    "inventory": "tsx apps/local/inventory.ts",
+    "inventory:isolated": "tsx apps/local/isolated.ts",
+    "inventory:gitlab": "tsx apps/local/gitlab.ts",
     "scan:example": "tsx apps/local/example.ts",
     "start": "tsc --noEmit && vite build apps/web && tsx apps/api/start.ts",
     "test:browser": "node --import tsx tests/browser.mjs",
@@ -34,7 +37,7 @@
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
     "prettier": "3.7.4",
+    "esbuild": "0.27.7",
     "playwright-core": "1.57.0"
   }
 }
-

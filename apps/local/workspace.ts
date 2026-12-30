@@ -1,5 +1,5 @@
 import { posix } from "node:path";
-import { inventory, pin, type Selection } from "./git.ts";
+import { inventory, pin, scopedRules, type Selection } from "./git.ts";
 import { analyzeFiles, hash, type Evidence } from "../worker/index.ts";
 import { report } from "../../packages/core/impact.ts";
 
@@ -132,7 +132,20 @@ export function scan(selection: Selection[], links: string[] = []) {
       .length,
   }));
   return {
-    id: hash([repos.map((r) => [r.id, r.cwd])]),
+    id: hash([
+      repos.map((r) =>
+        r.lfs || r.mount || scopedRules().length
+          ? [
+              r.id,
+              r.cwd,
+              !!r.lfs,
+              r.mount?.parent,
+              r.mount?.path,
+              scopedRules(r.mount),
+            ]
+          : [r.id, r.cwd],
+      ),
+    ]),
     pins,
     inventory: summaries,
     matches,

@@ -1,3 +1,6 @@
+import { ScanQueue } from "./scan-queue.ts";
+import { publicTree } from "./tree.ts";
+import { metadataFiles, projects } from "../worker/projects.ts";
 import { appendGraph } from "./language-facts.ts";
 import { typedGraph, csharp, type Parsed } from "./typed.ts";
 import { javaGraph, mergeJava } from "./java.ts";
@@ -9,118 +12,15 @@ import { posix } from "node:path";
 import { GraphCache } from "./graph-cache.ts";
 import { npmPins } from "./package-evidence.ts";
 
+import {
+  inventory,
+  lfsPointer,
+  readExclusions,
+  type FileInfo,
+} from "../worker/inventory.ts";
 const id = (v: unknown): v is string =>
   typeof v === "string" && /^[a-f0-9]{40}$/.test(v);
-const languages = new Map(
-  Object.entries({
-    ts: "TypeScript",
-    tsx: "TypeScript",
-    cts: "TypeScript",
-    mts: "TypeScript",
-    js: "JavaScript",
-    jsx: "JavaScript",
-    mjs: "JavaScript",
-    cjs: "JavaScript",
-    py: "Python",
-    go: "Go",
-    java: "Java",
-    rs: "Rust",
-    rb: "Ruby",
-    cs: "C#",
-    cpp: "C++",
-    c: "C",
-    php: "PHP",
-    swift: "Swift",
-    kt: "Kotlin",
-    vue: "Vue",
-    svelte: "Svelte",
-    prisma: "Prisma",
-    sql: "SQL",
-    css: "CSS",
-    html: "HTML",
-  }),
-);
-const markers = new Map(
-  Object.entries({
-    "package.json": "npm package",
-    "pnpm-workspace.yaml": "pnpm workspace",
-    "nx.json": "Nx",
-    "turbo.json": "Turborepo",
-    "pyproject.toml": "Python project",
-    "go.mod": "Go module",
-    "Cargo.toml": "Cargo",
-    "pom.xml": "Maven",
-    "angular.json": "Angular",
-  }),
-);
-type FileInfo = {
-  path: string;
-  sha: string;
-  size: number;
-  language: string;
-  marker: string;
-  readable: boolean;
-};
-export function inventory(tree: any) {
-  if (!Array.isArray(tree.tree) || typeof tree.truncated !== "boolean")
-    throw Error();
-  const files: FileInfo[] = [];
-  const seen = new Set<string>();
-  const skipped = { excluded: 0, unsafe: 0, limit: 0 };
-  for (const item of tree.tree) {
-    if (item?.type === "tree") continue;
-    const { path, sha, size, mode, type } = item ?? {};
-    if (
-      type !== "blob" ||
-      !["100644", "100755"].includes(mode) ||
-      !id(sha) ||
-      !Number.isSafeInteger(size) ||
-      size < 0 ||
-      typeof path !== "string" ||
-      path.length > 500 ||
-      /[\x00-\x1f\x7f\\\u202a-\u202e\u2066-\u2069]/.test(path) ||
-      path.split("/").some((s) => !s || s === "." || s === "..") ||
-      seen.has(path)
-    ) {
-      skipped.unsafe++;
-      continue;
-    }
-    seen.add(path);
-    if (
-      /(^|\/)(node_modules|vendor|dist|build|coverage|generated|\.git|\.next|__pycache__|target|out|\.venv)(\/|$)|(^|\/)\.env($|\.)|\.min\.(js|css)$|\.generated\.|\.map$/i.test(
-        path,
-      )
-    ) {
-      skipped.excluded++;
-      continue;
-    }
-    if (files.length >= 5000) {
-      skipped.limit++;
-      continue;
-    }
-    const name = posix.basename(path);
-    const language =
-      languages.get(posix.extname(name).slice(1).toLowerCase()) ?? "Other";
-    const marker =
-      markers.get(name) ??
-      (/^(next|nuxt|vite|svelte)\.config\.[cm]?[jt]s$/.test(name)
-        ? name.split(".")[0] + " config"
-        : "");
-    files.push({
-      path,
-      sha,
-      size,
-      language,
-      marker,
-      readable:
-        size <= 65536 &&
-        ["JavaScript", "TypeScript", "Python", "Java", "Go", "C#"].includes(
-          language,
-        ),
-    });
-  }
-  return { files, skipped, truncated: tree.truncated };
-}
+export { inventory } from "../worker/inventory.ts";
 async function read(
   send: typeof fetch,
   path: string,
@@ -134,7 +34,7 @@ async function read(
   });
   return JSON.parse((await bounded(response, limit)).toString("utf8"));
 }
-async function bounded(response: Response, limit: number) {
+export async function bounded(response: Response, limit: number) {
   if (!response.ok || !response.body) {
     await response.body?.cancel();
     throw Error([403, 429].includes(response.status) ? "quota" : "unavailable");
@@ -287,7 +187,13 @@ async function scanTree(
     budget -= f.size;
     return true;
   });
-  const loaded = new Map<string, string>();
+  const loaded = new Map<string, string>(),
+    lfs: string[] = [];
+  function accept(file: FileInfo, bytes: Buffer) {
+    const text = verified(file, bytes);
+    if (lfsPointer(text)) lfs.push(file.path);
+    else loaded.set(file.path, text);
+  }
   const lock = snapshot.files.find(
     (f) => f.path === "package-lock.json" && f.size <= 1024 * 1024,
   );
@@ -311,7 +217,7 @@ async function scanTree(
       try {
         const prior = clean ? undefined : cache.read(repoId, file.sha);
         if (prior) {
-          loaded.set(file.path, verified(file, prior));
+          accept(file, prior);
           stats.reused++;
           continue;
         }
@@ -326,7 +232,7 @@ async function scanTree(
           await send(url, { redirect: "error", signal }),
           file.size,
         );
-        loaded.set(file.path, verified(file, bytes));
+        accept(file, bytes);
         cache.remember(repoId, file.sha, bytes);
       } catch (e) {
         if (signal.aborted || (e instanceof Error && e.message === "quota")) {
@@ -452,6 +358,10 @@ async function scanTree(
         ),
     ).length,
     skipped: snapshot.skipped,
+    lfs: lfs.sort(),
+    submodules: snapshot.submodules,
+    symlinks: snapshot.symlinks,
+    policyExcluded: snapshot.policyExcluded,
     truncated: snapshot.truncated,
   };
 }
@@ -505,9 +415,10 @@ export function registerDiscovery(
   repositoryName: (url: unknown) => string | undefined,
   graphPath?: string,
 ) {
-  const cache = new GraphCache(graphPath);
+  const rules = readExclusions();
+  const cache = new GraphCache(graphPath, JSON.stringify(rules));
   app.addHook("onClose", async () => cache.close());
-  let active = false;
+  const queue = new ScanQueue();
   app.post("/account/discovery", async (req, res) => {
     if (
       req.headers.origin !== origin ||
@@ -528,8 +439,7 @@ export function registerDiscovery(
         (typeof path !== "string" || !path.length || path.length > 500))
     )
       return res.code(400).send();
-    if (active) return res.code(429).send();
-    active = true;
+    let release: (() => void) | undefined;
     const disconnect = new AbortController();
     res.raw.once("close", () => disconnect.abort());
     const signal = AbortSignal.any([
@@ -537,6 +447,8 @@ export function registerDiscovery(
       AbortSignal.timeout(graph ? 120000 : 30000),
     ]);
     try {
+      release = await queue.acquire(signal);
+      signal.throwIfAborted();
       const get = (suffix: string, limit?: number) =>
         read(send, name + suffix, signal, limit);
       const repo = await get("");
@@ -544,17 +456,29 @@ export function registerDiscovery(
         repo.private !== false ||
         repo.visibility !== "public" ||
         repo.full_name?.toLowerCase() !== name.toLowerCase()
-      )
+      ) {
+        cache.revoke(repo.id);
         throw Error();
+      }
       const commit = await get("/git/commits/" + sha);
       if (commit.sha !== sha || !id(commit.tree?.sha)) throw Error();
-      const loadTree = async () => {
-        const tree = await get(
-          "/git/trees/" + commit.tree.sha + "?recursive=1",
-          8000000,
-        );
-        if (tree.sha !== commit.tree.sha) throw Error();
-        return inventory(tree);
+      const loadTree = () => publicTree(commit.tree.sha, get, rules, signal);
+      const authorize = async () => {
+        const fresh = await get("").catch((error) => {
+          if (error instanceof Error && error.message === "unavailable")
+            cache.revoke(repo.id);
+          throw error;
+        });
+        if (
+          fresh.private !== false ||
+          fresh.visibility !== "public" ||
+          fresh.full_name?.toLowerCase() !== name.toLowerCase() ||
+          fresh.id !== repo.id
+        ) {
+          cache.revoke(repo.id);
+          throw Error();
+        }
+        signal.throwIfAborted();
       };
       if (graph) {
         if (!Number.isSafeInteger(repo.id) || repo.id <= 0) throw Error();
@@ -573,15 +497,7 @@ export function registerDiscovery(
             stats,
             clean === true,
           ));
-        const fresh = await get("");
-        if (
-          fresh.private !== false ||
-          fresh.visibility !== "public" ||
-          fresh.full_name?.toLowerCase() !== name.toLowerCase() ||
-          fresh.id !== repo.id
-        )
-          throw Error();
-        signal.throwIfAborted();
+        await authorize();
         const saved = !!prior || cache.put(repo.id, commit.tree.sha, map);
         return {
           name,
@@ -596,7 +512,45 @@ export function registerDiscovery(
         };
       }
       const snapshot = await loadTree();
-      if (path === undefined) return { name, sha, ...snapshot };
+      if (path === undefined) {
+        const texts = new Map<string, string>();
+        const { selected } = metadataFiles(snapshot.files);
+        let next = 0;
+        async function lane() {
+          while (next < selected.length) {
+            const f = selected[next++];
+            try {
+              const bytes = await bounded(
+                await send(
+                  "https://raw.githubusercontent.com/" +
+                    name +
+                    "/" +
+                    sha +
+                    "/" +
+                    f.path.split("/").map(encodeURIComponent).join("/"),
+                  { redirect: "error", signal },
+                ),
+                f.size,
+              );
+              texts.set(f.path, verified(f, bytes));
+            } catch (error) {
+              if (
+                signal.aborted ||
+                (error instanceof Error && error.message === "quota")
+              ) {
+                next = selected.length;
+                throw error;
+              }
+            }
+          }
+        }
+        const lanes = await Promise.allSettled(Array.from({ length: 4 }, lane));
+        for (const item of lanes)
+          if (item.status === "rejected") throw item.reason;
+        const layout = projects(snapshot.files, texts);
+        await authorize();
+        return { name, sha, ...snapshot, layout };
+      }
       const file = snapshot.files.find((f) => f.path === path && f.readable);
       if (!file) return res.code(422).send();
       const blob = await get("/git/blobs/" + file.sha, 110000);
@@ -608,6 +562,7 @@ export function registerDiscovery(
       )
         throw Error();
       const source = verified(file, Buffer.from(blob.content, "base64"));
+      if (lfsPointer(source)) throw Error("parse");
       if (["Python", "Java", "Go", "C#"].includes(file.language)) {
         const parse = file.language === "Java" ? javaGraph : pythonGraph;
         const group = [{ path, text: source }];
@@ -624,6 +579,7 @@ export function registerDiscovery(
                 true,
               );
         if (facts.invalid.length) throw Error("parse");
+        await authorize();
         const symbols = facts.nodes.filter((n) => n.kind !== "file");
         return {
           name,
@@ -663,6 +619,7 @@ export function registerDiscovery(
           : [];
         return { ...i, candidates: options };
       });
+      await authorize();
       return { name, sha, path, ...outline, imports };
     } catch (e) {
       const reason = e instanceof Error ? e.message : "";
@@ -678,7 +635,8 @@ export function registerDiscovery(
         )
         .send();
     } finally {
-      active = false;
+      release?.();
     }
   });
+  return (id: number) => cache.revoke(id);
 }

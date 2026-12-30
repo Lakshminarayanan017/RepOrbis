@@ -34,7 +34,11 @@ export async function syncWorkspace(
         old.repositoryId !== r.repositoryId ||
         !old.sha ||
         !/^[a-f0-9]{40}$/.test(r.sha) ||
-        !["Root manifest read", "No root package.json"].includes(r.status)
+        ![
+          "Root manifest read",
+          "No root package.json",
+          "Root manifest excluded",
+        ].includes(r.status)
       );
     })
   )

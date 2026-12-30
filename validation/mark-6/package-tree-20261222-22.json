@@ -1,0 +1,16 @@
+{
+  "node": "v22.19.0",
+  "platform": "win32",
+  "commit": "ea87be5d1e171929a5f6d2b6062e3e32825d5ed0",
+  "packages": 75,
+  "bytes": 63376897,
+  "paths": 2730,
+  "listed": 2111,
+  "uniqueListedBlobs": 2084,
+  "excluded": 619,
+  "skippedManifests": 22,
+  "manifestGaps": 0,
+  "elapsedMs": 2147,
+  "cleanParity": true,
+  "allListedSizesAndIdsMatch": true
+}

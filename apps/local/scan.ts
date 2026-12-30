@@ -2,40 +2,45 @@ import { scan } from "./workspace.ts";
 import { save } from "./report.ts";
 import { join } from "node:path";
 import { homedir } from "node:os";
-import type { Selection } from "./git.ts";
+import { pin, type Selection } from "./git.ts";
+import { selections, bindModule } from "./selection.ts";
 
 const args = process.argv.slice(2);
 if (!args.length || args.includes("--help")) {
   console.log(
-    "Usage: npm run scan -- web=../web api=../api [--link=web:api]\nUse alias@FULL_COMMIT=path for a pinned revision. Use only approved, non-sensitive repositories.",
+    "Usage: npm run scan -- web=../web api=../api [--link=web:api] [--lfs] [--module=child:parent:relative/path]\nUse alias@FULL_COMMIT=path or alias@refs/heads/main=path or alias@refs/tags/v1=path. Use only approved, non-sensitive repositories.",
   );
   process.exit(args.length ? 0 : 1);
 }
 try {
-  const selected: Selection[] = [],
-    links: string[] = [];
-  for (const arg of args) {
-    if (arg.startsWith("--link=")) {
-      links.push(arg.slice(7));
-      continue;
-    }
-    const match =
-      /^([a-z][a-z0-9_-]{0,39})(?:@([a-f0-9]{40}|[a-f0-9]{64}))?=(.+)$/.exec(
-        arg,
-      );
-    if (!match)
-      throw Error(
-        "Expected alias=path, alias@commit=path or --link=consumer:provider",
-      );
-    selected.push({ id: match[1], pin: match[2], root: match[3] });
+  const links = args
+    .filter((a) => a.startsWith("--link="))
+    .map((a) => a.slice(7));
+  const { ordered, bindings } = selections(
+    args.filter((a) => !a.startsWith("--link=")),
+  );
+  const chosen = new Map<string, Selection>();
+  for (const root of ordered) {
+    const binding = bindings.get(root.id);
+    const selection = binding
+      ? bindModule(root, binding, chosen.get(binding.parent)!)
+      : root;
+    chosen.set(root.id, { ...selection, pin: pin(selection).commit });
   }
+  const selected = [...chosen.values()];
   const result = scan(selected, links);
   const root =
     process.env.REPORBIS_DATA_DIR ??
     join(process.env.LOCALAPPDATA ?? homedir(), ".reporbis");
   const file = save(result, join(root, "local"));
   for (const r of result.inventory)
-    console.log(r.id, r.commit, r.analyzed + " TS inputs");
+    console.log(
+      r.id,
+      r.commit,
+      r.analyzed + " TS inputs",
+      r.lfsVerified + " LFS verified",
+      r.lfsSkipped + " LFS skipped",
+    );
   console.log(
     result.matches.length +
       " package matches · " +

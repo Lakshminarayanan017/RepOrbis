@@ -1,0 +1,451 @@
+{
+  "count": 75,
+  "batches": [
+    {
+      "commit": "488ccf23e8b73c5a0318ff590265020513ce7927",
+      "count": 40,
+      "members": 30,
+      "gaps": []
+    },
+    {
+      "commit": "1404950e0a899107c300e72b296b418cc8c64c46",
+      "count": 35,
+      "members": 26,
+      "gaps": [],
+      "changes": {
+        "added": 35,
+        "changed": 0,
+        "removed": 40
+      }
+    }
+  ],
+  "absentOptional": [
+    "@esbuild/aix-ppc64",
+    "@esbuild/android-arm",
+    "@esbuild/android-arm64",
+    "@esbuild/android-x64",
+    "@esbuild/darwin-arm64",
+    "@esbuild/darwin-x64",
+    "@esbuild/freebsd-arm64",
+    "@esbuild/freebsd-x64",
+    "@esbuild/linux-arm",
+    "@esbuild/linux-arm64",
+    "@esbuild/linux-ia32",
+    "@esbuild/linux-loong64",
+    "@esbuild/linux-mips64el",
+    "@esbuild/linux-ppc64",
+    "@esbuild/linux-riscv64",
+    "@esbuild/linux-s390x",
+    "@esbuild/linux-x64",
+    "@esbuild/netbsd-arm64",
+    "@esbuild/netbsd-x64",
+    "@esbuild/openbsd-arm64",
+    "@esbuild/openbsd-x64",
+    "@esbuild/openharmony-arm64",
+    "@esbuild/sunos-x64",
+    "@esbuild/win32-arm64",
+    "@esbuild/win32-ia32",
+    "@rollup/rollup-android-arm-eabi",
+    "@rollup/rollup-android-arm64",
+    "@rollup/rollup-android-x64",
+    "@rollup/rollup-darwin-arm64",
+    "@rollup/rollup-darwin-x64",
+    "@rollup/rollup-freebsd-arm64",
+    "@rollup/rollup-freebsd-x64",
+    "@rollup/rollup-linux-arm-gnueabihf",
+    "@rollup/rollup-linux-arm-musleabihf",
+    "@rollup/rollup-linux-arm64-gnu",
+    "@rollup/rollup-linux-arm64-musl",
+    "@rollup/rollup-linux-loong64-gnu",
+    "@rollup/rollup-linux-loong64-musl",
+    "@rollup/rollup-linux-ppc64-gnu",
+    "@rollup/rollup-linux-ppc64-musl",
+    "@rollup/rollup-linux-riscv64-gnu",
+    "@rollup/rollup-linux-riscv64-musl",
+    "@rollup/rollup-linux-s390x-gnu",
+    "@rollup/rollup-linux-x64-gnu",
+    "@rollup/rollup-linux-x64-musl",
+    "@rollup/rollup-openbsd-x64",
+    "@rollup/rollup-openharmony-arm64",
+    "@rollup/rollup-win32-arm64-msvc",
+    "@rollup/rollup-win32-ia32-msvc",
+    "fsevents"
+  ],
+  "inputs": [
+    {
+      "name": "@esbuild/win32-x64",
+      "version": "0.27.7",
+      "digest": "095bf1c95a8a9179990600dd94b2ee1857f63fb747674d7dd8a06460a09d4fc8"
+    },
+    {
+      "name": "@fastify/error",
+      "version": "4.3.0",
+      "digest": "9cc9e55376f283043804b626a8546d9c170f4393db8cffe95f85438f92d955c2"
+    },
+    {
+      "name": "@fastify/forwarded",
+      "version": "3.1.2",
+      "digest": "995a9bb292a388e208c2ee2f7840c7a89bc087abf27b53a2f76a29084c908e2a"
+    },
+    {
+      "name": "@fastify/merge-json-schemas",
+      "version": "0.2.2",
+      "digest": "09027a040470097d76dd485286ee8c2d7fbfd609b292c82a716de2e49d77e794"
+    },
+    {
+      "name": "@fastify/proxy-addr",
+      "version": "5.1.3",
+      "digest": "7ed9c8db10b16693fb92768c6fd796a57a979d9ea5040ea1630450716cd31a5f"
+    },
+    {
+      "name": "@fontsource/rajdhani",
+      "version": "5.3.1",
+      "digest": "a906eb10678b420b551bc6af3be5fd8dfee8dfeba045efef85226f0e488e8532"
+    },
+    {
+      "name": "@fontsource/space-grotesk",
+      "version": "5.3.1",
+      "digest": "cbdca47852b54d862d06b3f55da1162746e933b6842dd7cc0d4444ab27a0e757"
+    },
+    {
+      "name": "@pinojs/redact",
+      "version": "0.4.0",
+      "digest": "65c7d0c0ccc98f05bfe3be4a220463ceaf718467d348133db07d04ec80ab093c"
+    },
+    {
+      "name": "@rollup/rollup-win32-x64-gnu",
+      "version": "4.71.1",
+      "digest": "612ebd55c0af32430d6cc2876b8443006bbaa7e3d6551afc55263f724c30bff9"
+    },
+    {
+      "name": "@rollup/rollup-win32-x64-msvc",
+      "version": "4.71.1",
+      "digest": "cc5c20b58b72c34149ff0f24bddbc0183e3114453b39d089ddf6165463165720"
+    },
+    {
+      "name": "@types/estree",
+      "version": "1.0.11",
+      "digest": "490c99047b824349a4c56c34d50e70faf3f371f8d1f426fc413a9e230a8baf85"
+    },
+    {
+      "name": "@types/node",
+      "version": "24.10.1",
+      "digest": "2135b9ba75cf7d7075206d20b8a3fd7a6b05f9680b38b62a86d1882296b8297a"
+    },
+    {
+      "name": "@types/react",
+      "version": "19.2.7",
+      "digest": "d5a2d172c3b6e2003b7f5436b10b9491dd3ac463a6913497ccbe83b4fe738116"
+    },
+    {
+      "name": "@types/react-dom",
+      "version": "19.2.3",
+      "digest": "bf90986beaec5f757c164bf1d374f3038dc41b0b06673de4a55fd975d1e5deca"
+    },
+    {
+      "name": "abstract-logging",
+      "version": "2.0.1",
+      "digest": "33f6c3a8ec869b76fba4173cd688d1865ae74d746cc3f3b5d85abf9f40ab4038"
+    },
+    {
+      "name": "ajv",
+      "version": "8.18.0",
+      "digest": "720f862de3e496df05e074c33df5174db92c47e60726e41ab1338cfefda9754c"
+    },
+    {
+      "name": "ajv-formats",
+      "version": "3.0.1",
+      "digest": "402fb4bcfa457f0226813f3976ac42839dd619907c075c108efba8600d7edb69"
+    },
+    {
+      "name": "atomic-sleep",
+      "version": "1.0.0",
+      "digest": "a9cf82d72a5f240fe051ad0db112bed603df981074928291680d221b96a92d5e"
+    },
+    {
+      "name": "avvio",
+      "version": "9.3.1",
+      "digest": "0e484d3cbd5ec55485f5db304a844eada599309e24942cb1efb6298c12a2202e"
+    },
+    {
+      "name": "cookie",
+      "version": "2.0.2",
+      "digest": "280f29b57dfe798b5a8f8343129c43ccd99f49a98c4bb299de02ee223e1bdcb7"
+    },
+    {
+      "name": "csstype",
+      "version": "3.2.4",
+      "digest": "37cc471a78ee0c3605071d308b7f124632afd134bf053d01f6151a51f2b63eb6"
+    },
+    {
+      "name": "dequal",
+      "version": "2.0.3",
+      "digest": "a41e430cd3d990700f1544c5ffece552449ab758d778fa34ad5458cf6ec35d6b"
+    },
+    {
+      "name": "esbuild",
+      "version": "0.27.7",
+      "digest": "9ce21c976ffbbb95001f460e9e8af7c6d719f748eb70441e617a14dd0b68a5b8"
+    },
+    {
+      "name": "fast-decode-uri-component",
+      "version": "1.0.1",
+      "digest": "ebdbe738d2ac40389ca3b8b60ae72c248e7293bb5fcffcf2ada794877c0de54a"
+    },
+    {
+      "name": "fast-deep-equal",
+      "version": "3.1.3",
+      "digest": "a5c63940db0260739be9e2ac67f3aac268df4db5770420ee4e34e493152f97d2"
+    },
+    {
+      "name": "fast-json-stringify",
+      "version": "6.4.0",
+      "digest": "b578ac0c62ed38733f8e9c0723455310bc509968db4de734b4d7a5a0a01324dd"
+    },
+    {
+      "name": "fast-querystring",
+      "version": "1.1.2",
+      "digest": "59c73b5528880f45dc59746065b35e5b56cefbecbf893bfe607cbf0f96ef89b7"
+    },
+    {
+      "name": "fast-uri",
+      "version": "3.1.9",
+      "digest": "06728ad83c4df979c6895d089452622441e34afe9b1c24584e2acac8d94a2876"
+    },
+    {
+      "name": "fastify",
+      "version": "5.7.4",
+      "digest": "7753baa83108b3e937a02ff22a3b2b260ba1fa61490b08c7c0e0e6a364b1c9ec"
+    },
+    {
+      "name": "fastq",
+      "version": "1.20.5",
+      "digest": "d01f861a5a23fb0bedd1686d76864ab762adeac99a09d88d9c1d4e3b2a50a043"
+    },
+    {
+      "name": "fdir",
+      "version": "6.5.0",
+      "digest": "aca49395d61ef383a09f74555c66ed45817ca2b5724e710a4dc9e0471b83d8f5"
+    },
+    {
+      "name": "find-my-way",
+      "version": "9.10.2",
+      "digest": "94efe67f0cfd69fcf397bdae3e4dbc13c1ca405d16c0ce5c1771551ee4f3de16"
+    },
+    {
+      "name": "get-tsconfig",
+      "version": "4.14.8",
+      "digest": "5c8c0cb47efdfb2b7d74623d235b243a3ffbeb099fd5e81ae64cd8b5cf16071f"
+    },
+    {
+      "name": "ipaddr.js",
+      "version": "2.5.0",
+      "digest": "a124e0548d4c1f9e2c694807947ef527fa7f7f3012474d54c1df3cc21a5ddb9c"
+    },
+    {
+      "name": "json-schema-ref-resolver",
+      "version": "3.0.1",
+      "digest": "68fa69c889635218988c1cf0e9fd47683b78979a90fdaef86cce62172ccd6789"
+    },
+    {
+      "name": "json-schema-traverse",
+      "version": "1.0.0",
+      "digest": "156fb24af02845c190701360d06dfda35ef04282e34a734289ea9535ad9819ae"
+    },
+    {
+      "name": "light-my-request",
+      "version": "6.8.4",
+      "digest": "86ebc9a6d271cc413ee466a1c50ade84df0f9bba03a6bcc1d353103a85483621"
+    },
+    {
+      "name": "nanoid",
+      "version": "3.3.20",
+      "digest": "e2a77185ded1c006171e4e2f8b316d0e3b4c51a135a190851cfc888ea428f6bf"
+    },
+    {
+      "name": "on-exit-leak-free",
+      "version": "2.1.2",
+      "digest": "6c6b59245a8a357ba616afd6e1b9bee4caf9c0ed01a21d8f81108ee120d76eb5"
+    },
+    {
+      "name": "picocolors",
+      "version": "1.1.1",
+      "digest": "ef2ac226c4811d312e12c64214c453878653e834482125ae475f27cea60de737"
+    },
+    {
+      "name": "picomatch",
+      "version": "4.0.7",
+      "digest": "479b70b87aa7b44344d62c8a459ae7e53dd2bca6c61f1396bd55e63e9de73fc6"
+    },
+    {
+      "name": "pino",
+      "version": "10.4.0",
+      "digest": "882af7236d74b02e48c0963ef69bf2d549568bcf0b076a7dbec8174082943b72"
+    },
+    {
+      "name": "pino-abstract-transport",
+      "version": "3.0.0",
+      "digest": "e62251a7110b225c1a4a7690846b2e82593c2345fb11c5b926700ffd3daf7db3"
+    },
+    {
+      "name": "pino-std-serializers",
+      "version": "7.1.0",
+      "digest": "14d9f107bb3666f82cd90d3b21a2f8d71fd05feb986439b6fb8df16afe908a3a"
+    },
+    {
+      "name": "playwright-core",
+      "version": "1.57.0",
+      "digest": "6d38907778eb872e37e8da93b430b011c3dfbe8848c4214becb7effdc0aff1d6"
+    },
+    {
+      "name": "postcss",
+      "version": "8.5.35",
+      "digest": "677377c9f0419d4286a336f3a5043fd4b117c584acceba613e7854c6e205a555"
+    },
+    {
+      "name": "prettier",
+      "version": "3.7.4",
+      "digest": "e8ac2499847ffd7b7491c98aaf46825fcda6546431a6793d6dcf4146fb17eee3"
+    },
+    {
+      "name": "process-warning",
+      "version": "5.1.1",
+      "digest": "1cfa5a7c795afde7764f89d1d567f042168700c52dbab12bfb3965a554a48f51"
+    },
+    {
+      "name": "quick-format-unescaped",
+      "version": "4.0.4",
+      "digest": "e25559231cba29186a6c278ac945ef19c65b9dca221394892d6682d6a22c046a"
+    },
+    {
+      "name": "react",
+      "version": "19.2.4",
+      "digest": "e60b92f6031f023907bbfab8f96e63e44307776ec1488f310ba61d41b8cda8cc"
+    },
+    {
+      "name": "react-dom",
+      "version": "19.2.4",
+      "digest": "b8448092689c7e6191595a98526ced808288f35138d97fbce5801a94922e3c36"
+    },
+    {
+      "name": "real-require",
+      "version": "1.0.0",
+      "digest": "363c0f322273e0ea290e610886baf05db5174ea09c83f11fb585b43627d3d5dc"
+    },
+    {
+      "name": "require-from-string",
+      "version": "2.0.2",
+      "digest": "c0002f7d4c7d7e2a885cf0f97226344902417c3a0980f2beca41962d2bc1f6d8"
+    },
+    {
+      "name": "resolve-pkg-maps",
+      "version": "1.0.0",
+      "digest": "e372f809865bc3fc6ad75be76a90b031eece36e9d12d283de9955aca6be8537d"
+    },
+    {
+      "name": "ret",
+      "version": "0.5.1",
+      "digest": "fb9896e4341cf11d318bd3957528fef8d7ffdcd3fb58fc2dbabfe3f0f4cc3d5b"
+    },
+    {
+      "name": "reusify",
+      "version": "1.1.0",
+      "digest": "db69497e33cebb1296cd68a9202cc4df7b8d1dc895a423f2153e8c157068aa76"
+    },
+    {
+      "name": "rfdc",
+      "version": "1.4.1",
+      "digest": "587604c366b2f0f40e660ef8496d0480dd0cd839cfc3e64b32f644a7a2a549cf"
+    },
+    {
+      "name": "rollup",
+      "version": "4.71.1",
+      "digest": "2f00c32ca5fe386c9842a824dbeb7df4c8589f0d1d07d856197b316fbf1e4cc2"
+    },
+    {
+      "name": "safe-regex2",
+      "version": "5.1.2",
+      "digest": "2dcce1799070217f6a9e0cde94708df9fe509e98d9c7e75db81225650880e0fa"
+    },
+    {
+      "name": "safe-stable-stringify",
+      "version": "2.5.0",
+      "digest": "797e552ecb0f8ffe8ffb714e6c4888b28a8ca39eb9c0040836b2b6f640037798"
+    },
+    {
+      "name": "scheduler",
+      "version": "0.27.0",
+      "digest": "393bb96b7e481bf50189a1a02c7e0e7f4d01acba5abc6fbe7d214638624462fc"
+    },
+    {
+      "name": "secure-json-parse",
+      "version": "4.1.1",
+      "digest": "b8809570084bc71755124a8acdb7882b4a41649f408767b851c49d0556e91897"
+    },
+    {
+      "name": "semver",
+      "version": "7.8.6",
+      "digest": "0a3f93689bb0be4e2fcdabc585da62ae24695f1abefc6974d68968c8918af381"
+    },
+    {
+      "name": "set-cookie-parser",
+      "version": "4.1.1",
+      "digest": "69f9efeea7d23f4d0e7685420266fd3dcec7b28e74749d7ca87125a2fd4f974f"
+    },
+    {
+      "name": "sonic-boom",
+      "version": "4.2.1",
+      "digest": "bf4b79130506871f2b715121491400f0796a282a5560028d27ffaae5492d5305"
+    },
+    {
+      "name": "source-map-js",
+      "version": "1.3.0",
+      "digest": "6335387d0fc7ee9c6ff33e1e10e9fff8d9add3b6f48fc4fdbe9d20ea3d368c87"
+    },
+    {
+      "name": "split2",
+      "version": "4.2.0",
+      "digest": "87b734c3087c8d9ed5d76d1bff00db30f960831ba8705dd18d73b180d08d2140"
+    },
+    {
+      "name": "thread-stream",
+      "version": "4.2.1",
+      "digest": "0feb785adeb6689da832240053e043b44f7433e4bb4eb34d388442226061e579"
+    },
+    {
+      "name": "tinyglobby",
+      "version": "0.2.17",
+      "digest": "bd2b2af3c9ba0580f1acfb22c55d0b6d29abf683af5cac8a2efe82fa7c943f23"
+    },
+    {
+      "name": "toad-cache",
+      "version": "3.7.4",
+      "digest": "9a5432cd1cbf647e5ea89ed66938566437dae04c65c286c0459fb1e7152f55d6"
+    },
+    {
+      "name": "tsx",
+      "version": "4.21.0",
+      "digest": "6e764b21991c21595441f82387c1451ccd10a3e7a3f0973cc5e3649a12dea7d2"
+    },
+    {
+      "name": "typescript",
+      "version": "5.9.3",
+      "digest": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6"
+    },
+    {
+      "name": "undici-types",
+      "version": "7.16.0",
+      "digest": "d0a2370e39c3ed282411698fddd38dc8fb0c8d09e648cf502b5575e1df17ba00"
+    },
+    {
+      "name": "vite",
+      "version": "7.3.1",
+      "digest": "116af0821317eea464b9e69afda7c68b70b1caf51abe3218001b0e2175d3bed6"
+    },
+    {
+      "name": "yaml",
+      "version": "2.8.3",
+      "digest": "22e05edaafe0a061ea394ed427e86de560b83151528d9c5e9ca31c30487108e0"
+    }
+  ]
+}
